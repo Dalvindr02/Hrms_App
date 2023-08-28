@@ -1,71 +1,101 @@
-import React, { useState } from 'react';
-import { Text, View, Button, TouchableOpacity } from 'react-native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import React, { useEffect, useState } from 'react';
+import {
+ Alert,
+ Image,
+ SafeAreaView,
+ Text,
+ TextInput,
+ TouchableOpacity,
+ View,
+ BackHandler
+} from 'react-native';
+import Feather from 'react-native-vector-icons/Feather';
+import Colors from '../../Constants/Colors';
+import { moderateScale } from 'react-native-size-matters';
+import { LOGO } from '../../Constants/Icons';
+import Styles from './Styles';
+import messaging from '@react-native-firebase/messaging';
 
-export default function Login() {
- const [status, setStatus] = useState(false);
- const [selectedItems, setSelectedItems] = useState([]);
- const data = [
-  { id: 1, name: 'test' },
-  { id: 2, name: 'test1' },
-  { id: 3, name: 'hello' }
- ];
+const Login = () => {
+ const navigation = useNavigation<any>();
+ const [focused, setFocused] = useState(false);
+ const [mailfocused, setmailfocused] = useState(false);
+
+ const getFCMToken = async () => {
+  try {
+   // Wait for registration to complete before getting the initial FCM token
+
+   const token = await messaging().getToken();
+   console.log('FCM token:', token);
+   //  setDeviceToken(token);
+  } catch (e) {
+   console.log(e);
+  }
+ };
+
+ useFocusEffect(
+  React.useCallback(() => {
+   const onBackPress = () => {
+    BackHandler.exitApp();
+    return true; // Return true to indicate that the event has been handled
+   };
+
+   BackHandler.addEventListener('hardwareBackPress', onBackPress);
+   return () =>
+    BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+  }, [])
+ );
+
+ useEffect(() => {
+  getFCMToken();
+ }, []);
 
  return (
-  <View
-   style={{
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center'
-   }}>
-   <View
-    style={{
-     width: '85%',
-     height: '65%',
-     justifyContent: 'center',
-     alignItems: 'center'
-    }}>
-    {data.map((item, index) => {
-     return (
-      <View
-       style={{
-        width: '80%',
-        justifyContent: 'space-evenly',
-        alignItems: 'center',
-        margin: 7,
-        backgroundColor: 'red',
-        flexDirection: 'row',
-        height: 75
-       }}>
-       <Text>{item.name}</Text>
-       <TouchableOpacity onPress={() => setStatus(!status)}>
-        <View
-         style={{
-          width: 30,
-          height: 30,
-          borderRadius: 20,
-          justifyContent: 'center',
-          alignItems: 'center',
-          borderColor: 'blue',
-          borderWidth: 2
-         }}>
-         {status == true ? (
-          <View
-           style={{
-            width: 20,
-            height: 20,
-            borderRadius: 20,
-            justifyContent: 'center',
-            alignItems: 'center',
-            backgroundColor: 'skyblue',
-            alignSelf: 'center'
-           }}></View>
-         ) : null}
-        </View>
-       </TouchableOpacity>
-      </View>
-     );
-    })}
+  <SafeAreaView style={Styles.container}>
+   <View style={Styles.topView}>
+    <Feather
+     name="chevron-left"
+     size={40}
+     color={Colors.black}
+     //  onPress={() => navigation.goBack()}
+    />
    </View>
-  </View>
+   <Image source={LOGO} style={Styles.logoStyle} />
+   <View style={Styles.inputViewStyle}>
+    <TextInput
+     onFocus={() => setmailfocused(true)}
+     onBlur={() => setmailfocused(false)}
+     placeholder="Enter Your mail"
+     placeholderTextColor={Colors.black}
+     allowFontScaling={false}
+     style={[Styles.inputStyle, mailfocused && Styles.focusInputStyle]}
+    />
+    <TextInput
+     onFocus={() => setFocused(true)}
+     onBlur={() => setFocused(false)}
+     placeholder="Password"
+     placeholderTextColor={Colors.black}
+     allowFontScaling={false}
+     style={[
+      Styles.inputStyle,
+      { marginTop: '7%' },
+      focused && Styles.focusInputStyle,
+      { marginTop: '7%' }
+     ]}
+    />
+   </View>
+   <View style={{ height: moderateScale(85) }} />
+   <TouchableOpacity
+    onPress={() => navigation.navigate('MainTab')}
+    activeOpacity={0.5}
+    style={Styles.btnStyle}>
+    <Text allowFontScaling={false} style={Styles.btnText}>
+     Login
+    </Text>
+   </TouchableOpacity>
+   <View style={{ height: '27%' }} />
+  </SafeAreaView>
  );
-}
+};
+export default Login;

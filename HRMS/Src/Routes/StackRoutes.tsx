@@ -1,7 +1,7 @@
 import { createStackNavigator } from '@react-navigation/stack';
 import React from 'react';
 import Login from '../Screen/Login/Login';
-
+import BottomRoutes from './BottomRoutes';
 const Stack = createStackNavigator();
 export default function StackRoutes() {
  return (
@@ -11,6 +11,7 @@ export default function StackRoutes() {
     gestureEnabled: false
    }}>
    <Stack.Screen name="Login" component={Login} />
+   <Stack.Screen name="MainTab" component={BottomRoutes} />
   </Stack.Navigator>
  );
 }

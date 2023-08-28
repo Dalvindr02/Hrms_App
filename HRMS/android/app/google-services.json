@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "847470338407",
+    "project_id": "hrmsapp-26979",
+    "storage_bucket": "hrmsapp-26979.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:847470338407:android:75d36bcbceeae309fe0fc2",
+        "android_client_info": {
+          "package_name": "com.hrms"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "847470338407-ofc3uokp8mv6c9cgks7pjgt62nrpsg5c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9MsTubFfXaJMZgiSFuh-6_sA7vK00e3g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "847470338407-ofc3uokp8mv6c9cgks7pjgt62nrpsg5c.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
