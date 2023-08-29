@@ -35,7 +35,7 @@ export default {
  gold: 'gold',
  line: '#282C35',
  darkGray: '#999999',
- listColor: '#E7ECFF',
+ listColor: '#F4F5F9',
  redCarmine: '#D70040',
  darkOverlayColor: 'rgba(0, 0, 0, 0.4)',
  darkOverlayColor2: 'rgba(0, 0, 0, 0.8)',

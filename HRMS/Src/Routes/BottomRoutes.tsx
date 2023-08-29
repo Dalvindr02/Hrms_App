@@ -20,6 +20,7 @@ import Schedule from '../Screen/Schedule/Schedule';
 import Home from '../Screen/Home/Home';
 import Profile from '../Screen/Profile/Profile';
 import LeaveReasonDetail from '../Screen/LeaveReasonDetail/LeaveReasonDetail';
+import ApplyLeaveDetail from '../Screen/ApplyLeaveDetail/ApplyLeaveDetail';
 // import MainScreen from '../Screens/MainScreen/MainScreen';
 // import WorkSpace from '../Screens/WorkSpace/WorkSpace';
 // import Profile from '../Screens/Profile/Profile';
@@ -55,8 +56,8 @@ export default function BottomRoutes() {
      showLabel: false
     }}>
     <Tab.Screen
-     name="LeaveReasonDetail"
-     component={LeaveReasonDetail}
+     name="Home"
+     component={Home}
      options={{
       tabBarIcon: ({ focused }) => (
        <View
@@ -85,8 +86,8 @@ export default function BottomRoutes() {
      }}
     />
     <Tab.Screen
-     name="ApplyLeave"
-     component={ApplyLeave}
+     name="leaveTab"
+     component={leaveTab}
      options={{
       tabBarIcon: ({ focused }) => (
        <View
@@ -118,17 +119,18 @@ export default function BottomRoutes() {
   </SafeAreaView>
  );
 }
-// const profileTab = () => {
-//  return (
-//   <Stack.Navigator
-//    screenOptions={{
-//     headerShown: false
-//    }}>
-//    <Stack.Screen name="Group" component={Group} />
-//    {/* <Stack.Screen name="Chat" component={Chat} /> */}
-//   </Stack.Navigator>
-//  );
-// };
+const leaveTab = () => {
+ return (
+  <Stack.Navigator
+   screenOptions={{
+    headerShown: false
+   }}>
+   <Stack.Screen name="LeaveReasonDetail" component={LeaveReasonDetail} />
+   <Stack.Screen name="ApplyLeave" component={ApplyLeave} />
+   <Stack.Screen name="ApplyLeaveDetail" component={ApplyLeaveDetail} />
+  </Stack.Navigator>
+ );
+};
 function getWidth() {
  let width = Dimensions.get('window').width;
  width = width - 80;

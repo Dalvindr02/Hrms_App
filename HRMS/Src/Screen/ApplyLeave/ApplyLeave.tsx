@@ -12,8 +12,12 @@ import ProgressCircle from 'react-native-progress-circle';
 import TopHeader from '../../Component/TopHeader/TopHeader';
 import { DATA } from '../../Utils/LeaveData';
 import { moderateScale } from 'react-native-size-matters';
+import { useNavigation } from '@react-navigation/native';
 export default function ApplyLeave() {
+ const navigation = useNavigation<any>();
+
  //@ts-ignore
+
  const cardItems = ({ item, index }) => {
   return (
    <View style={Styles.cardContainer}>
@@ -87,6 +91,7 @@ export default function ApplyLeave() {
      ) : null}
      {item.id !== 8 ? (
       <TouchableOpacity
+       onPress={() => navigation.navigate('ApplyLeaveDetail')}
        style={[Styles.applyBtn, { backgroundColor: item?.color }]}>
        <Text allowFontScaling={false} style={Styles.btnText}>
         {item.id == 7 ? 'Encash' : 'Apply'}

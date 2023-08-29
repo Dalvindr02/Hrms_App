@@ -14,8 +14,11 @@ import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../Constants/Colors';
 import FontFamily from '../../Constants/FontFamily';
 import Styles from './Styles';
+import { useNavigation } from '@react-navigation/native';
 
 export default function LeaveReasonDetail() {
+ const navigation = useNavigation<any>();
+
  const DATA = [
   {
    id: 1,
@@ -37,7 +40,7 @@ export default function LeaveReasonDetail() {
   }
  ];
  type ItemProps = { title: string };
-
+ //@ts-ignore
  const leaveDetaiView = ({ item, index }) => {
   return (
    <View>
@@ -78,7 +81,9 @@ export default function LeaveReasonDetail() {
       />
      </View>
      <View style={{ height: moderateScale(70) }} />
-     <TouchableOpacity style={Styles.applyBtn}>
+     <TouchableOpacity
+      onPress={() => navigation.navigate('ApplyLeave')}
+      style={Styles.applyBtn}>
       <Text
        style={{
         color: Colors.white,

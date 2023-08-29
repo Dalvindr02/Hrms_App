@@ -1,0 +1,185 @@
+import { StyleSheet } from 'react-native';
+import { moderateScale } from 'react-native-size-matters';
+import Colors from '../../Constants/Colors';
+import FontFamily from '../../Constants/FontFamily';
+
+export default StyleSheet.create({
+ container: {
+  flex: 1,
+  backgroundColor: Colors.white
+ },
+ mainView: {
+  width: '95%',
+  backgroundColor: Colors.white,
+  padding: 7,
+  borderRadius: 8,
+  alignSelf: 'center',
+  marginTop: '4%',
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 1 },
+  shadowOpacity: 0.2,
+  shadowRadius: 2,
+  elevation: 4
+ },
+ btnView: {
+  width: '97%',
+  alignSelf: 'center',
+  backgroundColor: Colors.listColor,
+  flexDirection: 'row',
+  justifyContent: 'space-around',
+  marginTop: '4%',
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 1 },
+  shadowOpacity: 0.2,
+  shadowRadius: 2,
+  elevation: 2,
+  borderRadius: 23
+ },
+ leaveBtn: {
+  height: moderateScale(50),
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: moderateScale(160),
+  borderRadius: 25
+ },
+ leaveBtnText: {
+  fontFamily: FontFamily.poppinRegular,
+  fontSize: 15
+ },
+ dateMainView: {
+  width: '97%',
+  alignSelf: 'center',
+  backgroundColor: Colors.white,
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  padding: 7,
+  marginTop: '6%'
+ },
+ startDateBtn: {
+  width: moderateScale(140),
+  borderColor: Colors.gray,
+  borderWidth: 1,
+  justifyContent: 'space-around',
+  flexDirection: 'row',
+  alignItems: 'center',
+  height: moderateScale(45),
+  borderRadius: 7
+ },
+ dateText: {
+  color: Colors.black,
+  fontSize: 16,
+  fontFamily: FontFamily.poppinRegular
+ },
+ dateIcon: {
+  width: moderateScale(25),
+  height: moderateScale(25)
+ },
+ typeDaysView: {
+  width: '97%',
+  alignSelf: 'center',
+  backgroundColor: Colors.white,
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  padding: 7,
+  marginTop: '6%'
+ },
+ typeBtn: {
+  width: moderateScale(140),
+  borderColor: Colors.gray,
+  borderWidth: 1,
+  justifyContent: 'space-around',
+  flexDirection: 'row',
+  alignItems: 'center',
+  height: moderateScale(45),
+  borderRadius: 7
+ },
+ typeText: {
+  color: Colors.black,
+  fontSize: 16,
+  fontFamily: FontFamily.poppinRegular
+ },
+ totalBtn: {
+  width: moderateScale(140),
+  borderColor: Colors.gray,
+  borderWidth: 1,
+  justifyContent: 'center',
+  flexDirection: 'row',
+  alignItems: 'center',
+  height: moderateScale(45),
+  borderRadius: 7
+ },
+ totalText: {
+  color: Colors.black,
+  fontSize: 16,
+  fontFamily: FontFamily.poppinRegular
+ },
+ reasonView: {
+  width: moderateScale(310),
+  alignSelf: 'center',
+  borderRadius: 7,
+  borderWidth: 1,
+  borderColor: Colors.gray,
+  marginTop: '7%'
+ },
+ reasonInput: {
+  width: moderateScale(300),
+  height: moderateScale(100),
+  fontFamily: FontFamily.poppinRegular,
+  textAlignVertical: 'top',
+  padding: 1,
+  paddingLeft: 15,
+  marginTop: '3%',
+  backgroundColor: Colors.white,
+  alignSelf: 'center'
+ },
+ adjustText: {
+  marginLeft: '6%',
+  color: Colors.black,
+  fontFamily: FontFamily.poppinRegular,
+  fontSize: 16,
+  marginTop: '8%'
+ },
+ toggleView: {
+  width: '35%',
+  alignSelf: 'flex-start',
+  marginLeft: '5%',
+  backgroundColor: Colors.listColor,
+  flexDirection: 'row',
+  justifyContent: 'space-around',
+  marginTop: '4%',
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 1 },
+  shadowOpacity: 0.2,
+  shadowRadius: 2,
+  elevation: 2,
+  borderRadius: 23,
+  alignItems: 'center',
+  height: moderateScale(40)
+ },
+ toggleBtn: {
+  height: moderateScale(40),
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: moderateScale(60),
+  borderRadius: 25
+ },
+ toggleText: {
+  fontFamily: FontFamily.latoRegular,
+  fontSize: 15
+ },
+ applyBtn: {
+  padding: moderateScale(14),
+  justifyContent: 'center',
+  alignItems: 'center',
+  alignSelf: 'center',
+  width: moderateScale(150),
+  backgroundColor: Colors.green,
+  borderRadius: 25,
+  marginTop: '15%'
+ },
+ applyText: {
+  color: Colors.white,
+  fontFamily: FontFamily.poppinRegular,
+  fontSize: 15
+ }
+});
