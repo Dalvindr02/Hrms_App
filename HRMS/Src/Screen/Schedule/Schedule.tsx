@@ -1,14 +1,14 @@
 import { useNavigation } from '@react-navigation/native';
 import React, { useEffect, useState } from 'react';
-import { Image, SafeAreaView, ScrollView, Text, View } from 'react-native';
+import { SafeAreaView, ScrollView, Text, View } from 'react-native';
 import Styles from './Styles';
-import { USER } from '../../Constants/Icons';
 import Colors from '../../Constants/Colors';
 import { moderateScale } from 'react-native-size-matters';
 import { Calendar } from 'react-native-calendars';
 import moment from 'moment';
 import FontFamily from '../../Constants/FontFamily';
 import TopHeader from '../../Component/TopHeader/TopHeader';
+import ScheduleLabel from '../../Component/ScheduleLabel/ScheduleLabel';
 const Schedule = () => {
  const navigation = useNavigation<any>();
  const [selected, setSelected] = useState('');
@@ -86,7 +86,7 @@ const Schedule = () => {
     <View style={Styles.container}>
      <TopHeader />
      <Text allowFontScaling={false} style={Styles.profileText}>
-      Presence
+      Schedule
      </Text>
      <View style={Styles.mapView}>
       <Calendar
@@ -117,18 +117,7 @@ const Schedule = () => {
         textDayHeaderFontSize: 15
        }}
       />
-      <View style={Styles.daysView}></View>
-      <View style={[Styles.daysView, { marginTop: 10 }]}>
-       <View style={Styles.daysInnerView}>
-        <View style={Styles.greenView} />
-       </View>
-       <View style={[Styles.daysInnerView, { width: moderateScale(90) }]}>
-        <View style={Styles.blackView} />
-       </View>
-       <View style={Styles.daysInnerView}>
-        <View style={Styles.redView} />
-       </View>
-      </View>
+      <ScheduleLabel />
       <View style={{ height: moderateScale(20) }} />
      </View>
     </View>

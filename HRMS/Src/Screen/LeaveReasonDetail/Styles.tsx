@@ -9,7 +9,7 @@ export default StyleSheet.create({
   backgroundColor: Colors.white
  },
  mainView: {
-  width: '100%',
+  width: '95%',
   justifyContent: 'center',
   backgroundColor: Colors.white,
   alignSelf: 'center',

@@ -91,7 +91,11 @@ export default function ApplyLeave() {
      ) : null}
      {item.id !== 8 ? (
       <TouchableOpacity
-       onPress={() => navigation.navigate('ApplyLeaveDetail')}
+       onPress={() =>
+        navigation.navigate('ApplyLeaveDetail', {
+         item: item
+        })
+       }
        style={[Styles.applyBtn, { backgroundColor: item?.color }]}>
        <Text allowFontScaling={false} style={Styles.btnText}>
         {item.id == 7 ? 'Encash' : 'Apply'}

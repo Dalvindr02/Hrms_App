@@ -87,7 +87,8 @@ export default StyleSheet.create({
   top: 9,
   marginTop: '5%',
   fontFamily: FontFamily.poppinRegular,
-  fontSize: 17
+  fontSize: 17,
+  color: Colors.black
  },
  logoutText: {
   fontFamily: FontFamily.poppinRegular,
@@ -162,19 +163,21 @@ export default StyleSheet.create({
   fontSize: 16
  },
  daysView: {
-  width: '95%',
-  justifyContent: 'space-between',
+  width: '90%',
+  //   justifyContent: 'center',
   alignItems: 'center',
-  flexDirection: 'row',
+  //   flexDirection: 'row',
   padding: 12,
-  alignSelf: 'center',
+  alignSelf: 'flex-start',
   marginTop: '12%'
  },
  daysInnerView: {
   flexDirection: 'row',
   justifyContent: 'space-between',
   alignItems: 'center',
-  width: moderateScale(59)
+  width: moderateScale(80),
+  margin: 3,
+  alignSelf: 'flex-start'
  },
  daysInnerText: {
   color: Colors.black,

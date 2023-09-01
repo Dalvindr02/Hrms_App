@@ -5,7 +5,8 @@ import {
  Platform,
  StyleSheet,
  View,
- SafeAreaView
+ SafeAreaView,
+ Image
 } from 'react-native';
 import 'react-native-gesture-handler';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -21,10 +22,7 @@ import Home from '../Screen/Home/Home';
 import Profile from '../Screen/Profile/Profile';
 import LeaveReasonDetail from '../Screen/LeaveReasonDetail/LeaveReasonDetail';
 import ApplyLeaveDetail from '../Screen/ApplyLeaveDetail/ApplyLeaveDetail';
-// import MainScreen from '../Screens/MainScreen/MainScreen';
-// import WorkSpace from '../Screens/WorkSpace/WorkSpace';
-// import Profile from '../Screens/Profile/Profile';
-// import Attendance from '../Screens/Attendance/Attendance';
+import { CHECKOUT } from '../Constants/Icons';
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
 
@@ -95,7 +93,11 @@ export default function BottomRoutes() {
          styles.iconStyle,
          { backgroundColor: focused ? 'gray' : 'none' }
         ]}>
-        <AntDesign size={22} name="calendar" color="white" />
+        <Image
+         style={{ width: moderateScale(21), height: moderateScale(21) }}
+         source={CHECKOUT}
+        />
+        {/* <AntDesign size={22} name="calendar" color="white" /> */}
        </View>
       )
      }}

@@ -172,7 +172,7 @@ export default StyleSheet.create({
   justifyContent: 'center',
   alignItems: 'center',
   alignSelf: 'center',
-  width: moderateScale(150),
+  width: moderateScale(140),
   backgroundColor: Colors.green,
   borderRadius: 25,
   marginTop: '15%'
@@ -181,5 +181,26 @@ export default StyleSheet.create({
   color: Colors.white,
   fontFamily: FontFamily.poppinRegular,
   fontSize: 15
+ },
+ sickText: {
+  fontSize: 17,
+  color: Colors.black,
+  fontFamily: FontFamily.poppinRegular,
+  marginLeft: '5%',
+  marginTop: '7%'
+ },
+ headingText: {
+  color: Colors.black,
+  fontFamily: FontFamily.poppinRegular,
+  fontSize: 17,
+  marginLeft: '5%',
+  marginTop: '8%'
+ },
+ btnMainView: {
+  flexDirection: 'row',
+  alignSelf: 'center',
+  alignItems: 'center',
+  justifyContent: 'space-around',
+  width: '100%'
  }
 });
