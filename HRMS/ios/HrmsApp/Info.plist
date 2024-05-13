@@ -39,6 +39,7 @@
 	<string>Your app needs access to your location when it is in use to provide relevant services.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Camera permission description</string>
+	
 	<key>NSCalendarsUsageDescription</key>
 	<string>Permission is required to access the device calendar for adding tasks.</string>
 	<key>NSContactsUsageDescription</key>
@@ -111,6 +112,14 @@
 		<string>Poppins-SemiBoldItalic.ttf</string>
 		<string>Poppins-Thin.ttf</string>
 		<string>Poppins-ThinItalic.ttf</string>
+		<string>FiraSans-Black.ttf</string>
+		<string>FiraSans-Bold.ttf</string>
+		<string>FiraSans-Light.ttf</string>
+		<string>FiraSans-Medium.ttf</string>
+		<string>FiraSans-Regular.ttf</string>
+		<string>FiraSans-SemiBold.ttf</string>
+		<string>FiraSans-SemiBoldItalic.ttf</string>
+		<string>FiraSans-Thin.ttf</string>
 	</array>
 </dict>
 </plist>

@@ -6,12 +6,12 @@ import FontFamily from '../../Constants/FontFamily';
 export default StyleSheet.create({
  container: {
   flex: 1,
-  backgroundColor: Colors.white
+  backgroundColor: Colors.grayBackground
  },
 
  listContainer: {
   alignSelf: 'center',
-  backgroundColor: Colors.white,
+  backgroundColor: Colors.grayBackground,
   //   shadowColor: Colors.redCarmine,
   //   shadowOffset: { width: 0, height: 1 },
   //   shadowOpacity: 0.2,
@@ -44,9 +44,9 @@ export default StyleSheet.create({
   backgroundColor: Colors.white,
   shadowColor: '#000',
   shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.2,
+  shadowOpacity: 0.1,
   shadowRadius: 2,
-  elevation: 4,
+  elevation: 1,
   borderRadius: 5
  },
  cardHeadingText: {

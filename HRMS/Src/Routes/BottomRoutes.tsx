@@ -19,69 +19,117 @@ import { createStackNavigator } from '@react-navigation/stack';
 import ApplyLeave from '../Screen/ApplyLeave/ApplyLeave';
 import Schedule from '../Screen/Schedule/Schedule';
 import Home from '../Screen/Home/Home';
-import Profile from '../Screen/Profile/Profile';
 import LeaveReasonDetail from '../Screen/LeaveReasonDetail/LeaveReasonDetail';
 import ApplyLeaveDetail from '../Screen/ApplyLeaveDetail/ApplyLeaveDetail';
-import { CHECKOUT } from '../Constants/Icons';
+import {
+ CALENDAR,
+ CHAT,
+ CHECKOUT,
+ HOMETAB,
+ LEAVE_TAB,
+ PROFILE_TAB
+} from '../Constants/Icons';
+import ToDoScreen from '../Screen/ToDoScreen/ToDoScreen';
+import Profile from '../Screen/Profile/Profile';
+import Account from '../Screen/Account/Account';
+import Chat from '../Screen/Chat/Chat';
+import Attendance from '../Screen/Attendance/Attendance';
+import ViewLeave from '../Screen/LeaveReasonDetail/ViewLeave/ViewLeave';
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
 
 export default function BottomRoutes() {
- const tabOffsetValue = useRef(new Animated.Value(0)).current;
-
  return (
   <SafeAreaView style={styles.container}>
    <Tab.Navigator
     screenOptions={{
      headerShown: false,
-     tabBarStyle: {
-      backgroundColor: Colors.black,
-      height: moderateScale(60),
-      bottom: Platform.OS == 'android' ? 2 : -6,
-      width: '94%',
-      alignItems: 'center',
-      alignSelf: 'center',
-      borderRadius: moderateScale(27),
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 0.5 },
-      shadowOpacity: 0.5,
-      shadowRadius: 2,
-      elevation: 5
-     }
+     tabBarStyle: styles.tabStyle
     }}
     //@ts-ignore
     tabBarOptions={{
      showLabel: false
     }}>
     <Tab.Screen
-     name="Home"
-     component={Home}
+     name="homeTab"
+     component={homeTab}
      options={{
       tabBarIcon: ({ focused }) => (
        <View
         style={[
-         styles.iconStyle,
-         { backgroundColor: focused ? 'gray' : 'none' }
+         styles.iconStyle
+         //  { backgroundColor: focused ? 'gray' : 'none' }
         ]}>
-        <Icon size={25} name="home-outline" color="white" />
+        <Image
+         style={{
+          width: moderateScale(24),
+          height: moderateScale(24),
+          tintColor: focused ? Colors.white : Colors.gray
+         }}
+         source={HOMETAB}
+        />
        </View>
       )
      }}
     />
     <Tab.Screen
-     name="Schedule"
-     component={Schedule}
+     name="scheduleTab"
+     component={scheduleTab}
      options={{
       tabBarIcon: ({ focused }) => (
        <View
         style={[
-         styles.iconStyle,
-         { backgroundColor: focused ? 'gray' : 'none' }
+         styles.iconStyle
+         //  { backgroundColor: focused ? 'gray' : 'none' }
         ]}>
-        <AntDesign size={22} name="calendar" color="white" />
+        <Image
+         style={{
+          width: moderateScale(24),
+          height: moderateScale(24),
+          tintColor: focused ? Colors.white : Colors.gray
+         }}
+         source={CALENDAR}
+        />
        </View>
       )
      }}
+    />
+    <Tab.Screen
+     name="chat"
+     component={Chat}
+     options={{
+      tabBarIcon: ({ focused }) => (
+       <View
+        style={{
+         width: moderateScale(60),
+         height: moderateScale(60),
+         justifyContent: 'center',
+         alignItems: 'center',
+         backgroundColor: Colors.black,
+         borderWidth: 2,
+         borderColor: Colors.white,
+         borderRadius: 40,
+         position: 'absolute',
+         bottom: Platform.OS == 'android' ? moderateScale(30) : moderateScale(5)
+        }}>
+        <Image
+         style={{
+          width: moderateScale(22),
+          height: moderateScale(22),
+          top: 1,
+          tintColor: focused ? Colors.white : Colors.gray
+         }}
+         source={CHAT}
+        />
+       </View>
+      )
+     }}
+     //  listeners={{
+     //   tabPress: (e) => {
+     //    // Prevent default action
+     //    e.preventDefault();
+     //   }
+     //  }}
     />
     <Tab.Screen
      name="leaveTab"
@@ -90,12 +138,16 @@ export default function BottomRoutes() {
       tabBarIcon: ({ focused }) => (
        <View
         style={[
-         styles.iconStyle,
-         { backgroundColor: focused ? 'gray' : 'none' }
+         styles.iconStyle
+         //  { backgroundColor: focused ? 'gray' : 'none' }
         ]}>
         <Image
-         style={{ width: moderateScale(21), height: moderateScale(21) }}
-         source={CHECKOUT}
+         style={{
+          width: moderateScale(24),
+          height: moderateScale(24),
+          tintColor: focused ? Colors.white : Colors.gray
+         }}
+         source={LEAVE_TAB}
         />
         {/* <AntDesign size={22} name="calendar" color="white" /> */}
        </View>
@@ -103,16 +155,23 @@ export default function BottomRoutes() {
      }}
     />
     <Tab.Screen
-     name="profile"
-     component={Profile}
+     name="profileTab"
+     component={profileTab}
      options={{
       tabBarIcon: ({ focused }) => (
        <View
         style={[
-         styles.iconStyle,
-         { backgroundColor: focused ? 'gray' : 'none' }
+         styles.iconStyle
+         //  { backgroundColor: focused ? 'gray' : 'none' }
         ]}>
-        <AntDesign size={22} name="user" color="white" />
+        <Image
+         style={{
+          width: moderateScale(21),
+          height: moderateScale(21),
+          tintColor: focused ? Colors.white : Colors.gray
+         }}
+         source={PROFILE_TAB}
+        />
        </View>
       )
      }}
@@ -128,6 +187,41 @@ const leaveTab = () => {
     headerShown: false
    }}>
    <Stack.Screen name="LeaveReasonDetail" component={LeaveReasonDetail} />
+   <Stack.Screen name="ApplyLeave" component={ApplyLeave} />
+   <Stack.Screen name="ApplyLeaveDetail" component={ApplyLeaveDetail} />
+   <Stack.Screen name="ViewLeave" component={ViewLeave} />
+  </Stack.Navigator>
+ );
+};
+const profileTab = () => {
+ return (
+  <Stack.Navigator
+   screenOptions={{
+    headerShown: false
+   }}>
+   <Stack.Screen name="Account" component={Account} />
+   <Stack.Screen name="Profile" component={Profile} />
+  </Stack.Navigator>
+ );
+};
+const scheduleTab = () => {
+ return (
+  <Stack.Navigator
+   screenOptions={{
+    headerShown: false
+   }}>
+   <Stack.Screen name="Schedule" component={Schedule} />
+   <Stack.Screen name="Attendance" component={Attendance} />
+  </Stack.Navigator>
+ );
+};
+const homeTab = () => {
+ return (
+  <Stack.Navigator
+   screenOptions={{
+    headerShown: false
+   }}>
+   <Stack.Screen name="Home" component={Home} />
    <Stack.Screen name="ApplyLeave" component={ApplyLeave} />
    <Stack.Screen name="ApplyLeaveDetail" component={ApplyLeaveDetail} />
   </Stack.Navigator>
@@ -163,5 +257,19 @@ const styles = StyleSheet.create({
   left: moderateScale(24),
   right: 0,
   borderRadius: moderateScale(20)
+ },
+ tabStyle: {
+  backgroundColor: Colors.black,
+  height: moderateScale(60),
+  bottom: Platform.OS == 'android' ? 2 : -6,
+  width: '94%',
+  alignItems: 'center',
+  alignSelf: 'center',
+  borderRadius: moderateScale(27),
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 0.5 },
+  shadowOpacity: 0.5,
+  shadowRadius: 2,
+  elevation: 5
  }
 });

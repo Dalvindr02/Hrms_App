@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
  FlatList,
  Image,
@@ -10,35 +10,32 @@ import {
 import TopHeader from '../../Component/TopHeader/TopHeader';
 import { moderateScale } from 'react-native-size-matters';
 import { USER } from '../../Constants/Icons';
-import Feather from 'react-native-vector-icons/Feather';
+import Entypo from 'react-native-vector-icons/Entypo';
 import Colors from '../../Constants/Colors';
 import FontFamily from '../../Constants/FontFamily';
 import Styles from './Styles';
 import { useNavigation } from '@react-navigation/native';
+import { getLeaveList } from '../../Modules/getLeaveList';
+import { useSelector, useDispatch } from 'react-redux';
+import moment from 'moment';
+import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
+import Loader from '../../Component/Loader';
 
 export default function LeaveReasonDetail() {
  const navigation = useNavigation<any>();
+ const dispatch = useDispatch();
+ const { loading } = useSelector((state: any) => state.getLeaveList);
+ const [leaveArr, setLeaveArr] = useState([]);
 
- const DATA = [
-  {
-   id: 1,
-   title: 'Short Day leave'
-  },
-  {
-   id: 2,
-   title: 'Casual  leave',
-   paid: 'paid'
-  },
-  {
-   id: 3,
-   title: 'Emergency leave',
-   paid: 'paid'
-  },
-  {
-   id: 2,
-   title: 'Casual leave'
-  }
- ];
+ const getUserLeaves = () => {
+  dispatch<any>(getLeaveList()).then((response: any) => {
+   console.warn('leave list 123', response?.payload.data?.leaves);
+   setLeaveArr(response?.payload.data?.leaves);
+  });
+ };
+ useEffect(() => {
+  getUserLeaves();
+ }, []);
  type ItemProps = { title: string };
  //@ts-ignore
  const leaveDetaiView = ({ item, index }) => {
@@ -46,20 +43,44 @@ export default function LeaveReasonDetail() {
    <View>
     <View style={Styles.listContainer}>
      <Image style={Styles.imageStyle} source={USER} />
-     <View>
-      <View style={Styles.textView}>
-       <Text style={Styles.itemHeadingText}>{item.title}</Text>
-       {item.paid == 'paid' ? (
-        <View style={Styles.paidView}>
-         <Text style={Styles.paidText}>{item.paid}</Text>
-        </View>
-       ) : null}
+     <View
+      style={{
+       width: moderateScale(187),
+       left: responsiveScreenWidth(3)
+      }}>
+      <View>
+       <Text
+        allowFontScaling={false}
+        style={[
+         Styles.paidText,
+         {
+          fontSize: 15,
+          color: Colors.black,
+          fontFamily: FontFamily.firaMedium,
+          marginTop: '1%'
+         }
+        ]}>
+        Leave type
+       </Text>
       </View>
-      <Text style={Styles.paidText}>Wed 22aug 2023</Text>
-      <Text style={Styles.paidText}>I have an urgent work</Text>
-      <Text style={Styles.paidText}>1 Day</Text>
+      <Text
+       allowFontScaling={false}
+       style={[Styles.paidText, { marginTop: '1%' }]}>
+       {moment(item?.date_from).format('ddd D MMMM YYYY')}
+      </Text>
+      <Text allowFontScaling={false} style={Styles.paidText}>
+       {item?.reason}
+      </Text>
+      <Text allowFontScaling={false} style={Styles.paidText}>
+       {item?.days} days
+      </Text>
      </View>
-     <Feather name="chevron-right" size={32} color={Colors.black} />
+     <Entypo
+      name="chevron-thin-right"
+      size={22}
+      color={Colors.pencilColor}
+      onPress={() => navigation.navigate('ViewLeave', { item: item })}
+     />
     </View>
     <View style={Styles.itemFooter} />
    </View>
@@ -69,30 +90,25 @@ export default function LeaveReasonDetail() {
  return (
   <SafeAreaView style={Styles.container}>
    <View style={Styles.container}>
-    <TopHeader />
+    <TopHeader
+     heading={'Leave'}
+     isButton={true}
+     onPress={() => navigation.navigate('ApplyLeave')}
+    />
     <View style={Styles.mainView}>
+     {loading == true ? (
+      <Loader loaderColor={{ backgrooundColor: Colors.darkOrange }} />
+     ) : null}
      <View style={Styles.listView}>
       <FlatList
-       data={DATA}
+       data={leaveArr}
        renderItem={leaveDetaiView}
        keyExtractor={(item) => item.id.toString()}
        showsHorizontalScrollIndicator={false}
        showsVerticalScrollIndicator={false}
       />
      </View>
-     <View style={{ height: moderateScale(70) }} />
-     <TouchableOpacity
-      onPress={() => navigation.navigate('ApplyLeave')}
-      style={Styles.applyBtn}>
-      <Text
-       style={{
-        color: Colors.white,
-        fontFamily: FontFamily.poppinRegular,
-        fontSize: 12
-       }}>
-       Apply
-      </Text>
-     </TouchableOpacity>
+     <View style={{ height: moderateScale(2) }} />
     </View>
    </View>
   </SafeAreaView>

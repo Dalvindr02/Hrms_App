@@ -2,24 +2,26 @@ import { StyleSheet } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../../Constants/Colors';
 import FontFamily from '../../Constants/FontFamily';
+import { responsiveScreenHeight } from 'react-native-responsive-dimensions';
 
 export default StyleSheet.create({
  container: {
   flex: 1,
-  backgroundColor: Colors.white
+  backgroundColor: Colors.grayBackground
  },
  mainView: {
   width: '95%',
   backgroundColor: Colors.white,
+  height: responsiveScreenHeight(63),
   padding: 7,
   borderRadius: 8,
   alignSelf: 'center',
   marginTop: '4%',
   shadowColor: '#000',
   shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.2,
+  shadowOpacity: 0.1,
   shadowRadius: 2,
-  elevation: 4
+  elevation: 1
  },
  btnView: {
   width: '97%',
@@ -28,11 +30,11 @@ export default StyleSheet.create({
   flexDirection: 'row',
   justifyContent: 'space-around',
   marginTop: '4%',
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.2,
-  shadowRadius: 2,
-  elevation: 2,
+  //   shadowColor: '#000',
+  //   shadowOffset: { width: 0, height: 1 },
+  //   shadowOpacity: 0.1,
+  //   shadowRadius: 2,
+  //   elevation: 1,
   borderRadius: 23
  },
  leaveBtn: {
@@ -67,12 +69,13 @@ export default StyleSheet.create({
  },
  dateText: {
   color: Colors.black,
-  fontSize: 16,
+  fontSize: 12,
   fontFamily: FontFamily.poppinRegular
  },
  dateIcon: {
-  width: moderateScale(25),
-  height: moderateScale(25)
+  width: moderateScale(17),
+  height: moderateScale(17),
+  tintColor: Colors.black
  },
  typeDaysView: {
   width: '97%',
@@ -149,9 +152,9 @@ export default StyleSheet.create({
   marginTop: '4%',
   shadowColor: '#000',
   shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.2,
+  shadowOpacity: 0.1,
   shadowRadius: 2,
-  elevation: 2,
+  elevation: 1,
   borderRadius: 23,
   alignItems: 'center',
   height: moderateScale(40)
@@ -168,12 +171,12 @@ export default StyleSheet.create({
   fontSize: 15
  },
  applyBtn: {
-  padding: moderateScale(14),
+  padding: moderateScale(12),
   justifyContent: 'center',
   alignItems: 'center',
   alignSelf: 'center',
   width: moderateScale(140),
-  backgroundColor: Colors.green,
+  backgroundColor: Colors.btnGreen,
   borderRadius: 25,
   marginTop: '15%'
  },

@@ -1,0 +1,123 @@
+import React, { useState } from 'react';
+import {
+ Image,
+ SafeAreaView,
+ ScrollView,
+ Text,
+ TouchableOpacity,
+ View
+} from 'react-native';
+import { moderateScale } from 'react-native-size-matters';
+import TopHeader from '../../../Component/TopHeader/TopHeader';
+import Colors from '../../../Constants/Colors';
+import { CLOCK, DATE_ICON } from '../../../Constants/Icons';
+import { TextInput } from 'react-native-gesture-handler';
+import Styles from './Styles';
+import moment from 'moment';
+import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
+export default function ViewLeave(props: any) {
+ const [toggleValue, setToggleValue] = useState(0);
+ const leaveData = props?.route?.params?.item;
+ console.warn(leaveData);
+ return (
+  <SafeAreaView style={Styles.container}>
+   <TopHeader heading={'Application'} />
+
+   <View style={Styles.container}>
+    {/* <Text style={Styles.headingText}>{leaveType}</Text> */}
+    <View style={Styles.mainView}>
+     <ScrollView showsVerticalScrollIndicator={false}>
+      <View style={Styles.dateMainView}>
+       <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
+        <Text allowFontScaling={false} style={Styles.dateText}>
+         leaveType
+        </Text>
+        <SimpleLineIcons name="arrow-down" size={18} color={Colors.black} />
+       </TouchableOpacity>
+       <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
+        <Text allowFontScaling={false} style={Styles.dateText}>
+         {leaveData?.days} Days
+        </Text>
+        {/* <SimpleLineIcons name="arrow-down" size={18} color={Colors.black} /> */}
+       </TouchableOpacity>
+      </View>
+      <View style={Styles.textView}>
+       <Text style={[Styles.dateText, { right: moderateScale(24) }]}>
+        Date From
+       </Text>
+       <Text style={[Styles.dateText, { left: moderateScale(5) }]}>
+        Date To
+       </Text>
+      </View>
+      <View style={Styles.dateMainView}>
+       <View style={Styles.startDateBtn}>
+        <Text allowFontScaling={false} style={Styles.dateText}>
+         {moment(leaveData?.date_from).format('ddd D MMM YYYY')}
+        </Text>
+        {/* <Image style={Styles.dateIcon} source={DATE_ICON} /> */}
+       </View>
+
+       <View style={Styles.startDateBtn}>
+        <Text allowFontScaling={false} style={Styles.dateText}>
+         {moment(leaveData?.date_to).format('ddd D MMM YYYY')}
+        </Text>
+       </View>
+      </View>
+      <View>
+       <View style={Styles.textView}>
+        <Text style={[Styles.dateText, { right: moderateScale(24) }]}>
+         Start Time
+        </Text>
+        <Text style={[Styles.dateText, { left: moderateScale(9) }]}>
+         End Time
+        </Text>
+       </View>
+       <View style={Styles.dateMainView}>
+        <View style={Styles.startDateBtn}>
+         <Text allowFontScaling={false} style={Styles.dateText}>
+          {leaveData?.from_time}
+         </Text>
+        </View>
+
+        <View style={Styles.startDateBtn}>
+         <Text allowFontScaling={false} style={Styles.dateText}>
+          {leaveData?.to_time}
+         </Text>
+        </View>
+       </View>
+       <View style={[Styles.totalBtn, { marginLeft: '4%', marginTop: '7%' }]}>
+        <Text
+         allowFontScaling={false}
+         style={[Styles.totalText, { fontSize: 11 }]}>
+         Total {leaveData?.time_hours} hours
+        </Text>
+       </View>
+      </View>
+
+      <View style={Styles.reasonView}>
+       <TextInput
+        value={leaveData?.reason}
+        allowFontScaling={false}
+        editable={false}
+        placeholder="Reason"
+        placeholderTextColor={Colors.black}
+        multiline={true}
+        style={Styles.reasonInput}
+       />
+      </View>
+
+      <View style={Styles.btnMainView}>
+       <TouchableOpacity style={Styles.applyBtn}>
+        <Text allowFontScaling={false} style={Styles.applyText}>
+         Apply
+        </Text>
+       </TouchableOpacity>
+      </View>
+      <View style={{ height: moderateScale(30) }} />
+     </ScrollView>
+    </View>
+   </View>
+   {/* <View style={{ height: moderateScale(50) }} /> */}
+  </SafeAreaView>
+ );
+}

@@ -1,0 +1,104 @@
+import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
+import axios, { AxiosResponse } from 'axios';
+import { BASE_URL } from '../Constants/ApiUrl';
+import { ApiResponse, create } from 'apisauce';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Alert } from 'react-native';
+// Define the async thunk for fetching user data
+type credential = {
+ id: number | string;
+ userId: string | number;
+ leaveType: string | number;
+ dateFrom: string;
+ dateTo: string;
+ reason: string;
+ timeFrom: string;
+ timeTo: string;
+ days: number | string;
+};
+
+export const applyUserLeave = createAsyncThunk(
+ 'applyUserLeave',
+ async ({
+  id,
+  userId,
+  leaveType,
+  dateFrom,
+  dateTo,
+  reason,
+  timeFrom,
+  timeTo,
+  days
+ }: credential) => {
+  console.warn('api params', {
+   id,
+   userId,
+   leaveType,
+   dateFrom,
+   dateTo,
+   reason,
+   timeFrom,
+   timeTo,
+   days
+  });
+  let token = await AsyncStorage.getItem('token');
+  const api = create({
+   baseURL: '', // Specify your API base URL
+   headers: {
+    Accept: 'application/json',
+    'Content-Type': 'multipart/form-data',
+    Authorization: `Bearer ${token}`
+   }
+  });
+
+  let data = new FormData();
+  data.append('id', id);
+  data.append('user_id', userId);
+  data.append('leaveType', leaveType);
+  data.append('dateFrom', dateFrom);
+  data.append('dateTo', dateTo);
+  data.append('reason', reason);
+  data.append('time_from', timeFrom);
+  data.append('time_to', timeTo);
+  data.append('number_of_days', days);
+  console.warn('all data', data);
+
+  try {
+   const response: any = await api.post(BASE_URL + 'leave-list', data, {});
+   console.warn('response from API', response.data);
+   // Check if response.data is defined before accessing its properties
+   const token = response?.data?.data?.token;
+   if (token) {
+    AsyncStorage.setItem('token', token.toString());
+   } else {
+    console.error('Token not found in response');
+   }
+
+   return response;
+  } catch (error) {
+   console.warn('Error in login:', error);
+   throw error;
+  }
+ }
+);
+// Define the user slice
+export const applyUserLeaveReducer = createSlice({
+ name: 'getUserProfile',
+ initialState: { data: [], loading: false, error: null } as any,
+ reducers: {},
+ extraReducers: (builder) => {
+  builder
+   .addCase(applyUserLeave.pending, (state) => {
+    state.loading = true;
+   })
+   .addCase(applyUserLeave.fulfilled, (state, action) => {
+    state.loading = false;
+    state.data = action.payload;
+   })
+   .addCase(applyUserLeave.rejected, (state, action) => {
+    state.loading = false;
+    // state.error = action.error.message;
+   });
+ }
+});
+export default applyUserLeaveReducer.reducer;

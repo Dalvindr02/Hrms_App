@@ -2,168 +2,129 @@ import { StyleSheet } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../../Constants/Colors';
 import FontFamily from '../../Constants/FontFamily';
+import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 
 export default StyleSheet.create({
  container: {
   flex: 1,
-  //   alignItems: 'center',
-  backgroundColor: Colors.white
+  backgroundColor: Colors.grayBackground
  },
- topView: {
-  width: '95%',
-  padding: 22,
-  justifyContent: 'space-between',
-  flexDirection: 'row',
-  backgroundColor: Colors.white,
-  alignSelf: 'center',
+
+ profileView: {
+  width: moderateScale(130),
+  height: moderateScale(130),
+  justifyContent: 'center',
   alignItems: 'center',
-  marginTop: '2%',
-  borderRadius: 8,
+  backgroundColor: Colors.white,
   shadowColor: '#000',
   shadowOffset: { width: 0, height: 1 },
   shadowOpacity: 0.2,
   shadowRadius: 2,
-  elevation: 4
+  elevation: 1,
+  alignSelf: 'center',
+  marginTop: '6%',
+  borderRadius: 100
+ },
+ nameText: {
+  fontFamily: FontFamily.medium,
+  fontSize: 21,
+  color: Colors.black,
+  textAlign: 'center'
+ },
+ mainInnerView: {
+  flexDirection: 'row',
+  justifyContent: 'space-evenly',
+  alignItems: 'center',
+  alignSelf: 'flex-start',
+  width: responsiveScreenWidth(47),
+  padding: 8,
+  marginLeft: '-3%'
+ },
+ iconStyle: {
+  width: moderateScale(21),
+  height: moderateScale(21)
+ },
+ languageIcon: {
+  width: moderateScale(21),
+  height: moderateScale(21)
+ },
+ mainView: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  width: responsiveScreenWidth(91),
+  padding: 8,
+  marginTop: '3%'
+ },
+ downText: {
+  fontFamily: FontFamily.poppinRegular,
+  fontSize: 11,
+  color: Colors.black,
+  textAlign: 'center',
+  top: 6
  },
  headingText: {
-  fontFamily: FontFamily.italic,
-  fontSize: 40,
-  color: Colors.black
- },
- imageView: {
-  width: moderateScale(105),
-  height: moderateScale(105),
-  justifyContent: 'center',
-  alignItems: 'center',
-  borderColor: Colors.black,
-  borderWidth: 4,
-  borderRadius: 70,
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.2,
-  shadowRadius: 2,
-  elevation: 4,
-  backgroundColor: Colors.white
- },
- imageStyle: {
-  width: moderateScale(102),
-  height: moderateScale(102),
-  alignSelf: 'center'
- },
- profileText: {
-  marginLeft: '4%',
-  top: 9,
-  marginTop: '5%',
-  fontFamily: FontFamily.poppinRegular,
-  fontSize: 15
- },
- mapView: {
-  width: '94%',
-  //   height: '62%',
-  padding: 2,
-  alignSelf: 'center',
-  //   justifyContent: 'center',
-  alignItems: 'center',
-  backgroundColor: Colors.white,
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.2,
-  shadowRadius: 2,
-  elevation: 4,
-  marginTop: '3%',
-  borderRadius: 7
- },
- editView: {
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  width: '88%',
-  alignItems: 'center',
-  marginTop: '5%'
- },
- codeText: {
-  top: 3,
-  fontFamily: FontFamily.poppinRegular,
-  fontSize: 13,
-  marginLeft: '8%'
- },
- editIconView: {
-  width: moderateScale(95),
-  height: moderateScale(95),
-  justifyContent: 'center',
-  alignItems: 'center',
-  borderRadius: 33
- },
- editImage: {
-  width: moderateScale(90),
-  height: moderateScale(90),
-  borderRadius: 90
- },
- editBtn: {
-  padding: 4,
-  position: 'absolute',
-  bottom: 0,
-  right: 12
- },
- editIcon: {
-  width: moderateScale(25),
-  height: moderateScale(25)
- },
- textInputView: {
-  width: '90%',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  flexDirection: 'row',
-  borderRadius: 8,
-  backgroundColor: '#F6F6F6',
-  padding: 5,
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.1,
-  shadowRadius: 2,
-  elevation: 2
- },
- inputStyle: {
-  width: '80%',
-  justifyContent: 'center',
-  alignItems: 'center',
-  borderRadius: 8,
-  height: 45,
-  marginLeft: '5%',
-  fontFamily: FontFamily.poppinRegular,
-  padding: 5
- },
- viewStyle: {
-  width: '90%',
-  justifyContent: 'center',
-  //    alignItems: 'center',
-  borderRadius: 8,
-  backgroundColor: '#F6F6F6',
-  height: moderateScale(55),
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.1,
-  shadowRadius: 2,
-  elevation: 2,
-  marginTop: '4%'
- },
- userText: {
-  fontSize: 15,
-  fontFamily: FontFamily.poppinRegular,
   color: Colors.black,
-  marginLeft: '8%'
+  fontFamily: FontFamily.firaMedium,
+  fontSize: 12,
+  marginLeft: '7%'
  },
- saveBtn: {
-  width: moderateScale(130),
-  padding: 10,
-  justifyContent: 'center',
+ textStyle: {
+  color: Colors.black,
+  fontFamily: FontFamily.firaRegular,
+  fontSize: 16
+ },
+ btnStyle: {
+  flexDirection: 'row',
+  justifyContent: 'space-around',
   alignItems: 'center',
-  backgroundColor: Colors.green,
-  marginTop: '10%',
-  borderRadius: 8
+  width: moderateScale(170),
+  padding: 13,
+  backgroundColor: Colors.white,
+  alignSelf: 'center',
+  //   shadowColor: '#000',
+  //   shadowOffset: { width: 0, height: 1 },
+  //   shadowOpacity: 0.2,
+  //   shadowRadius: 2,
+  //   elevation: 5,
+  borderRadius: 30,
+  borderWidth: 1.5,
+  borderColor: Colors.black,
+  marginTop: '18%'
  },
- saveText: {
-  fontSize: 16,
-  fontFamily: FontFamily.poppinRegular,
-  color: Colors.white
+ userIcon: {
+  width: moderateScale(135),
+  height: moderateScale(135),
+  borderRadius: 70
+ },
+ btnText: {
+  fontFamily: FontFamily.medium,
+  fontSize: 17,
+  color: 'red',
+  textAlign: 'center'
+ },
+ backBtn: {
+  padding: 8,
+  justifyContent: 'center',
+  alignSelf: 'flex-start',
+  marginTop: '3%'
+ },
+ userView: {
+  width: moderateScale(130),
+  height: moderateScale(130),
+  borderRadius: 70
+ },
+ nameIcon: {
+  width: moderateScale(22),
+  height: moderateScale(23),
+  marginLeft: responsiveScreenWidth(4)
+ },
+ emailView: {
+  flexDirection: 'row',
+  padding: 5,
+  width: '100%',
+  justifyContent: 'space-evenly',
+  alignItems: 'center',
+  marginLeft: '1%'
  }
 });

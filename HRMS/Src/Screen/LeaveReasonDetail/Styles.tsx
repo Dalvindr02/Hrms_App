@@ -2,30 +2,30 @@ import { StyleSheet } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../../Constants/Colors';
 import FontFamily from '../../Constants/FontFamily';
+import {
+ responsiveHeight,
+ responsiveScreenHeight
+} from 'react-native-responsive-dimensions';
 
 export default StyleSheet.create({
  container: {
   flex: 1,
-  backgroundColor: Colors.white
+  backgroundColor: Colors.grayBackground
  },
  mainView: {
   width: '95%',
   justifyContent: 'center',
   backgroundColor: Colors.white,
   alignSelf: 'center',
+  height: responsiveScreenHeight(63),
   alignItems: 'center',
-  padding: 8,
+  padding: 2,
   marginTop: '5%',
-  borderRadius: 6,
-  elevation: 4,
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.2,
-  shadowRadius: 2
+  borderRadius: 20
  },
  listView: {
   width: '90%',
-  height: moderateScale(350)
+  height: responsiveScreenHeight(62)
  },
  applyBtn: {
   width: '99%',
@@ -45,8 +45,9 @@ export default StyleSheet.create({
  },
  imageStyle: {
   width: moderateScale(70),
-  height: moderateScale(70),
-  top: '1%'
+  height: moderateScale(70)
+  //   top: '1%',
+  //   marginLeft: '1%'
  },
  textView: {
   flexDirection: 'row',
@@ -75,7 +76,7 @@ export default StyleSheet.create({
  itemFooter: {
   height: moderateScale(1),
   width: '99%',
-  backgroundColor: Colors.gray,
+  backgroundColor: Colors.lineColor,
   alignSelf: 'center',
   marginTop: '8%'
  }

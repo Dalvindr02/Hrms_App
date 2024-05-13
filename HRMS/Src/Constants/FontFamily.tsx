@@ -6,5 +6,10 @@ export default {
  poppinRegular: 'Poppins-Regular',
  italic: 'KaushanScript-Regular',
  latoLight: 'Lato-Light',
- poppinThin: 'Poppins-Thin'
+ poppinThin: 'Poppins-Thin',
+ firaRegular: 'FiraSans-Regular',
+ firaMedium: 'FiraSans-Medium',
+ firaThin: 'FiraSans-Thin',
+ firaSemiBold: 'FiraSans-SemiBold',
+ firaBold: 'FiraSans-Bold'
 };

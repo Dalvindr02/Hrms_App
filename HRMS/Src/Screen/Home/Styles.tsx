@@ -2,149 +2,232 @@ import { StyleSheet } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../../Constants/Colors';
 import FontFamily from '../../Constants/FontFamily';
+import {
+ responsiveHeight,
+ responsiveScreenHeight,
+ responsiveScreenWidth
+} from 'react-native-responsive-dimensions';
 
 export default StyleSheet.create({
  container: {
   flex: 1,
-  backgroundColor: Colors.white
+  backgroundColor: Colors.grayBackground
  },
  topView: {
   width: '95%',
-  padding: 7,
+  padding: 1,
   justifyContent: 'center',
   alignSelf: 'center',
   backgroundColor: Colors.white,
   marginTop: '4%',
-  borderRadius: 9,
-  elevation: 4,
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.1,
-  shadowRadius: 2
+  borderRadius: 14
  },
- monthText: {
-  color: Colors.black,
-  fontSize: 20,
-  fontFamily: FontFamily.latoRegular,
-  marginLeft: '5%',
-  marginTop: '3%'
- },
+
  activityView: {
-  width: '100%',
+  width: responsiveScreenWidth(90),
   padding: 7,
   justifyContent: 'space-around',
   alignItems: 'center',
   flexDirection: 'row',
   alignSelf: 'center',
-  marginTop: '5%'
+  marginLeft: '-5%'
  },
- coloredBox: {
-  width: moderateScale(50),
-  height: moderateScale(50),
-  justifyContent: 'center',
+ mainView: {
+  width: '100%',
+  padding: 15,
+  alignSelf: 'center',
   alignItems: 'center',
-  backgroundColor: Colors.lightSkyBlue,
+  justifyContent: 'space-between',
+  flexDirection: 'row',
   borderRadius: 7
  },
- boxText: {
-  color: Colors.black,
+ mainHeading: {
+  fontFamily: FontFamily.firaMedium,
+  fontSize: 22,
+  color: Colors.black
+ },
+ dateView: {
+  fontFamily: FontFamily.firaRegular,
   fontSize: 14,
-  fontFamily: FontFamily.latoRegular
+  color: Colors.pencilColor
  },
- boxHeadingText: {
-  color: Colors.black,
-  fontSize: 13,
-  fontFamily: FontFamily.latoRegular,
-  marginTop: '14%'
+ headerIcon: {
+  width: moderateScale(70),
+  height: moderateScale(70),
+  borderRadius: moderateScale(40)
  },
- hoursText: {
+ textWidth: {
+  width: moderateScale(210)
+ },
+ welcomeText: {
+  color: Colors.lightDarkOrange,
+  fontFamily: FontFamily.firaMedium,
+  fontSize: 19,
+  marginLeft: '7%'
+ },
+ dayText: {
   color: Colors.black,
-  fontSize: 13,
-  fontFamily: FontFamily.latoRegular
+  fontFamily: FontFamily.firaMedium,
+  fontSize: 16,
+  marginLeft: '7%'
+ },
+ dateText: {
+  color: Colors.pencilColor,
+  fontFamily: FontFamily.firaRegular,
+  fontSize: 16
+ },
+ headingText: {
+  color: Colors.black,
+  fontFamily: FontFamily.firaMedium,
+  fontSize: 18,
+  marginLeft: '4%',
+  marginTop: '5%'
+ },
+ checkInView: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  width: responsiveScreenWidth(100),
+  alignItems: 'center',
+  padding: 9,
+  marginTop: moderateScale(1)
+ },
+ checkInnnerView: {
+  backgroundColor: Colors.white,
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: responsiveScreenWidth(45),
+  borderRadius: 20
+ },
+ checkInIcon: {
+  width: moderateScale(47.4),
+  height: moderateScale(41.6),
+  right: responsiveScreenWidth(15),
+  marginTop: moderateScale(5)
+ },
+ checkInText: {
+  color: Colors.black,
+  fontFamily: FontFamily.firaMedium,
+  fontSize: 14
+ },
+ checkInTime: {
+  color: Colors.green,
+  fontFamily: FontFamily.firaMedium,
+  fontSize: 20
+ },
+ attendanceView: {
+  flexDirection: 'row',
+  justifyContent: 'space-around',
+  alignSelf: 'center',
+  alignItems: 'center',
+  width: responsiveScreenWidth(97),
+  padding: 4,
+  backgroundColor: Colors.white,
+  borderRadius: 20,
+  marginTop: '3%'
+ },
+ coloredView: {
+  backgroundColor: Colors.lightBlue,
+  justifyContent: 'center',
+  alignItems: 'center',
+  height: moderateScale(52),
+  width: moderateScale(52),
+  borderRadius: 36,
+  marginTop: responsiveScreenHeight(2)
+ },
+ viewText: {
+  color: Colors.blueCard,
+  fontFamily: FontFamily.firaMedium,
+  fontSize: 16
  },
  daysText: {
   color: Colors.black,
-  fontSize: 13,
-  fontFamily: FontFamily.latoRegular
+  fontFamily: FontFamily.firaRegular,
+  fontSize: 9
  },
- lineStyle: {
-  height: 1,
-  width: '91%',
-  backgroundColor: Colors.gray,
-  alignSelf: 'center',
-  marginTop: '5%'
- },
- scheduleView: {
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  width: '96%',
+ leaveBtn: {
+  width: moderateScale(140),
+  borderRadius: 11,
+  height: moderateScale(33),
+  justifyContent: 'center',
   alignItems: 'center',
-  alignSelf: 'center',
-  marginTop: '7%',
-  marginLeft: '2%'
+  backgroundColor: Colors.btnGreen,
+  top: moderateScale(4)
  },
- scheduleText: {
+ leaveText: {
+  color: Colors.white,
+  fontSize: 11,
+  fontFamily: FontFamily.firaMedium
+ },
+ viewTextStyle: {
   color: Colors.black,
-  fontSize: 16,
-  fontFamily: FontFamily.latoRegular
+  fontFamily: FontFamily.firaRegular,
+  fontSize: 13
  },
- upcomingHeading: {
-  marginLeft: '5%',
-  marginTop: '5%',
-  color: Colors.black,
-  fontSize: 17
- },
- upcomingView: {
-  width: '97%',
-  padding: 7,
-  justifyContent: 'center',
-  alignSelf: 'center',
-  backgroundColor: Colors.white,
-  marginTop: '4%',
-  //  flexDirection: 'row',
-  borderRadius: 9,
-  elevation: 4,
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.2,
-  shadowRadius: 2
- },
- upcomingColoredBox: {
-  width: moderateScale(150),
-  justifyContent: 'center',
-  height: moderateScale(200),
-  padding: 7,
-  backgroundColor: Colors.aquaCard,
-  borderRadius: 12
- },
- mainColoredView: {
-  width: moderateScale(340),
-  justifyContent: 'space-around',
+ eventHeadingView: {
+  width: responsiveScreenWidth(99),
+  justifyContent: 'space-between',
+  padding: 4,
+  alignItems: 'center',
   flexDirection: 'row',
   alignSelf: 'center',
-  backgroundColor: Colors.white
+  top: 4
  },
- dateText: {
-  color: Colors.black,
-  fontFamily: FontFamily.latoBlack,
-  fontSize: 31
-  //  marginTop: '2%'
+ viewAll: {
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  flexDirection: 'row',
+  width: moderateScale(90),
+  marginTop: '3%'
  },
- augustText: {
-  color: Colors.black,
-  fontFamily: FontFamily.poppinRegular,
-  fontSize: 19
+ eventView: {
+  backgroundColor: Colors.white,
+  marginTop: '3%',
+  width: responsiveScreenWidth(97),
+  borderRadius: 20,
+  justifyContent: 'center',
+  padding: 8,
+  alignSelf: 'center'
  },
- independentText: {
-  color: Colors.black,
-  fontFamily: FontFamily.latoBlack,
-  fontSize: 17,
-  marginTop: moderateScale(20)
+ eventMainView: {
+  width: responsiveScreenWidth(95),
+  flexDirection: 'row',
+  justifyContent: 'space-around',
+  alignItems: 'center',
+  padding: 8,
+  alignSelf: 'center'
  },
- nationalHoliday: {
+ eventImage: {
+  width: moderateScale(50),
+  height: moderateScale(50)
+ },
+ eventTextView: {
+  width: moderateScale(160),
+  marginLeft: '5%'
+ },
+ eventMainHeading: {
   color: Colors.black,
-  fontFamily: FontFamily.poppinRegular,
-  fontSize: 15,
-  marginTop: moderateScale(20)
+  fontFamily: FontFamily.firaMedium,
+  fontSize: 12
+ },
+ eventDateText: {
+  color: Colors.pencilColor,
+  fontFamily: FontFamily.firaRegular,
+  fontSize: 10
+ },
+ eventBtn: {
+  backgroundColor: Colors.blueCard,
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: moderateScale(138),
+  height: responsiveHeight(4),
+  borderRadius: 9
+ },
+ holidayView: {
+  backgroundColor: Colors.pink,
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: moderateScale(50),
+  height: moderateScale(50),
+  borderRadius: 30
  }
 });
