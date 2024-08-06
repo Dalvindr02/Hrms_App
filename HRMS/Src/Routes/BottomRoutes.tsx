@@ -11,8 +11,7 @@ import {
 import 'react-native-gesture-handler';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 //@ts-ignore
-import Icon from 'react-native-vector-icons/Ionicons';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../Constants/Colors';
 import { createStackNavigator } from '@react-navigation/stack';
@@ -29,7 +28,6 @@ import {
  LEAVE_TAB,
  PROFILE_TAB
 } from '../Constants/Icons';
-import ToDoScreen from '../Screen/ToDoScreen/ToDoScreen';
 import Profile from '../Screen/Profile/Profile';
 import Account from '../Screen/Account/Account';
 import Chat from '../Screen/Chat/Chat';
@@ -127,7 +125,7 @@ export default function BottomRoutes() {
      //  listeners={{
      //   tabPress: (e) => {
      //    // Prevent default action
-     //    e.preventDefault();
+     //    e.preventDefault();`
      //   }
      //  }}
     />

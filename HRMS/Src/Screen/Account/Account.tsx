@@ -175,10 +175,6 @@ const Account = () => {
      </TouchableOpacity>
      <View style={{ height: responsiveScreenHeight(10) }} />
     </ScrollView>
-
-    <Text>
-     {Number(50000) - Number(7500) - Number(1400) - Number(1500) - Number(1000)}
-    </Text>
    </View>
   </SafeAreaView>
  );

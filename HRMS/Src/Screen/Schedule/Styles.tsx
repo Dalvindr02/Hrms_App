@@ -240,7 +240,7 @@ export default StyleSheet.create({
   width: responsiveScreenWidth(78)
  },
  eventTitle: {
-  color: Colors.white,
+  color: Colors.black,
   fontFamily: FontFamily.firaMedium,
   fontSize: 16,
   top: moderateScale(4),

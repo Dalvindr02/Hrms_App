@@ -28,14 +28,13 @@ const Schedule = () => {
    month: currentMonth ? currentMonth : currentDate
   };
   dispatch<any>(getAvailability(data)).then((response: any) => {
-   console.warn('leave list 123', response);
+   console.warn('leave list 123', response?.payload?.data[0]);
    const listArr: any = {};
-
    response?.payload?.data.forEach(
     (event: {
      start: string | number | Date;
      end: string | number | Date;
-     title: any;
+     titles: any;
      event_color: any;
     }) => {
      const startDate = new Date(event.start);
@@ -48,8 +47,8 @@ const Schedule = () => {
        listArr[dateString] = [];
       }
       listArr[dateString].push({
-       name: event.title,
-       description: event.title,
+       name: event?.titles,
+       description: event?.titles,
        day: dateString,
        //  //@ts-ignore
        color: event?.event_color // You can modify this based on your logic
@@ -87,7 +86,7 @@ const Schedule = () => {
     onDayPress={(date: any) => {
      setCurrentMonth(date.dateString), getUserAvailability();
     }}
-    renderItem={(item, isFirst) => (
+    renderItem={(item: any, isFirst: any) => (
      //@ts-ignore
      <View style={[Styles.eventView, { backgroundColor: item?.color }]}>
       <Text allowFontScaling={false} style={Styles.eventTitle}>

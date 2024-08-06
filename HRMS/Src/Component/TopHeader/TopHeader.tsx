@@ -6,11 +6,13 @@ import Colors from '../../Constants/Colors';
 import Feather from 'react-native-vector-icons/Feather';
 import { useNavigation } from '@react-navigation/native';
 export default function TopHeader(props: any) {
- const navigation = useNavigation();
+ const navigation = useNavigation<any>();
  return (
   <View style={Styles.mainView}>
    <View style={Styles.textWidth}>
-    <Image style={Styles.menuIcon} source={MENU} />
+    <TouchableOpacity onPress={() => navigation.toggleDrawer()}>
+     <Image style={Styles.menuIcon} source={MENU} />
+    </TouchableOpacity>
     {props.isBack == false ? null : (
      <View
       style={{

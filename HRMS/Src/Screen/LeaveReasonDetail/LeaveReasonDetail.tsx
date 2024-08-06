@@ -96,9 +96,7 @@ export default function LeaveReasonDetail() {
      onPress={() => navigation.navigate('ApplyLeave')}
     />
     <View style={Styles.mainView}>
-     {loading == true ? (
-      <Loader loaderColor={{ backgrooundColor: Colors.darkOrange }} />
-     ) : null}
+     {loading == true ? <Loader /> : null}
      <View style={Styles.listView}>
       <FlatList
        data={leaveArr}

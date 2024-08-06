@@ -91,7 +91,7 @@ const Login = () => {
     console.warn('res login api', response?.payload?.data?.status);
     if (response.payload?.data.status == true) {
      showToast('Login successfully');
-     navigation.navigate('MainTab');
+     navigation.navigate('DrawerNavigator');
      saveData(response.payload?.data);
     } else if (response.payload?.data.status == false) {
      showToast('Invalid Credentials');
@@ -131,7 +131,7 @@ const Login = () => {
    SetuserId(userId);
    setLoader(false);
    if (userId !== '' && userId !== null) {
-    navigation.navigate('MainTab');
+    navigation.navigate('DrawerNavigator');
    }
   })();
  }, []);

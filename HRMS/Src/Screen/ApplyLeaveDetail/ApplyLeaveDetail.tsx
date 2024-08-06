@@ -86,7 +86,6 @@ export default function ApplyLeaveDetail(props: any) {
   //    hour: selectedTime.hour(),
   //    minute: selectedTime.minute()
   //   });
-
   //   if (selectedDateTime.isBefore(currentTime)) {
   //    // Show an alert if the selected time is earlier than the current time
   //    showToast('Invalid Time,Please select a future time.');
