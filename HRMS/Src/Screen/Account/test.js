@@ -1,9 +1,10 @@
 let data =
- Number(26000) -
- Number(10000) -
- Number(2000) -
- Number(1780) -
- Number(1800) -
- Number(730) +
+ Number(55000) -
+ Number(11000) -
+ Number(647) -
+ Number(700) -
+ Number(12000) -
+ Number(3600) -
  Number(6000);
 console.log(data);
+//october

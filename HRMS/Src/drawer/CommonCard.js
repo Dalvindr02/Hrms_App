@@ -48,35 +48,12 @@ const CommonCard = ({
       style={{
        marginLeft: responsiveScreenWidth(11),
        fontFamily: FontFamily.medium,
-       //  color: Colors.pencilColor,
        color: textColor,
        fontSize: 16
       }}>
       {title}
      </Text>
     </View>
-    {/* {count && (
-          <View
-            style={{
-              backgroundColor: newColor ? newColor : bgColor ? bgColor : '#fff',
-              height: 35,
-              borderRadius: 20,
-              paddingTop: 10,
-              paddingBottom: 10,
-              paddingLeft: 20,
-              paddingRight: 20,
-              marginRight: 10,
-            }}>
-            <Text
-              style={{
-                color: isNew ? '#fff' : bgColor ? 'red' : '#000',
-                fontWeight: '600',
-                fontSize: 16,
-              }}>
-              {count}
-            </Text>
-          </View>
-        )} */}
    </TouchableOpacity>
   </View>
  );

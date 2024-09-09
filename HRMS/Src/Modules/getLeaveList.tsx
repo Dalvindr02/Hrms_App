@@ -1,7 +1,6 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import axios, { AxiosResponse } from 'axios';
-import { BASE_URL } from '../Constants/ApiUrl';
-import { ApiResponse, create } from 'apisauce';
+import { BASE_URL, LIVE_URL } from '../Constants/ApiUrl';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 // Define the async thunk for fetching user data
 type credential = {
@@ -26,6 +25,7 @@ interface MyResponse {
 
 export const getLeaveList = createAsyncThunk('getLeaveList', async (id) => {
  let token = await AsyncStorage.getItem('token');
+ let userId = await AsyncStorage.getItem('userId');
  console.warn('token in redux', token);
  const headers = {
   Accept: 'application/json',

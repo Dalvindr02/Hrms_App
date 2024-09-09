@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">HRMS</string>
+    <string name="widget_hello_description" translatable="false">Hrms Widget</string>
 </resources>

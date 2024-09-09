@@ -25,7 +25,7 @@ export default StyleSheet.create({
  },
  dateView: {
   fontFamily: FontFamily.firaMedium,
-  fontSize: 24,
+  fontSize: 18,
   color: Colors.black,
   marginTop: '10%'
  },
@@ -39,8 +39,8 @@ export default StyleSheet.create({
   marginTop: '4%'
  },
  menuIcon: {
-  width: moderateScale(34),
-  height: moderateScale(34),
+  width: moderateScale(23),
+  height: moderateScale(23),
   right: moderateScale(5),
   tintColor: Colors.black
  },

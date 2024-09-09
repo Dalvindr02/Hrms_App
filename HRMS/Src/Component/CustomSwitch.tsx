@@ -10,11 +10,11 @@ const CustomSwitch = ({
  option2,
  onSelectSwitch,
  selectionColor
-}) => {
+}: any) => {
  const [getSelectionMode, setSelectionMode] = useState(selectionMode);
  const [getRoundCorner, setRoundCorner] = useState(roundCorner);
 
- const updatedSwitchData = (val) => {
+ const updatedSwitchData = (val: any) => {
   setSelectionMode(val);
   onSelectSwitch(val);
  };
@@ -38,13 +38,13 @@ const CustomSwitch = ({
      onPress={() => Alert.alert('2')}
      style={{
       flex: 1,
-
       backgroundColor: getSelectionMode == 1 ? selectionColor : 'white',
       borderRadius: getRoundCorner ? 25 : 0,
       justifyContent: 'center',
       alignItems: 'center'
      }}>
      <Text
+      allowFontScaling={false}
       style={{
        color: getSelectionMode == 1 ? 'white' : selectionColor
       }}>
@@ -56,13 +56,13 @@ const CustomSwitch = ({
      onPress={() => Alert.alert('2')}
      style={{
       flex: 1,
-
       backgroundColor: getSelectionMode == 2 ? selectionColor : 'white',
       borderRadius: getRoundCorner ? 25 : 0,
       justifyContent: 'center',
       alignItems: 'center'
      }}>
      <Text
+      allowFontScaling={false}
       style={{
        color: getSelectionMode == 2 ? 'white' : selectionColor
       }}>

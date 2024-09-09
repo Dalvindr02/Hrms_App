@@ -4,13 +4,15 @@ import { BELL, MENU, USER } from '../../Constants/Icons';
 import Styles from './Styles';
 import Colors from '../../Constants/Colors';
 import Feather from 'react-native-vector-icons/Feather';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { useNavigation } from '@react-navigation/native';
+import { moderateScale } from 'react-native-size-matters';
 export default function TopHeader(props: any) {
  const navigation = useNavigation<any>();
  return (
   <View style={Styles.mainView}>
    <View style={Styles.textWidth}>
-    <TouchableOpacity onPress={() => navigation.toggleDrawer()}>
+    <TouchableOpacity disabled={true} onPress={() => navigation.toggleDrawer()}>
      <Image style={Styles.menuIcon} source={MENU} />
     </TouchableOpacity>
     {props.isBack == false ? null : (
@@ -24,8 +26,9 @@ export default function TopHeader(props: any) {
       }}>
       <Feather
        name="chevron-left"
-       size={35}
+       size={25}
        color={Colors.black}
+       style={{ left: 12 }}
        onPress={() => navigation.goBack()}
       />
      </View>
@@ -39,8 +42,12 @@ export default function TopHeader(props: any) {
      {props.heading}
     </Text>
    </View>
-   <Image style={Styles.bellStyle} source={BELL} />
-
+   <FontAwesome5
+    name="bell"
+    size={24}
+    style={{ bottom: moderateScale(15) }}
+    color={Colors.black}
+   />
    {props.isButton == true ? (
     <View style={Styles.btnView}>
      <TouchableOpacity onPress={props.onPress} style={Styles.btnStyle}>

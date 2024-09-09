@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import {
+ Alert,
+ BackHandler,
  Image,
  SafeAreaView,
  ScrollView,
@@ -16,11 +18,12 @@ import Styles from './Styles';
 import moment from 'moment';
 import { showToast } from '../../Component/ShowMessages';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
-import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
 import { applyUserLeave } from '../../Modules/applyUserLeave';
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { useAppSelector } from '../../store';
-
+import { Dropdown } from 'react-native-element-dropdown';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import DocumentPicker from 'react-native-document-picker';
 export default function ApplyLeaveDetail(props: any) {
  const userData = useAppSelector((state) => state.dataStore.user);
  const [reason, setReason] = useState('');
@@ -29,19 +32,81 @@ export default function ApplyLeaveDetail(props: any) {
  const [isEndDatePicker, setisEndDatePicker] = useState(false);
  const [dayDifference, setdayDifference] = useState('');
  const [endTime, setEndTime] = useState('');
- console.warn(props.route.params.item);
+ console.warn(props?.route?.params?.item);
  const leaveData = props?.route?.params?.item;
  const [isStartTimeOpen, setStartTimeOpen] = useState(false);
  const [isEndTimeOpen, setEndTimeOpen] = useState(false);
  const [startDate, setstartDate] = useState('');
  const [endDate, SetEndDate] = useState('');
  const dispatch = useDispatch();
+
  const showStartTimePicker = () => {
   setStartTimeOpen(true);
  };
  const hideStartTimePicker = () => {
   setStartTimeOpen(false);
  };
+
+ const data = [
+  { label: 'Days', value: 1 },
+  { label: 'Hours', value: 2 }
+ ];
+ const halfData = [
+  { label: '1st Half', value: 1 },
+  { label: '2nd half', value: 2 },
+  { label: 'Full Day', value: 3 }
+ ];
+ const [value, setValue] = useState<any>(null);
+ const [timeValue, settimeValue] = useState<any>('');
+ const [typeValue, settypeValue] = useState('');
+ const [isFocus, setIsFocus] = useState(false);
+ const [halfValue, sethalfValue] = useState<any>(null);
+ const [ishalfFocus, setIshalfFocus] = useState(false);
+ const navigation = useNavigation();
+
+ const selectOneFile = async () => {
+  //Opening Document Picker for selection of one file
+  try {
+   const res = await DocumentPicker.pick({
+    type: [DocumentPicker.types.allFiles]
+   });
+   //Printing the log realted to the file
+   console.warn('res : ' + JSON.stringify(res));
+   const url = res[0].uri;
+   console.warn('URI', url);
+   //  SetaudioFile(url);
+   //  SetSongName(res[0].name);
+   console.warn('Type : ' + res[0].type);
+  } catch (err) {
+   //Handling any exception (If any)
+   if (DocumentPicker.isCancel(err)) {
+    //If user canceled the document selection
+    showToast('Document Selection Cancel');
+   } else {
+    //For Unknown Error
+    showToast('Unknown Error: ' + JSON.stringify(err));
+    throw err;
+   }
+  }
+ };
+ useFocusEffect(
+  React.useCallback(() => {
+   const onBackPress = () => {
+    navigation.goBack();
+    // Return true to stop default back navigaton
+    // Return false to keep default back navigaton
+    return true;
+   };
+
+   // Add Event Listener for hardwareBackPress
+   BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+   return () => {
+    // Once the Screen gets blur Remove Event Listener
+    BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+   };
+  }, [])
+ );
  const confirmStartTime = (time: any) => {
   console.warn('A date has been picked: ', time);
   setStartTime(moment(time).format('h'));
@@ -110,13 +175,13 @@ export default function ApplyLeaveDetail(props: any) {
   console.warn('A date has been picked: ', date);
   //   let myDate = moment(date).format('YYYY-MM-DD');
   const utcDate = moment.utc(date);
-  // Get the local offset in minutes
+  //   Get the local offset in minutes
   const localOffset = moment().utcOffset();
-  // Apply the local offset to the UTC date to get the local date
+  //    Apply the local offset to the UTC date to get the local date
   const localDate = utcDate.utcOffset(localOffset);
-  // Format the local date as per your requirement (e.g., 'YYYY-MM-DD')
+  //    Format the local date as per your requirement (e.g., 'YYYY-MM-DD')`
   const formattedLocalDate = localDate.format('YYYY-MM-DD');
-  // Now `formattedLocalDate` contains the date converted to the local time zone
+  //    Now `formattedLocalDate` contains the date converted to the local time zone
   console.log('Local Date:', formattedLocalDate);
   setstartDate(formattedLocalDate);
   hideDatePicker();
@@ -141,7 +206,7 @@ export default function ApplyLeaveDetail(props: any) {
 
   console.warn('Difference in days:', differenceInDays);
 
-  setdayDifference(differenceInDays);
+  setdayDifference(differenceInDays == '0' || 0 ? 1 : differenceInDays + 1);
   SetEndDate(endDateMoment.format('YYYY-MM-DD')); // You can directly set the formatted date
   hideEndDatePicker();
  };
@@ -188,19 +253,54 @@ export default function ApplyLeaveDetail(props: any) {
       <View style={Styles.dateMainView}>
        <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
-         {leaveData?.leaveType}
+         {leaveData?.leave_type}
         </Text>
-        {/* <SimpleLineIcons name="arrow-down" size={18} color={Colors.black} /> */}
        </TouchableOpacity>
-       <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
-        <Text
-         allowFontScaling={false}
-         style={[Styles.dateText, { fontSize: 13 }]}>
-         Days
-        </Text>
-        <SimpleLineIcons name="arrow-down" size={18} color={Colors.black} />
-       </TouchableOpacity>
+
+       <Dropdown
+        style={[Styles.dropdown]}
+        placeholderStyle={Styles.placeholderStyle}
+        selectedTextStyle={Styles.selectedTextStyle}
+        inputSearchStyle={Styles.inputSearchStyle}
+        iconStyle={Styles.iconStyle}
+        data={data}
+        maxHeight={300}
+        labelField="label"
+        valueField="value"
+        placeholder={!isFocus ? 'Select ' : '...'}
+        value={value}
+        onFocus={() => setIsFocus(true)}
+        onBlur={() => setIsFocus(false)}
+        onChange={(item) => {
+         setValue(item.value);
+         settimeValue(item?.label);
+         setIsFocus(false);
+        }}
+       />
       </View>
+      {timeValue == 'Days' ? (
+       <Dropdown
+        style={[Styles.dropdown, { marginTop: '5%', marginLeft: '4%' }]}
+        placeholderStyle={[Styles.placeholderStyle, { fontSize: 14 }]}
+        selectedTextStyle={Styles.selectedTextStyle}
+        inputSearchStyle={Styles.inputSearchStyle}
+        iconStyle={Styles.iconStyle}
+        data={halfData}
+        maxHeight={300}
+        labelField="label"
+        valueField="value"
+        placeholder={!ishalfFocus ? 'Absent For' : '...'}
+        value={halfValue}
+        onFocus={() => setIshalfFocus(true)}
+        onBlur={() => setIshalfFocus(false)}
+        onChange={(item) => {
+         sethalfValue(item.value);
+         settypeValue(item?.label);
+         setIshalfFocus(false);
+        }}
+       />
+      ) : null}
+
       <View style={Styles.dateMainView}>
        <DateTimePickerModal
         isVisible={isDatePickerVisible}
@@ -233,6 +333,7 @@ export default function ApplyLeaveDetail(props: any) {
         <Image style={Styles.dateIcon} source={DATE_ICON} />
        </TouchableOpacity>
       </View>
+
       <View>
        <View style={Styles.dateMainView}>
         <DateTimePickerModal
@@ -241,39 +342,64 @@ export default function ApplyLeaveDetail(props: any) {
          onConfirm={confirmStartTime}
          onCancel={hideStartTimePicker}
         />
-        <TouchableOpacity
-         onPress={() => showStartTimePicker()}
-         style={Styles.startDateBtn}>
-         <Text allowFontScaling={false} style={Styles.dateText}>
-          {startTime == '' ? ' Start Time' : startTime}
-         </Text>
-         <Image style={Styles.dateIcon} source={CLOCK} />
-        </TouchableOpacity>
+        {timeValue == 'Hours' && (
+         <TouchableOpacity
+          onPress={() => showStartTimePicker()}
+          style={Styles.startDateBtn}>
+          <Text allowFontScaling={false} style={Styles.dateText}>
+           {startTime == '' ? ' Start Time' : startTime}
+          </Text>
+          <Image style={Styles.dateIcon} source={CLOCK} />
+         </TouchableOpacity>
+        )}
         <DateTimePickerModal
          isVisible={isEndTimeOpen}
          mode="time"
          onConfirm={confirmEndTime}
          onCancel={hideEndTimePicker}
         />
-        <TouchableOpacity
-         onPress={() => showEndTimePicker()}
-         style={Styles.startDateBtn}>
-         <Text allowFontScaling={false} style={Styles.dateText}>
-          {endTime == '' ? ' End Time' : endTime}
-         </Text>
-         <Image style={Styles.dateIcon} source={CLOCK} />
-        </TouchableOpacity>
+        {timeValue == 'Hours' && (
+         <TouchableOpacity
+          onPress={() => showEndTimePicker()}
+          style={Styles.startDateBtn}>
+          <Text allowFontScaling={false} style={Styles.dateText}>
+           {endTime == '' ? 'End Time' : endTime}
+          </Text>
+          <Image style={Styles.dateIcon} source={CLOCK} />
+         </TouchableOpacity>
+        )}
        </View>
-       <View style={[Styles.totalBtn, { marginLeft: '4%', marginTop: '7%' }]}>
-        <Text
-         allowFontScaling={false}
-         style={[Styles.totalText, { fontSize: 14, right: moderateScale(12) }]}>
-         {dayDifference == '' ? 'Total Days' : dayDifference + ' ' + 'Day'}
-        </Text>
+       <View style={Styles.dateMainView}>
+        <View
+         style={[
+          Styles.totalBtn,
+          { marginTop: timeValue == 'Hours' ? '7%' : 0 }
+         ]}>
+         <Text
+          allowFontScaling={false}
+          style={[
+           Styles.totalText,
+           { fontSize: 14, right: moderateScale(12) }
+          ]}>
+          {dayDifference == '' ? 'Total Days' : dayDifference + ' ' + 'Day'}
+         </Text>
+        </View>
+        <TouchableOpacity
+         onPress={() => selectOneFile()}
+         style={[Styles.totalBtn]}>
+         <Text
+          allowFontScaling={false}
+          style={[
+           Styles.totalText,
+           { fontSize: 14, right: moderateScale(12) }
+          ]}>
+          Choose File
+         </Text>
+        </TouchableOpacity>
        </View>
       </View>
 
-      <View style={Styles.reasonView}>
+      <View style={[Styles.reasonView]}>
        <TextInput
         allowFontScaling={false}
         placeholder="Reason"
@@ -284,13 +410,102 @@ export default function ApplyLeaveDetail(props: any) {
        />
       </View>
 
-      <View style={Styles.btnMainView}>
-       <TouchableOpacity onPress={() => applyLeave()} style={Styles.applyBtn}>
-        <Text allowFontScaling={false} style={Styles.applyText}>
-         Apply
-        </Text>
-       </TouchableOpacity>
-      </View>
+      {timeValue == 'Hours' ? (
+       <View style={[Styles.btnMainView]}>
+        <TouchableOpacity
+         onPress={() => applyLeave()}
+         disabled={
+          timeValue == '' ||
+          startTime == '' ||
+          endTime == '' ||
+          startDate == '' ||
+          endDate == '' ||
+          reason == ''
+           ? true
+           : false
+         }
+         style={[
+          Styles.applyBtn,
+          {
+           backgroundColor:
+            timeValue == '' ||
+            startTime == '' ||
+            endTime == '' ||
+            startDate == '' ||
+            endDate == '' ||
+            typeValue == '' ||
+            reason == ''
+             ? Colors?.white
+             : Colors.btnGreen
+          }
+         ]}>
+         <Text
+          allowFontScaling={false}
+          style={[
+           Styles.applyText,
+           {
+            color:
+             timeValue == '' ||
+             startDate == '' ||
+             endDate == '' ||
+             startDate == '' ||
+             endDate == '' ||
+             typeValue == '' ||
+             reason == ''
+              ? Colors.black
+              : Colors.white
+           }
+          ]}>
+          Apply
+         </Text>
+        </TouchableOpacity>
+       </View>
+      ) : (
+       <View style={[Styles.btnMainView]}>
+        <TouchableOpacity
+         onPress={() => applyLeave()}
+         disabled={
+          timeValue == '' ||
+          startDate == '' ||
+          endDate == '' ||
+          typeValue == '' ||
+          reason == ''
+           ? true
+           : false
+         }
+         style={[
+          Styles.applyBtn,
+          {
+           backgroundColor:
+            timeValue == '' ||
+            startDate == '' ||
+            endDate == '' ||
+            typeValue == '' ||
+            reason == ''
+             ? Colors?.white
+             : Colors.btnGreen
+          }
+         ]}>
+         <Text
+          allowFontScaling={false}
+          style={[
+           Styles.applyText,
+           {
+            color:
+             timeValue == '' ||
+             startDate == '' ||
+             endDate == '' ||
+             typeValue == '' ||
+             reason == ''
+              ? Colors.black
+              : Colors.white
+           }
+          ]}>
+          Apply
+         </Text>
+        </TouchableOpacity>
+       </View>
+      )}
       <View style={{ height: moderateScale(30) }} />
      </ScrollView>
     </View>

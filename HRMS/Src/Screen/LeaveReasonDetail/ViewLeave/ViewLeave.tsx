@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+ BackHandler,
  Image,
  SafeAreaView,
  ScrollView,
@@ -10,15 +11,33 @@ import {
 import { moderateScale } from 'react-native-size-matters';
 import TopHeader from '../../../Component/TopHeader/TopHeader';
 import Colors from '../../../Constants/Colors';
-import { CLOCK, DATE_ICON } from '../../../Constants/Icons';
 import { TextInput } from 'react-native-gesture-handler';
 import Styles from './Styles';
 import moment from 'moment';
-import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 export default function ViewLeave(props: any) {
  const [toggleValue, setToggleValue] = useState(0);
  const leaveData = props?.route?.params?.item;
  console.warn(leaveData);
+ const navigation = useNavigation();
+ useFocusEffect(
+  React.useCallback(() => {
+   const onBackPress = () => {
+    navigation.goBack();
+    // Return true to stop default back navigaton
+    // Return false to keep default back navigaton
+    return true;
+   };
+
+   // Add Event Listener for hardwareBackPress
+   BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+   return () => {
+    // Once the Screen gets blur Remove Event Listener
+    BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+   };
+  }, [])
+ );
  return (
   <SafeAreaView style={Styles.container}>
    <TopHeader heading={'Application'} />
@@ -30,9 +49,9 @@ export default function ViewLeave(props: any) {
       <View style={Styles.dateMainView}>
        <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
-         leaveType
+         {leaveData?.leaveType}
         </Text>
-        <SimpleLineIcons name="arrow-down" size={18} color={Colors.black} />
+        {/* <SimpleLineIcons name="arrow-down" size={18} color={Colors.black} /> */}
        </TouchableOpacity>
        <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
@@ -106,13 +125,13 @@ export default function ViewLeave(props: any) {
        />
       </View>
 
-      <View style={Styles.btnMainView}>
+      {/* <View style={Styles.btnMainView}>
        <TouchableOpacity style={Styles.applyBtn}>
         <Text allowFontScaling={false} style={Styles.applyText}>
          Apply
         </Text>
        </TouchableOpacity>
-      </View>
+      </View> */}
       <View style={{ height: moderateScale(30) }} />
      </ScrollView>
     </View>

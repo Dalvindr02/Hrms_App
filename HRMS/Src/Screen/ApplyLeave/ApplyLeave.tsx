@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+ BackHandler,
  FlatList,
  SafeAreaView,
  Text,
@@ -11,10 +12,11 @@ import Colors from '../../Constants/Colors';
 import ProgressCircle from 'react-native-progress-circle';
 import TopHeader from '../../Component/TopHeader/TopHeader';
 import { moderateScale } from 'react-native-size-matters';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getApplyLeaveList } from '../../Modules/getApplyLeaveList';
 import { useSelector, useDispatch } from 'react-redux';
 import Loader from '../../Component/Loader';
+import FontFamily from '../../Constants/FontFamily';
 export default function ApplyLeave() {
  const navigation = useNavigation<any>();
  const [leaveArr, setLeaveArr] = useState([]);
@@ -22,7 +24,7 @@ export default function ApplyLeave() {
  const { loading } = useSelector((state: any) => state.getApplyLeaveList);
  const getUserLeaves = () => {
   dispatch<any>(getApplyLeaveList()).then((response: any) => {
-   console.warn('apply list data', response?.payload.data);
+   console.warn('apply list data', response?.payload);
 
    const colors = [
     { color: Colors.darkYellow, bar: 89 },
@@ -35,7 +37,7 @@ export default function ApplyLeave() {
     { color: Colors.pinkCard, bar: 50 }
    ];
    // Map over the response data and add color and bar properties
-   const updatedLeaveArr = response?.payload.data.map(
+   const updatedLeaveArr = response?.payload.data?.leave_type.map(
     (item: any, index: number) => ({
      ...item,
      color: colors[index % colors.length].color, // Use modulo operator to cycle through colors array
@@ -46,7 +48,24 @@ export default function ApplyLeave() {
    setLeaveArr(updatedLeaveArr);
   });
  };
+ useFocusEffect(
+  React.useCallback(() => {
+   const onBackPress = () => {
+    navigation.goBack();
+    // Return true to stop default back navigaton
+    // Return false to keep default back navigaton
+    return true;
+   };
 
+   // Add Event Listener for hardwareBackPress
+   BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+   return () => {
+    // Once the Screen gets blur Remove Event Listener
+    BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+   };
+  }, [])
+ );
  useEffect(() => {
   getUserLeaves();
  }, []);
@@ -56,7 +75,7 @@ export default function ApplyLeave() {
    <View style={Styles.cardContainer}>
     <View style={Styles.textView}>
      <Text allowFontScaling={false} style={Styles.cardHeadingText}>
-      {item.leaveType}
+      {item.leave_type}
      </Text>
 
      <View style={{ alignSelf: 'center', marginTop: '15%' }}>
@@ -71,7 +90,7 @@ export default function ApplyLeave() {
         Available
        </Text>
        <Text allowFontScaling={false} style={Styles.dText}>
-        {item?.available}D
+        {item?.leave_balance} D
        </Text>
       </ProgressCircle>
      </View>
@@ -80,11 +99,14 @@ export default function ApplyLeave() {
        <View style={[Styles.purpleView, { backgroundColor: item.color }]} />
        <Text
         allowFontScaling={false}
-        style={[Styles.cardText, { width: item.id == 7 ? '65%' : '65%' }]}>
+        style={[
+         Styles.cardText,
+         { width: item.id == 7 ? '65%' : '65%', marginLeft: '5%' }
+        ]}>
         {'Paid Avail/Month'}
        </Text>
        <Text allowFontScaling={false} style={Styles.cardText}>
-        {item?.paid_avail_per_month}D
+        {item?.paid_leave_month ? item?.paid_leave_month?.toFixed(2) : '0.00'} D
        </Text>
       </View>
      ) : null}
@@ -93,11 +115,11 @@ export default function ApplyLeave() {
        <View style={[Styles.purpleView, { backgroundColor: item.color }]} />
        <Text
         allowFontScaling={false}
-        style={[Styles.cardText, { width: '65%' }]}>
+        style={[Styles.cardText, { width: '71%' }]}>
         {'Paid Avail/Year'}
        </Text>
        <Text allowFontScaling={false} style={Styles.cardText}>
-        {item?.paid_avail_per_year}D
+        {item?.paid_leave_year} D
        </Text>
       </View>
      ) : null}
@@ -105,7 +127,7 @@ export default function ApplyLeave() {
       <View style={[Styles.purpleView, { backgroundColor: item.color }]} />
       <Text
        allowFontScaling={false}
-       style={[Styles.cardText, { width: '65%' }]}>
+       style={[Styles.cardText, { width: '72%' }]}>
        {'Consumed'}
       </Text>
       <Text allowFontScaling={false} style={Styles.cardText}>
@@ -118,11 +140,11 @@ export default function ApplyLeave() {
        <View style={[Styles.purpleView, { backgroundColor: Colors.gray }]} />
        <Text
         allowFontScaling={false}
-        style={[Styles.cardText, { width: '73%', left: 3 }]}>
-        {' Unpaid Avail'}
+        style={[Styles.cardText, { width: '74%', left: 3 }]}>
+        {'Unpaid Avail'}
        </Text>
        <Text allowFontScaling={false} style={Styles.cardText}>
-        {item?.unpaid_avail}D
+        {item?.paid_unpaid} D
        </Text>
       </View>
      ) : null}
@@ -161,14 +183,28 @@ export default function ApplyLeave() {
     <TopHeader heading={'Leave'} />
     {loading == true ? <Loader /> : null}
     <View style={Styles.listContainer}>
-     <FlatList
-      data={leaveArr}
-      renderItem={cardItems}
-      key={'_'}
-      keyExtractor={(item) => '_' + item.id}
-      numColumns={2}
-      showsVerticalScrollIndicator={false}
-     />
+     {leaveArr?.length > 0 ? (
+      <FlatList
+       data={leaveArr}
+       renderItem={cardItems}
+       key={'_'}
+       keyExtractor={(item) => '_' + item.id}
+       numColumns={2}
+       showsVerticalScrollIndicator={false}
+      />
+     ) : (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+       <Text
+        allowFontScaling={false}
+        style={{
+         color: Colors.black,
+         fontFamily: FontFamily.firaMedium,
+         fontSize: 15
+        }}>
+        No Data Found
+       </Text>
+      </View>
+     )}
      <View style={{ height: '24%' }} />
     </View>
    </View>

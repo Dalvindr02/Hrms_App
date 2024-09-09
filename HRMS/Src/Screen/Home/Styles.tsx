@@ -80,7 +80,7 @@ export default StyleSheet.create({
   color: Colors.black,
   fontFamily: FontFamily.firaMedium,
   fontSize: 18,
-  marginLeft: '4%',
+  left: responsiveScreenWidth(5),
   marginTop: '5%'
  },
  checkInView: {
@@ -200,6 +200,10 @@ export default StyleSheet.create({
   width: moderateScale(50),
   height: moderateScale(50)
  },
+ eventIcon: {
+  width: moderateScale(25),
+  height: moderateScale(25)
+ },
  eventTextView: {
   width: moderateScale(160),
   marginLeft: '5%'
@@ -223,11 +227,19 @@ export default StyleSheet.create({
   borderRadius: 9
  },
  holidayView: {
-  backgroundColor: Colors.pink,
+  backgroundColor: Colors.white,
   justifyContent: 'center',
   alignItems: 'center',
-  width: moderateScale(50),
-  height: moderateScale(50),
+  width: moderateScale(46),
+  height: moderateScale(46),
+  borderRadius: 30,
+  borderWidth: 1,
+  borderColor: Colors.gray,
+  marginLeft: '1%'
+ },
+ holidayImage: {
+  width: moderateScale(30),
+  height: moderateScale(20),
   borderRadius: 30
  }
 });

@@ -47,7 +47,7 @@ export const userLogin = createAsyncThunk(
     data,
     {}
    );
-   console.warn('response from API', response.data);
+   console.warn('response from API', response?.data);
 
    // Check if response.data is defined before accessing its properties
    const token = response?.data?.data?.token;

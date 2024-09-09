@@ -1,5 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Image, SafeAreaView, View, ScrollView, Text } from 'react-native';
+import {
+ Image,
+ SafeAreaView,
+ View,
+ ScrollView,
+ Text,
+ BackHandler
+} from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../../Constants/Colors';
 import Icon from 'react-native-vector-icons/FontAwesome5';
@@ -13,7 +20,7 @@ import {
 } from '../../Constants/Icons';
 import { setAdjustPan } from 'rn-android-keyboard-adjust';
 import Styles from './Styles';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import TopHeader from '../../Component/TopHeader/TopHeader';
 import {
  responsiveScreenHeight,
@@ -23,7 +30,6 @@ import { useAppSelector } from '../../store';
 
 const Profile = () => {
  const [secure, setSecure] = useState(true);
-
  const navigation = useNavigation<any>();
  const userData = useAppSelector((state) => state.dataStore.user);
 
@@ -31,7 +37,24 @@ const Profile = () => {
   setAdjustPan();
  }, []);
  const [name, setName] = useState('');
+ useFocusEffect(
+  React.useCallback(() => {
+   const onBackPress = () => {
+    navigation.goBack();
+    // Return true to stop default back navigaton
+    // Return false to keep default back navigaton
+    return true;
+   };
 
+   // Add Event Listener for hardwareBackPress
+   BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+   return () => {
+    // Once the Screen gets blur Remove Event Listener
+    BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+   };
+  }, [])
+ );
  return (
   <SafeAreaView style={Styles.container}>
    <TopHeader heading={'Profile'} />
@@ -47,7 +70,7 @@ const Profile = () => {
     }}>
     <ScrollView showsVerticalScrollIndicator={false}>
      <View style={Styles.profileView}>
-      {userData?.userInfo?.photo == '' ? (
+      {userData?.userInfo?.photo == '' || userData?.userInfo?.photo == null ? (
        <Icon name="user" size={65} color={Colors.black} />
       ) : (
        <Image

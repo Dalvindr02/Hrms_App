@@ -1,9 +1,7 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import axios, { AxiosResponse } from 'axios';
 import { BASE_URL } from '../Constants/ApiUrl';
 import { ApiResponse, create } from 'apisauce';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Alert } from 'react-native';
 // Define the async thunk for fetching user data
 type credential = {
  id: number | string;
@@ -15,6 +13,10 @@ type credential = {
  timeFrom: string;
  timeTo: string;
  days: number | string;
+ timeHours: number | string;
+ time: number | string;
+ paidUnpaid: number | string;
+ createdAT: number | string;
 };
 
 export const applyUserLeave = createAsyncThunk(
@@ -28,19 +30,12 @@ export const applyUserLeave = createAsyncThunk(
   reason,
   timeFrom,
   timeTo,
-  days
+  days,
+  timeHours,
+  time,
+  paidUnpaid,
+  createdAT
  }: credential) => {
-  console.warn('api params', {
-   id,
-   userId,
-   leaveType,
-   dateFrom,
-   dateTo,
-   reason,
-   timeFrom,
-   timeTo,
-   days
-  });
   let token = await AsyncStorage.getItem('token');
   const api = create({
    baseURL: '', // Specify your API base URL
@@ -52,27 +47,30 @@ export const applyUserLeave = createAsyncThunk(
   });
 
   let data = new FormData();
-  data.append('id', id);
-  data.append('user_id', userId);
-  data.append('leaveType', leaveType);
+  data.append('leave-balance', id);
+  data.append('days', userId);
   data.append('dateFrom', dateFrom);
-  data.append('dateTo', dateTo);
-  data.append('reason', reason);
-  data.append('time_from', timeFrom);
-  data.append('time_to', timeTo);
   data.append('number_of_days', days);
-  console.warn('all data', data);
+  data.append('time_from', timeFrom);
+  data.append('leave_type', leaveType);
+  data.append('dateTo', dateTo);
+  data.append('time_to', timeTo);
+  data.append('reason', reason);
+  data.append('time_hours', '');
+  data.append('Time', '');
+  data.append('paid_unpaid', '');
+  data.append('created_at', '');
 
   try {
-   const response: any = await api.post(BASE_URL + 'leave-list', data, {});
-   console.warn('response from API', response.data);
+   const response: any = await api.post(BASE_URL + 'apply-leave', data, {});
+   console.warn('response from API', response?.data);
    // Check if response.data is defined before accessing its properties
-   const token = response?.data?.data?.token;
-   if (token) {
-    AsyncStorage.setItem('token', token.toString());
-   } else {
-    console.error('Token not found in response');
-   }
+   //  const token = response?.data?.data?.token;
+   //  if (token) {
+   //   AsyncStorage.setItem('token', token.toString());
+   //  } else {
+   //   console.error('Token not found in response');
+   //  }
 
    return response;
   } catch (error) {

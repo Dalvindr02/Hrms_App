@@ -5,6 +5,7 @@ export default {
  black: '#000',
  white: 'white',
  accent: '#112233',
+ pureRed: 'red',
  green: 'green',
  green2: '#039a83',
  calendarGreen: '#65a765',

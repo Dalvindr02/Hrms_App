@@ -1,5 +1,6 @@
 export const SPLASH = require('../Images/Splash.png');
 export const LOGO = require('../Images/Logo.png');
+export const APP_LOGO = require('../Images/appLogo.png');
 export const USER = require('../Images/User.png');
 export const HOMETAB = require('../Images/homeTab.png');
 export const CALENDAR = require('../Images/calendarTab.png');
@@ -23,4 +24,19 @@ export const STATUS = require('../Images/status.png');
 export const DATE = require('../Images/calendar.png');
 export const CHAT = require('../Images/chat.png');
 export const CLOCK = require('../Images/clock.png');
+export const CAKE = require('../Images/cake.png');
+export const HOLIDAY = require('../Images/holiday.png');
+export const PARTY = require('../Images/party.png');
 export const PROFILE_TAB = require('../Images/profileTab.png');
+export const COMP_OFF =
+ 'https://portal.maxxhrms.com/new_dashboard/img/operation/Comp-off.png';
+export const LEAVES =
+ 'https://portal.maxxhrms.com/new_dashboard/img/operation/leave.png';
+export const OVERTIME =
+ 'https://portal.maxxhrms.com/new_dashboard/img/operation/Overtime.png';
+export const EXPENSE =
+ 'https://portal.maxxhrms.com/new_dashboard/img/operation/Expense.png';
+export const ASSETS =
+ 'https://portal.maxxhrms.com/new_dashboard/img/operation/Assets.png';
+export const SHIFT =
+ 'https://portal.maxxhrms.com/new_dashboard/img/operation/Shift.png';

@@ -178,6 +178,8 @@ export default StyleSheet.create({
   width: moderateScale(140),
   backgroundColor: Colors.btnGreen,
   borderRadius: 25,
+  borderWidth: 1,
+  borderColor: Colors.btnGreen,
   marginTop: '15%'
  },
  applyText: {
@@ -205,5 +207,45 @@ export default StyleSheet.create({
   alignItems: 'center',
   justifyContent: 'space-around',
   width: '100%'
+ },
+ dropdown: {
+  height: moderateScale(42),
+  width: moderateScale(138),
+  borderColor: Colors.gray,
+  borderWidth: 0.5,
+  borderRadius: 8,
+  paddingHorizontal: 8
+ },
+ icon: {
+  marginRight: 5
+ },
+ label: {
+  position: 'absolute',
+  backgroundColor: 'white',
+  left: 22,
+  top: 8,
+  zIndex: 999,
+  paddingHorizontal: 8,
+  fontSize: 14
+ },
+ placeholderStyle: {
+  fontSize: 16,
+  color: Colors.black
+ },
+ selectedTextStyle: {
+  fontSize: 13,
+  fontFamily: FontFamily.firaRegular,
+  color: Colors.black
+ },
+ iconStyle: {
+  width: moderateScale(25),
+  height: moderateScale(25),
+  color: Colors.black,
+  right: 7
+ },
+ inputSearchStyle: {
+  height: 40,
+  fontSize: 16,
+  color: Colors.black
  }
 });

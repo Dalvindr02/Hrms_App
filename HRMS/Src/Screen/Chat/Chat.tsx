@@ -5,29 +5,45 @@ import {
  View,
  FlatList,
  TouchableOpacity,
- Linking,
- Platform,
- Text
+ Text,
+ BackHandler
 } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import { setAdjustPan } from 'rn-android-keyboard-adjust';
 import Styles from './Styles';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import TopHeader from '../../Component/TopHeader/TopHeader';
 import Colors from '../../Constants/Colors';
-import FontFamily from '../../Constants/FontFamily';
 import { USER } from '../../Constants/Icons';
 import moment from 'moment';
 export default function Communication() {
  const navigation = useNavigation<any>();
  const [isIndex, SetisIndex] = useState(null);
+ useFocusEffect(
+  React.useCallback(() => {
+   const onBackPress = () => {
+    navigation.goBack();
+    // Return true to stop default back navigaton
+    // Return false to keep default back navigaton
+    return true;
+   };
+
+   // Add Event Listener for hardwareBackPress
+   BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+   return () => {
+    // Once the Screen gets blur Remove Event Listener
+    BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+   };
+  }, [])
+ );
  React.useEffect(() => {
   setAdjustPan();
  }, []);
  const DATA = [
   {
    id: 1,
-   title: 'Harpreet '
+   title: 'Rahul '
   },
   {
    id: 2,

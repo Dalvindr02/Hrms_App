@@ -29,8 +29,7 @@ import { saveLoginData } from '../../Modules/dataStore';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Loader from '../../Component/Loader';
-import i18next, { languageResources } from '../../Services/i18Next';
-import { useTranslation } from 'react-i18next';
+
 const Login = () => {
  const navigation = useNavigation<any>();
  const [mail, setMail] = useState('');

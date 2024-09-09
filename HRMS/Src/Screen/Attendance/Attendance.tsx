@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+ BackHandler,
  FlatList,
  Image,
  SafeAreaView,
@@ -19,9 +20,28 @@ import {
 import { moderateScale } from 'react-native-size-matters';
 import * as Progress from 'react-native-progress';
 import { data } from './data';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 export default function Attendance() {
  const [checkedInState, setCheckedInState] = useState(false);
+ const navigation = useNavigation();
+ useFocusEffect(
+  React.useCallback(() => {
+   const onBackPress = () => {
+    navigation.goBack();
+    // Return true to stop default back navigaton
+    // Return false to keep default back navigaton
+    return true;
+   };
 
+   // Add Event Listener for hardwareBackPress
+   BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+   return () => {
+    // Once the Screen gets blur Remove Event Listener
+    BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+   };
+  }, [])
+ );
  //@ts-ignore
  const staticsList = ({ item, index }) => {
   return (

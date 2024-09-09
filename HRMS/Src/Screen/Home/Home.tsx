@@ -1,6 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
+ Alert,
+ BackHandler,
+ FlatList,
  Image,
+ NativeModules,
  SafeAreaView,
  ScrollView,
  Text,
@@ -11,24 +15,119 @@ import TopHeader from '../../Component/TopHeader/TopHeader';
 import Styles from './Styles';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../../Constants/Colors';
-import { CHECK_IN, USER } from '../../Constants/Icons';
+import {
+ APP_LOGO,
+ CAKE,
+ CHECK_IN,
+ HOLIDAY,
+ PARTY
+} from '../../Constants/Icons';
 import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 import Feather from 'react-native-vector-icons/Feather';
 import { useAppSelector } from '../../store';
 import moment from 'moment';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import Icon from 'react-native-vector-icons/FontAwesome5';
+import { getEvent } from '../../Modules/getEvents';
+import { getPunchList } from '../../Modules/getPunchList';
+import { getAttendance } from '../../Modules/getAttendance';
+import { useSelector, useDispatch } from 'react-redux';
+import FontFamily from '../../Constants/FontFamily';
 export default function Home() {
+ const { PipModule } = NativeModules;
+ const enterPiPMode = () => {
+  PipModule.enterPipMode();
+ };
+ const [events, setEvents] = useState('');
+ const [checkInTime, setcheckInTime] = useState('');
+ const [checkOutTime, setcheckOutTime] = useState('');
+ const [attendance, setAttendance] = useState<any>('');
+ const dispatch = useDispatch();
  const userData = useAppSelector((state) => state.dataStore.user);
+ const { punchLoading } = useAppSelector((state) => state.getPunchList);
  const navigation = useNavigation<any>();
- const checkToken = async () => {
-  let token: any = await AsyncStorage.getItem('token');
-  console.warn('token 123', token);
+ useFocusEffect(
+  React.useCallback(() => {
+   const backAction = () => {
+    Alert.alert('Hold on!', 'Are you sure you want to go back?', [
+     {
+      text: 'Cancel',
+      onPress: () => null,
+      style: 'cancel'
+     },
+     { text: 'YES', onPress: () => BackHandler.exitApp() }
+    ]);
+    return true;
+   };
+
+   const backHandler = BackHandler.addEventListener(
+    'hardwareBackPress',
+    backAction
+   );
+
+   return () => backHandler.remove();
+  }, [])
+ );
+ const getAllEvents = () => {
+  dispatch<any>(getEvent()).then((response: any) => {
+   console.warn('leave list 123', response?.payload?.data);
+   setEvents(response?.payload.data);
+  });
+ };
+ const getUserPunchList = () => {
+  dispatch<any>(getPunchList()).then((response: any) => {
+   console.warn('punch list 123', response?.payload?.data);
+   setcheckOutTime(response?.payload?.data?.check_out);
+   setcheckInTime(response?.payload?.data?.check_in);
+  });
+ };
+ const getAttendanceList = () => {
+  dispatch<any>(getAttendance()).then((response: any) => {
+   console.warn('punch list 123', response?.payload?.data);
+   setAttendance(response?.payload?.data);
+  });
  };
  useEffect(() => {
-  checkToken();
+  getAllEvents();
+  getUserPunchList();
+  getAttendanceList();
   console.warn('data 123', userData);
  }, []);
+ const eventList = ({ item, index }: any) => {
+  return (
+   <View style={Styles.eventMainView}>
+    {item?.photo?.match(/^https?:\/\/.+\/.+$/) ? (
+     <Image
+      style={{
+       width: moderateScale(45),
+       height: moderateScale(45),
+       borderRadius: 30
+      }}
+      source={{ uri: item?.photo }}
+     />
+    ) : (
+     <View style={Styles.holidayView}>
+      <Image style={Styles.holidayImage} source={APP_LOGO} />
+     </View>
+    )}
+    <View style={Styles.eventTextView}>
+     <Text allowFontScaling={false} style={Styles.eventMainHeading}>
+      {item?.event_name}
+     </Text>
+     <Text allowFontScaling={false} style={Styles.eventDateText}>
+      {moment(item?.date).format('DD-MM-YYYY')}
+     </Text>
+    </View>
+    {item?.type == 'BirthDay' ? (
+     <Image style={Styles.eventIcon} source={CAKE} />
+    ) : item?.type == 'Event' ? (
+     <Image style={Styles.eventIcon} source={PARTY} />
+    ) : item?.type == 'Holiday' ? (
+     <Image style={Styles.eventIcon} source={HOLIDAY} />
+    ) : null}
+   </View>
+  );
+ };
  return (
   <SafeAreaView style={Styles.container}>
    <TopHeader heading={'DashBoard'} isBack={false} />
@@ -38,11 +137,26 @@ export default function Home() {
       <View style={Styles.activityView}>
        <View style={{ justifyContent: 'center' }}>
         <View style={Styles.mainView}>
-         <Image
-          style={Styles.headerIcon}
-          //@ts-ignore
-          source={{ uri: userData?.userInfo?.photo }}
-         />
+         <TouchableOpacity
+         // disabled={Platform.OS == 'ios' ? true : false}
+         // onPress={() => enterPiPMode()}
+         >
+          {userData?.userInfo?.photo == '' ||
+          userData?.userInfo?.photo == null ? (
+           <Icon
+            size={60}
+            style={{ left: responsiveScreenWidth(3) }}
+            name="user-alt"
+            color={Colors.black}
+           />
+          ) : (
+           <Image
+            style={Styles.headerIcon}
+            //@ts-ignore
+            source={{ uri: userData?.userInfo?.photo }}
+           />
+          )}
+         </TouchableOpacity>
          <View style={Styles.textWidth}>
           <Text allowFontScaling={false} style={Styles.mainHeading}>
            {userData?.data?.name}
@@ -86,7 +200,9 @@ export default function Home() {
          Check In
         </Text>
         <Text allowFontScaling={false} style={Styles.checkInTime}>
-         9:00 AM
+         {checkInTime == '' || checkInTime == null
+          ? '--------'
+          : moment(checkInTime).format('hh:mm A')}
         </Text>
        </View>
       </View>
@@ -106,7 +222,9 @@ export default function Home() {
         <Text
          allowFontScaling={false}
          style={[Styles.checkInTime, { color: Colors.redCard }]}>
-         6:30 PM
+         {checkOutTime == '' || checkOutTime == null
+          ? '--------'
+          : moment(checkOutTime).format('hh:mm A')}
         </Text>
        </View>
       </View>
@@ -119,7 +237,7 @@ export default function Home() {
      <View style={{ justifyContent: 'center', alignItems: 'center' }}>
       <View style={Styles.coloredView}>
        <Text allowFontScaling={false} style={Styles.viewText}>
-        18
+        {attendance?.present ? attendance?.present : '0'}
        </Text>
        <Text allowFontScaling={false} style={Styles.daysText}>
         Days
@@ -140,7 +258,7 @@ export default function Home() {
        <Text
         allowFontScaling={false}
         style={[Styles.viewText, { color: Colors.lightDarkOrange }]}>
-        02
+        {attendance?.absent ? attendance?.absent : '0'}
        </Text>
        <Text allowFontScaling={false} style={Styles.daysText}>
         Days
@@ -162,7 +280,7 @@ export default function Home() {
        <Text
         allowFontScaling={false}
         style={[Styles.viewText, { color: Colors.red }]}>
-        03
+        {attendance?.late ? attendance?.late : '0'}
        </Text>
        <Text allowFontScaling={false} style={[Styles.daysText]}>
         Days
@@ -185,7 +303,9 @@ export default function Home() {
      <Text allowFontScaling={false} style={Styles.headingText}>
       Events
      </Text>
-     <TouchableOpacity style={Styles.viewAll}>
+     <TouchableOpacity
+      onPress={() => navigation.navigate('ViewAll', { data: events })}
+      style={Styles.viewAll}>
       <Text style={[Styles.headingText, { fontSize: 14 }]}>View all</Text>
       <Feather
        name="chevron-right"
@@ -196,40 +316,27 @@ export default function Home() {
      </TouchableOpacity>
     </View>
     <View style={Styles.eventView}>
-     <View style={Styles.eventMainView}>
-      <Image style={Styles.eventImage} source={USER} />
-      <View style={Styles.eventTextView}>
-       <Text allowFontScaling={false} style={Styles.eventMainHeading}>
-        Princy Jain
-       </Text>
-       <Text allowFontScaling={false} style={Styles.eventDateText}>
-        20 Apr 2024
-       </Text>
-      </View>
-      <View style={Styles.eventBtn}>
-       <Text allowFontScaling={false} style={Styles.leaveText}>
-        Birthday
-       </Text>
-      </View>
-     </View>
-     <View style={Styles.eventMainView}>
-      <View style={Styles.holidayView}>
-       <Text style={[Styles.headingText, { color: Colors.white }]}>VS</Text>
-      </View>
-      <View style={Styles.eventTextView}>
-       <Text allowFontScaling={false} style={Styles.eventMainHeading}>
-        Vaisakhi
-       </Text>
-       <Text allowFontScaling={false} style={Styles.eventDateText}>
-        20 Apr 2024
+     {events?.length > 0 ? (
+      <FlatList
+       data={events?.slice(0, 3)}
+       renderItem={eventList}
+       key={'_'}
+       keyExtractor={(item: any) => '_' + item.id}
+       showsVerticalScrollIndicator={false}
+      />
+     ) : (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+       <Text
+        allowFontScaling={false}
+        style={{
+         color: Colors.black,
+         fontFamily: FontFamily.firaRegular,
+         fontSize: 15
+        }}>
+        No Events Found
        </Text>
       </View>
-      <View style={[Styles.eventBtn, { backgroundColor: Colors.darkOrange }]}>
-       <Text allowFontScaling={false} style={Styles.leaveText}>
-        Holiday
-       </Text>
-      </View>
-     </View>
+     )}
     </View>
     <View style={{ height: 30 }} />
    </ScrollView>

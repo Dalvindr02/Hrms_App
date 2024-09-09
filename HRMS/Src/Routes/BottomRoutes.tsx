@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 import {
- Animated,
  Dimensions,
  Platform,
  StyleSheet,
@@ -10,8 +9,6 @@ import {
 } from 'react-native';
 import 'react-native-gesture-handler';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-//@ts-ignore
-
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../Constants/Colors';
 import { createStackNavigator } from '@react-navigation/stack';
@@ -23,7 +20,6 @@ import ApplyLeaveDetail from '../Screen/ApplyLeaveDetail/ApplyLeaveDetail';
 import {
  CALENDAR,
  CHAT,
- CHECKOUT,
  HOMETAB,
  LEAVE_TAB,
  PROFILE_TAB
@@ -33,6 +29,8 @@ import Account from '../Screen/Account/Account';
 import Chat from '../Screen/Chat/Chat';
 import Attendance from '../Screen/Attendance/Attendance';
 import ViewLeave from '../Screen/LeaveReasonDetail/ViewLeave/ViewLeave';
+import Opertaions from '../Screen/ApplyLeave/Operations/Operations';
+import ViewAll from '../Screen/ViewAll/ViewAll';
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
 
@@ -184,10 +182,11 @@ const leaveTab = () => {
    screenOptions={{
     headerShown: false
    }}>
-   <Stack.Screen name="LeaveReasonDetail" component={LeaveReasonDetail} />
+   <Stack.Screen name="Operations" component={Opertaions} />
    <Stack.Screen name="ApplyLeave" component={ApplyLeave} />
    <Stack.Screen name="ApplyLeaveDetail" component={ApplyLeaveDetail} />
    <Stack.Screen name="ViewLeave" component={ViewLeave} />
+   <Stack.Screen name="LeaveReasonDetail" component={LeaveReasonDetail} />
   </Stack.Navigator>
  );
 };
@@ -222,6 +221,7 @@ const homeTab = () => {
    <Stack.Screen name="Home" component={Home} />
    <Stack.Screen name="ApplyLeave" component={ApplyLeave} />
    <Stack.Screen name="ApplyLeaveDetail" component={ApplyLeaveDetail} />
+   <Stack.Screen name="ViewAll" component={ViewAll} />
   </Stack.Navigator>
  );
 };

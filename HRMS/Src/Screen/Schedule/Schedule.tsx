@@ -1,6 +1,6 @@
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import React, { useEffect, useState } from 'react';
-import { Alert, SafeAreaView, Text, View } from 'react-native';
+import { Alert, BackHandler, SafeAreaView, Text, View } from 'react-native';
 import Styles from './Styles';
 import { moderateScale } from 'react-native-size-matters';
 import moment from 'moment';
@@ -14,6 +14,7 @@ import {
  responsiveScreenHeight,
  responsiveScreenWidth
 } from 'react-native-responsive-dimensions';
+import Colors from '../../Constants/Colors';
 const Schedule = () => {
  const navigation = useNavigation<any>();
  const dispatch = useDispatch();
@@ -28,7 +29,7 @@ const Schedule = () => {
    month: currentMonth ? currentMonth : currentDate
   };
   dispatch<any>(getAvailability(data)).then((response: any) => {
-   console.warn('leave list 123', response?.payload?.data[0]);
+   console.table('leave list 123', response?.payload?.data);
    const listArr: any = {};
    response?.payload?.data.forEach(
     (event: {
@@ -57,14 +58,30 @@ const Schedule = () => {
      }
     }
    );
-
-   //    console.log(listArr);
    setDateArr(listArr);
   });
  };
  useEffect(() => {
   getUserAvailability();
  }, []);
+ useFocusEffect(
+  React.useCallback(() => {
+   const onBackPress = () => {
+    navigation.goBack();
+    // Return true to stop default back navigaton
+    // Return false to keep default back navigaton
+    return true;
+   };
+
+   // Add Event Listener for hardwareBackPress
+   BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+   return () => {
+    // Once the Screen gets blur Remove Event Listener
+    BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+   };
+  }, [])
+ );
  const renderEmptyDate = () => {
   return (
    <View style={Styles.noDataView}>
@@ -88,8 +105,15 @@ const Schedule = () => {
     }}
     renderItem={(item: any, isFirst: any) => (
      //@ts-ignore
-     <View style={[Styles.eventView, { backgroundColor: item?.color }]}>
-      <Text allowFontScaling={false} style={Styles.eventTitle}>
+     <View
+      style={[
+       Styles.eventView,
+       {
+        backgroundColor:
+         item?.type == 'Holidays' ? Colors.lightDarkOrange : Colors.green2
+       }
+      ]}>
+      <Text allowFontScaling={false} style={[Styles.eventTitle]}>
        {item?.name}
       </Text>
      </View>

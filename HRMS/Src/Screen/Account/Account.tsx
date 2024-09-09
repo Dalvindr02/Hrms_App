@@ -6,7 +6,8 @@ import {
  TouchableOpacity,
  ScrollView,
  Text,
- DeviceEventEmitter
+ DeviceEventEmitter,
+ BackHandler
 } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../../Constants/Colors';
@@ -19,7 +20,7 @@ import {
 } from '../../Constants/Icons';
 import { setAdjustPan } from 'rn-android-keyboard-adjust';
 import Styles from './Styles';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import TopHeader from '../../Component/TopHeader/TopHeader';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
@@ -39,7 +40,24 @@ const Account = () => {
  const dispatch = useDispatch();
  const { loading } = useSelector((state: any) => state.userLogout);
  const userData = useAppSelector((state) => state.dataStore.user);
+ useFocusEffect(
+  React.useCallback(() => {
+   const onBackPress = () => {
+    navigation.goBack();
+    // Return true to stop default back navigaton
+    // Return false to keep default back navigaton
+    return true;
+   };
 
+   // Add Event Listener for hardwareBackPress
+   BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+   return () => {
+    // Once the Screen gets blur Remove Event Listener
+    BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+   };
+  }, [])
+ );
  useEffect(() => {
   setAdjustPan();
  }, []);
@@ -90,7 +108,7 @@ const Account = () => {
     }}>
     <ScrollView showsVerticalScrollIndicator={false}>
      <View style={Styles.profileView}>
-      {userData?.userInfo?.photo == '' ? (
+      {userData?.userInfo?.photo == '' || userData?.userInfo?.photo == null ? (
        <Icon name="user" size={65} color={Colors.black} />
       ) : (
        <Image
@@ -122,6 +140,7 @@ const Account = () => {
          View Profile
         </Text>
        </View>
+
        <Feather name="chevron-right" size={23} color={Colors.black} />
       </TouchableOpacity>
      </View>

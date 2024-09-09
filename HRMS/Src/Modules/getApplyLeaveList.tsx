@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import axios, { AxiosResponse } from 'axios';
-import { BASE_URL } from '../Constants/ApiUrl';
+import { BASE_URL, LIVE_URL } from '../Constants/ApiUrl';
 import { ApiResponse, create } from 'apisauce';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 // Define the async thunk for fetching user data
@@ -15,7 +15,7 @@ export const getApplyLeaveList = createAsyncThunk(
    Authorization: `Bearer ${token}`
   };
   return axios
-   .get(`${BASE_URL}leave`, { headers }) // Use `${id}` directly in the URL
+   .get(`${BASE_URL}leave-type`, { headers }) // Use `${id}` directly in the URL
    .then((res) => {
     console.warn('res api', res.data);
     return res.data;

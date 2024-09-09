@@ -1,20 +1,10 @@
-import {
- View,
- Text,
- SafeAreaView,
- FlatList,
- TouchableOpacity,
- DeviceEventEmitter
-} from 'react-native';
+import { View, Text, SafeAreaView, DeviceEventEmitter } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import CommonCard from './CommonCard';
-import Icon from 'react-native-vector-icons/FontAwesome5';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../Constants/Colors';
 import { USERICON } from '../Constants/Icons';
-import { useAppSelector } from '../store';
 import FontFamily from '../Constants/FontFamily';
-import { Image } from 'react-native-elements';
 import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 const CustomDrawer = ({ navigation }) => {
@@ -122,15 +112,14 @@ const CustomDrawer = ({ navigation }) => {
       title={'Home'}
       height={moderateScale(18)}
       width={moderateScale(18)}
-      //   bgColor={selectedTab === 'Home' ? Colors.drawerBackground : Colors.white}
-      //   textColor={
-      //    selectedTab === 'Home' ? Colors.drawerTextColor : Colors.pencilColor
-      //   }
-
-      //   tintColor={selectedTab === 'Home' ? Colors.drawerIconColor : Colors.black}
-      //   onClick={() => {
-      //    navigation.navigate('Home'), handleTabPress('Home');
-      //   }}
+      bgColor={selectedTab === 'Home' ? Colors.lightOrange : Colors.white}
+      textColor={
+       selectedTab === 'Home' ? Colors.darkOrange : Colors.pencilColor
+      }
+      tintColor={selectedTab === 'Home' ? Colors.darkOrange : Colors.black}
+      onClick={() => {
+       navigation.navigate('Home'), handleTabPress('Home');
+      }}
      />
     </View>
 
@@ -146,21 +135,15 @@ const CustomDrawer = ({ navigation }) => {
       isNew={true}
       height={moderateScale(18)}
       width={moderateScale(18)}
-      title={'Project'}
-
-      //   bgColor={
-      //    selectedTab === 'Project' ? Colors.drawerBackground : Colors.white
-      //   }
-      //   textColor={
-      //    selectedTab === 'Project' ? Colors.drawerTextColor : Colors.pencilColor
-      //   }
-
-      //   tintColor={
-      //    selectedTab === 'Project' ? Colors.drawerIconColor : Colors.black
-      //   }
-      //   onClick={() => {
-      //    navigation.navigate('Project'), handleTabPress('Project');
-      //   }}
+      title={'Schedule'}
+      bgColor={selectedTab === 'Schedule' ? Colors.lightOrange : Colors.white}
+      textColor={
+       selectedTab === 'Schedule' ? Colors.darkOrange : Colors.pencilColor
+      }
+      tintColor={selectedTab === 'Schedule' ? Colors.darkOrange : Colors.black}
+      onClick={() => {
+       navigation.navigate('Schedule'), handleTabPress('Schedule');
+      }}
      />
     </View>
     <View
@@ -174,20 +157,22 @@ const CustomDrawer = ({ navigation }) => {
       count={'10+'}
       height={moderateScale(18)}
       width={moderateScale(18)}
-      title={'Tasks'}
-      //   bgColor={
-      //    selectedTab === 'ToDoTask' ? Colors.drawerBackground : Colors.white
-      //   }
-      //   textColor={
-      //    selectedTab === 'ToDoTask' ? Colors.drawerTextColor : Colors.pencilColor
-      //   }
-
-      //   tintColor={
-      //    selectedTab === 'ToDoTask' ? Colors.drawerIconColor : Colors.black
-      //   }
-      //   onClick={() => {
-      //    navigation.navigate('ToDoTask'), handleTabPress('ToDoTask');
-      //   }}
+      title={'LeaveReasonDetail'}
+      bgColor={
+       selectedTab === 'LeaveReasonDetail' ? Colors.lightOrange : Colors.white
+      }
+      textColor={
+       selectedTab === 'LeaveReasonDetail'
+        ? Colors.darkOrange
+        : Colors.pencilColor
+      }
+      tintColor={
+       selectedTab === 'LeaveReasonDetail' ? Colors.darkOrange : Colors.black
+      }
+      onClick={() => {
+       navigation.navigate('LeaveReasonDetail'),
+        handleTabPress('LeaveReasonDetail');
+      }}
      />
     </View>
     {/* <View

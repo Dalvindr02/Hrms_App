@@ -44,8 +44,10 @@ export default StyleSheet.create({
   marginTop: '3%'
  },
  imageStyle: {
-  width: moderateScale(70),
-  height: moderateScale(70)
+  width: moderateScale(62),
+  height: moderateScale(62),
+  borderRadius: 50,
+  bottom: moderateScale(9)
   //   top: '1%',
   //   marginLeft: '1%'
  },
@@ -79,5 +81,47 @@ export default StyleSheet.create({
   backgroundColor: Colors.lineColor,
   alignSelf: 'center',
   marginTop: '8%'
+ },
+ approveBtn: {
+  width: moderateScale(65),
+  padding: 4,
+  borderRadius: 4,
+  flexDirection: 'row',
+  justifyContent: 'space-around',
+  alignItems: 'center'
+  //   backgroundColor: 'green'
+ },
+ approveBtnText: {
+  color: Colors.white,
+  fontFamily: FontFamily.firaMedium,
+  fontSize: 11
+ },
+ dotView: {
+  width: moderateScale(8),
+  height: moderateScale(8),
+  borderRadius: 20
+ },
+ btnView: {
+  flexDirection: 'row',
+  justifyContent: 'space-evenly',
+  alignItems: 'center',
+  width: moderateScale(180),
+  padding: 3
+ },
+ paidText2: {
+  fontSize: 15,
+  color: Colors.black,
+  fontFamily: FontFamily.firaMedium,
+  marginTop: '1%'
+ },
+ noTextStyle: {
+  color: Colors.black,
+  fontFamily: FontFamily.firaMedium,
+  fontSize: 15
+ },
+ noDataView: {
+  flex: 1,
+  justifyContent: 'center',
+  alignItems: 'center'
  }
 });
