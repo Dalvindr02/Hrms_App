@@ -47,7 +47,7 @@ export default function ViewLeave(props: any) {
   dispatch<any>(getUserVerifyLeave(leaveId)).then((response: any) => {
    console.warn('view leave list', response?.payload.data);
    setLeaveArr(response?.payload.data);
-   console.warn('123t', leaveArr);
+   console.warn('123t', leaveArr[0]?.from_time);
   });
  };
  useEffect(() => {
@@ -109,13 +109,13 @@ export default function ViewLeave(props: any) {
        <View style={Styles.dateMainView}>
         <View style={Styles.startDateBtn}>
          <Text allowFontScaling={false} style={Styles.dateText}>
-          {moment(leaveArr[0]?.from_time).format('hh:MM')}
+          {leaveArr[0]?.from_time}
          </Text>
         </View>
 
         <View style={Styles.startDateBtn}>
          <Text allowFontScaling={false} style={Styles.dateText}>
-          {moment(leaveArr[0]?.to_time).format('hh:MM')}
+          {leaveArr[0]?.to_time}
          </Text>
         </View>
        </View>
@@ -123,7 +123,7 @@ export default function ViewLeave(props: any) {
         <Text
          allowFontScaling={false}
          style={[Styles.totalText, { fontSize: 11 }]}>
-         Total {leaveArr[0]?.time_hours} hours
+         Total:- {leaveArr[0]?.time_hours}
         </Text>
        </View>
       </View>

@@ -57,7 +57,14 @@ export default function ApplyLeaveDetail(props: any) {
   { label: 'Full Day', value: 3 }
  ];
  const [value, setValue] = useState<any>(null);
- const [timeValue, settimeValue] = useState<any>('');
+ const [timeValue, settimeValue] = useState<any>(
+  leaveData?.leave_type == 'Casual Leave' ||
+   leaveData?.leave_type == 'Maternity Leave'
+   ? 'Days'
+   : leaveData?.leave_type == 'Short Day Leave'
+   ? 'Hours'
+   : ''
+ );
  const [typeValue, settypeValue] = useState('');
  const [isFocus, setIsFocus] = useState(false);
  const [halfValue, sethalfValue] = useState<any>(null);
@@ -109,25 +116,25 @@ export default function ApplyLeaveDetail(props: any) {
  );
  const confirmStartTime = (time: any) => {
   console.warn('A date has been picked: ', time);
-  setStartTime(moment(time).format('h'));
-  hideStartTimePicker();
-  //   const selectedTime = moment(time, 'HH:mm');
-  //   const currentTime = moment();
-  //   // Clone the current time and set the selected time
-  //   const selectedDateTime = currentTime.clone().set({
-  //    hour: selectedTime.hour(),
-  //    minute: selectedTime.minute()
-  //   });
+  //   setStartTime(moment(time).format('h'));
+  //   hideStartTimePicker();
+  const selectedTime = moment(time, 'HH:mm');
+  const currentTime = moment();
+  // Clone the current time and set the selected time
+  const selectedDateTime = currentTime.clone().set({
+   hour: selectedTime.hour(),
+   minute: selectedTime.minute()
+  });
 
-  //   if (selectedDateTime.isBefore(currentTime)) {
-  //    // Show an alert if the selected time is earlier than the current time
-  //    showToast('Invalid Time,Please select a future time.');
+  if (selectedDateTime.isBefore(currentTime)) {
+   // Show an alert if the selected time is earlier than the current time
+   showToast('Invalid Time,Please select a future time.');
 
-  //    hideStartTimePicker();
-  //   } else {
-  //    setStartTime(moment(time).format('h'));
-  //    hideStartTimePicker();
-  //   }
+   // hideStartTimePicker();
+  } else {
+   setStartTime(moment(time).format('hh:mm:ss '));
+   hideStartTimePicker();
+  }
  };
  const showEndTimePicker = () => {
   if (startTime == '') {
@@ -141,27 +148,27 @@ export default function ApplyLeaveDetail(props: any) {
  };
  const confirmEndTime = (time: any) => {
   console.warn('A date has been picked: ', time);
-  setEndTime(moment(time).format('h'));
+  //   setEndTime(moment(time).format('h'));
   // calculate total duration
-  hideEndTimePicker();
-  //   const selectedTime = moment(time, 'HH:mm');
-  //   const currentTime = moment();
-  //   // Clone the current time and set the selected time
-  //   const selectedDateTime = currentTime.clone().set({
-  //    hour: selectedTime.hour(),
-  //    minute: selectedTime.minute()
-  //   });
-  //   if (selectedDateTime.isBefore(currentTime)) {
-  //    // Show an alert if the selected time is earlier than the current time
-  //    showToast('Invalid Time,Please select a future time.');
-  //    hideEndTimePicker();
-  //   } else if (startTime === '') {
-  //    showToast('Select Start Time');
-  //   } else {
-  //    setEndTime(moment(time).format('h'));
-  //    // calculate total duration
-  //    hideEndTimePicker();
-  //   }
+  //   hideEndTimePicker();
+  const selectedTime = moment(time, 'HH:mm');
+  const currentTime = moment();
+  // Clone the current time and set the selected time
+  const selectedDateTime = currentTime.clone().set({
+   hour: selectedTime.hour(),
+   minute: selectedTime.minute()
+  });
+  if (selectedDateTime.isBefore(currentTime)) {
+   // Show an alert if the selected time is earlier than the current time
+   showToast('Invalid Time,Please select a future time.');
+   // hideEndTimePicker();
+  } else if (startTime === '') {
+   showToast('Select Start Time');
+  } else {
+   setEndTime(moment(time).format('hh:mm:ss'));
+   // calculate total duration
+   hideEndTimePicker();
+  }
  };
  const showDatePicker = () => {
   setDatePickerVisibility(true);
@@ -222,27 +229,32 @@ export default function ApplyLeaveDetail(props: any) {
    timeFrom: startTime,
    timeTo: endTime,
    days: dayDifference,
-   timeHours: dayDifference,
-   time: dayDifference,
+   timeHours: '',
+   time: typeValue,
    paidUnpaid: leaveData?.paid_unpaid,
-   createdAT: startTime
+   createdAT: moment().format('hh:mm ')
   };
   dispatch<any>(applyUserLeave(data)).then(
    (response: { payload: { data: { status: boolean }; message: string } }) => {
-    console.warn('res applyLeave api', response?.payload);
-    // if (response.payload?.data.status == true) {
-    //  showToast('Login successfully');
-    //  navigation.navigate('MainTab');
-    //  saveData(response.payload?.data);
-    // } else if (response.payload?.data.status == false) {
-    //  showToast('Invalid Credentials');
-    // } else {
-    //  showToast(
-    //   response?.payload?.message
-    //    ? response?.payload?.message
-    //    : 'Network error ,please try again later'
-    //  );
-    // }
+    console.warn('res applyLeave api', response?.payload?.data);
+    //  if (response.payload?.data.status == true) {
+    //   showToast(response?.payload?.message);
+    //   navigation.goBack();
+    //   //   saveData(response.payload?.data);
+    //  } else if (response.payload?.data.status == false) {
+    //   showToast(
+    //    response?.payload?.message
+    //     ? response?.payload?.message
+    //     : 'Network error ,please try again later'
+    //   );
+    //   navigation.goBack();
+    //  } else {
+    //   showToast(
+    //    response?.payload?.message
+    //     ? response?.payload?.message
+    //     : 'Network error ,please try again later'
+    //   );
+    //  }
    }
   );
  };
@@ -261,26 +273,45 @@ export default function ApplyLeaveDetail(props: any) {
         </Text>
        </TouchableOpacity>
 
-       <Dropdown
-        style={[Styles.dropdown]}
-        placeholderStyle={Styles.placeholderStyle}
-        selectedTextStyle={Styles.selectedTextStyle}
-        inputSearchStyle={Styles.inputSearchStyle}
-        iconStyle={Styles.iconStyle}
-        data={data}
-        maxHeight={300}
-        labelField="label"
-        valueField="value"
-        placeholder={!isFocus ? 'Select ' : '...'}
-        value={value}
-        onFocus={() => setIsFocus(true)}
-        onBlur={() => setIsFocus(false)}
-        onChange={(item) => {
-         setValue(item.value);
-         settimeValue(item?.label);
-         setIsFocus(false);
-        }}
-       />
+       {leaveData?.leave_type == 'Casual Leave' ||
+       leaveData?.leave_type == 'Maternity Leave' ? (
+        <View>
+         <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
+          <Text allowFontScaling={false} style={Styles.dateText}>
+           {timeValue}
+          </Text>
+         </TouchableOpacity>
+        </View>
+       ) : leaveData?.leave_type == 'Short Day Leave' ? (
+        <View>
+         <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
+          <Text allowFontScaling={false} style={Styles.dateText}>
+           {timeValue}
+          </Text>
+         </TouchableOpacity>
+        </View>
+       ) : (
+        <Dropdown
+         style={[Styles.dropdown]}
+         placeholderStyle={Styles.placeholderStyle}
+         selectedTextStyle={Styles.selectedTextStyle}
+         inputSearchStyle={Styles.inputSearchStyle}
+         iconStyle={Styles.iconStyle}
+         data={data}
+         maxHeight={300}
+         labelField="label"
+         valueField="value"
+         placeholder={!isFocus ? 'Select' : '...'}
+         value={value}
+         onFocus={() => setIsFocus(true)}
+         onBlur={() => setIsFocus(false)}
+         onChange={(item) => {
+          setValue(item.value);
+          settimeValue(item?.label);
+          setIsFocus(false);
+         }}
+        />
+       )}
       </View>
       {timeValue == 'Days' ? (
        <Dropdown
@@ -373,7 +404,7 @@ export default function ApplyLeaveDetail(props: any) {
          </TouchableOpacity>
         )}
        </View>
-       <View style={Styles.dateMainView}>
+       <View style={[Styles.dateMainView, { marginTop: '-1%' }]}>
         <View
          style={[
           Styles.totalBtn,
@@ -390,7 +421,10 @@ export default function ApplyLeaveDetail(props: any) {
         </View>
         <TouchableOpacity
          onPress={() => selectOneFile()}
-         style={[Styles.totalBtn]}>
+         style={[
+          Styles.totalBtn,
+          { marginTop: timeValue == 'Hours' ? '7%' : 0 }
+         ]}>
          <Text
           allowFontScaling={false}
           style={[
@@ -418,47 +452,47 @@ export default function ApplyLeaveDetail(props: any) {
        <View style={[Styles.btnMainView]}>
         <TouchableOpacity
          onPress={() => applyLeave()}
-         disabled={
-          timeValue == '' ||
-          startTime == '' ||
-          endTime == '' ||
-          startDate == '' ||
-          endDate == '' ||
-          reason == ''
-           ? true
-           : false
-         }
+         // disabled={
+         //  timeValue == '' ||
+         //  startTime == '' ||
+         //  endTime == '' ||
+         //  startDate == '' ||
+         //  endDate == '' ||
+         //  reason == ''
+         //   ? true
+         //   : false
+         // }
          style={[
-          Styles.applyBtn,
-          {
-           backgroundColor:
-            timeValue == '' ||
-            startTime == '' ||
-            endTime == '' ||
-            startDate == '' ||
-            endDate == '' ||
-            typeValue == '' ||
-            reason == ''
-             ? Colors?.white
-             : Colors.btnGreen
-          }
+          Styles.applyBtn
+          //  {
+          //   backgroundColor:
+          //    timeValue == '' ||
+          //    startTime == '' ||
+          //    endTime == '' ||
+          //    startDate == '' ||
+          //    endDate == '' ||
+          //    typeValue == '' ||
+          //    reason == ''
+          //     ? Colors?.white
+          //     : Colors.btnGreen
+          //  }
          ]}>
          <Text
           allowFontScaling={false}
           style={[
-           Styles.applyText,
-           {
-            color:
-             timeValue == '' ||
-             startDate == '' ||
-             endDate == '' ||
-             startDate == '' ||
-             endDate == '' ||
-             typeValue == '' ||
-             reason == ''
-              ? Colors.black
-              : Colors.white
-           }
+           Styles.applyText
+           //   {
+           //    color:
+           //     timeValue == '' ||
+           //     startDate == '' ||
+           //     endDate == '' ||
+           //     startDate == '' ||
+           //     endDate == '' ||
+           //     typeValue == '' ||
+           //     reason == ''
+           //      ? Colors.black
+           //      : Colors.white
+           //   }
           ]}>
           Apply
          </Text>

@@ -23,7 +23,6 @@ export const applyUserLeave = createAsyncThunk(
  'applyUserLeave',
  async ({
   leaveBalance,
-  userId,
   leaveType,
   dateFrom,
   dateTo,
@@ -45,18 +44,31 @@ export const applyUserLeave = createAsyncThunk(
     Authorization: `Bearer ${token}`
    }
   });
-
+  console.warn(
+   '123 api params',
+   leaveBalance,
+   leaveType,
+   dateFrom,
+   dateTo,
+   reason,
+   timeFrom,
+   timeTo,
+   days,
+   timeHours,
+   time,
+   paidUnpaid,
+   createdAT
+  );
   let data = new FormData();
-  data.append('leave-balance', leaveBalance);
-  data.append('days', userId);
+  data.append('leave_balance', leaveBalance);
   data.append('dateFrom', dateFrom);
-  data.append('number_of_days', days);
+  data.append('days', days);
   data.append('time_from', timeFrom);
   data.append('leave_type', leaveType);
   data.append('dateTo', dateTo);
   data.append('time_to', timeTo);
   data.append('reason', reason);
-  data.append('time_hours', timeHours);
+  data.append('time_hours', days);
   data.append('Time', time);
   data.append('paid_unpaid', paidUnpaid);
   data.append('created_at', createdAT);
