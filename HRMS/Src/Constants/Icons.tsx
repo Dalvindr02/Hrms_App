@@ -29,14 +29,14 @@ export const HOLIDAY = require('../Images/holiday.png');
 export const PARTY = require('../Images/party.png');
 export const PROFILE_TAB = require('../Images/profileTab.png');
 export const COMP_OFF =
- 'https://portal.maxxhrms.com/new_dashboard/img/operation/Comp-off.png';
+ 'https://maxxhrms.maxxmannsupport.com/new_dashboard/img/operation/Comp-off.png';
 export const LEAVES =
- 'https://portal.maxxhrms.com/new_dashboard/img/operation/leave.png';
+ 'https://maxxhrms.maxxmannsupport.com/new_dashboard/img/operation/leave.png';
 export const OVERTIME =
- 'https://portal.maxxhrms.com/new_dashboard/img/operation/Overtime.png';
+ 'https://maxxhrms.maxxmannsupport.com/new_dashboard/img/operation/Overtime.png';
 export const EXPENSE =
- 'https://portal.maxxhrms.com/new_dashboard/img/operation/Expense.png';
+ 'https://maxxhrms.maxxmannsupport.com/new_dashboard/img/operation/Expense.png';
 export const ASSETS =
- 'https://portal.maxxhrms.com/new_dashboard/img/operation/Assets.png';
+ 'https://maxxhrms.maxxmannsupport.com/new_dashboard/img/operation/Assets.png';
 export const SHIFT =
- 'https://portal.maxxhrms.com/new_dashboard/img/operation/Shift.png';
+ 'https://maxxhrms.maxxmannsupport.com/new_dashboard/img/operation/Shift.png';

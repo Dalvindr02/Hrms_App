@@ -13,7 +13,7 @@ export default StyleSheet.create({
   backgroundColor: Colors.white,
   marginTop: '3%',
   width: responsiveScreenWidth(97),
-  height: responsiveScreenHeight(63),
+  height: responsiveScreenHeight(66),
   borderRadius: 9,
   justifyContent: 'center',
   padding: 8,

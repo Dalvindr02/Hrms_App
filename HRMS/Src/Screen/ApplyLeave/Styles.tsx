@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../../Constants/Colors';
 import FontFamily from '../../Constants/FontFamily';
+import { responsiveScreenHeight } from 'react-native-responsive-dimensions';
 
 export default StyleSheet.create({
  container: {
@@ -12,12 +13,7 @@ export default StyleSheet.create({
  listContainer: {
   alignSelf: 'center',
   backgroundColor: Colors.grayBackground,
-  //   shadowColor: Colors.redCarmine,
-  //   shadowOffset: { width: 0, height: 1 },
-  //   shadowOpacity: 0.2,
-  //   shadowRadius: 2,
-  //   elevation: 8,
-  //   borderRadius: 7,
+  height: responsiveScreenHeight(86),
   marginTop: '3%'
  },
  mainContainer: {

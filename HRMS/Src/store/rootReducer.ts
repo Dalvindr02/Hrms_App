@@ -9,6 +9,13 @@ import getAvailabilityReducer from '../Modules/getAvailability';
 import getEventReducer from '../Modules/getEvents';
 import getPunchListReducer from '../Modules/getPunchList';
 import getAttendanceReducer from '../Modules/getAttendance';
+import getVerifyLeaveListReducer from '../Modules/getVerifyLeaveList';
+import getUserVerifyLeaveReducer from '../Modules/getUserVerifyLeave';
+import verifyUserLeaveReducer from '../Modules/verifyUserLeave';
+import unVerifyUserLeaveReducer from '../Modules/unVerifyUserLeave';
+import cancelUserLeaveReducer from '../Modules/cancelUserLeave';
+import reviseUserLeaveReducer from '../Modules/reviseUserLeave';
+import submitUserLeaveReducer from '../Modules/submitUserLeave';
 const rootReducer = combineReducers({
  dataStore: dataStoreReducer,
  userLogin: userLoginReducer,
@@ -19,6 +26,13 @@ const rootReducer = combineReducers({
  getAvailability: getAvailabilityReducer,
  getEvents: getEventReducer,
  getPunchList: getPunchListReducer,
- getAttendance: getAttendanceReducer
+ getAttendance: getAttendanceReducer,
+ getVerifyLeaveList: getVerifyLeaveListReducer,
+ getUserVerifyLeave: getUserVerifyLeaveReducer,
+ verifyUserLeave: verifyUserLeaveReducer,
+ cancelUserLeave: cancelUserLeaveReducer,
+ reviseUserLeave: reviseUserLeaveReducer,
+ submitUserLeave: submitUserLeaveReducer,
+ unVerifyUserLeave: unVerifyUserLeaveReducer
 });
 export default rootReducer;

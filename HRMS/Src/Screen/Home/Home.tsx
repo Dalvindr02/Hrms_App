@@ -91,7 +91,7 @@ export default function Home() {
   getAllEvents();
   getUserPunchList();
   getAttendanceList();
-  console.warn('data 123', userData);
+  console.warn(' 123 role', userData?.data?.id);
  }, []);
  const eventList = ({ item, index }: any) => {
   return (

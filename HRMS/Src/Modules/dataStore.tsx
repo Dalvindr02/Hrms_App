@@ -40,16 +40,19 @@ type UserState = {
   position?: string;
   position_hire?: string;
  };
+ user_role?: string | null;
 };
 export type SliceState = {
  user: UserState;
  userInfo: UserState;
+ user_role: UserState;
 };
 
 // Define the initial state using that type
 const initialState: SliceState = {
  user: {},
- userInfo: {}
+ userInfo: {},
+ user_role: {}
 };
 
 const dataStoreSlice = createSlice({

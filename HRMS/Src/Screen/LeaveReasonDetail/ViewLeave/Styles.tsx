@@ -12,11 +12,11 @@ export default StyleSheet.create({
  mainView: {
   width: '95%',
   backgroundColor: Colors.white,
-  height: responsiveScreenHeight(63),
+  height: responsiveScreenHeight(66),
   padding: 7,
   borderRadius: 8,
   alignSelf: 'center',
-  marginTop: '4%',
+  marginTop: '3%',
   shadowColor: '#000',
   shadowOffset: { width: 0, height: 1 },
   shadowOpacity: 0.1,

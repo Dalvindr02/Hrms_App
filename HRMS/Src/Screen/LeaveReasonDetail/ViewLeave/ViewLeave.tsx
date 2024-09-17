@@ -24,8 +24,8 @@ export default function ViewLeave(props: any) {
   React.useCallback(() => {
    const onBackPress = () => {
     navigation.goBack();
-    // Return true to stop default back navigaton
-    // Return false to keep default back navigaton
+    // Return true to stop default back navigation
+    // Return false to keep default back navigation
     return true;
    };
 

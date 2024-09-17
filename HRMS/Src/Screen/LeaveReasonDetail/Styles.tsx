@@ -17,15 +17,15 @@ export default StyleSheet.create({
   justifyContent: 'center',
   backgroundColor: Colors.white,
   alignSelf: 'center',
-  height: responsiveScreenHeight(63),
+  height: responsiveScreenHeight(66),
   alignItems: 'center',
   padding: 2,
-  marginTop: '5%',
+  marginTop: '3%',
   borderRadius: 20
  },
  listView: {
   width: '90%',
-  height: responsiveScreenHeight(62)
+  height: responsiveScreenHeight(64)
  },
  applyBtn: {
   width: '99%',
@@ -123,5 +123,19 @@ export default StyleSheet.create({
   flex: 1,
   justifyContent: 'center',
   alignItems: 'center'
+ },
+ verifyBtn: {
+  backgroundColor: Colors.black,
+  justifyContent: 'space-evenly',
+  alignItems: 'center',
+  padding: 5,
+  borderRadius: 8,
+  width: moderateScale(100),
+  flexDirection: 'row'
+ },
+ verifyBtnText: {
+  color: Colors.white,
+  fontFamily: FontFamily.medium,
+  fontSize: 15
  }
 });

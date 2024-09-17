@@ -4,7 +4,7 @@ import { ApiResponse, create } from 'apisauce';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 // Define the async thunk for fetching user data
 type credential = {
- id: number | string;
+ leaveBalance: number | string;
  userId: string | number;
  leaveType: string | number;
  dateFrom: string;
@@ -22,7 +22,7 @@ type credential = {
 export const applyUserLeave = createAsyncThunk(
  'applyUserLeave',
  async ({
-  id,
+  leaveBalance,
   userId,
   leaveType,
   dateFrom,
@@ -47,7 +47,7 @@ export const applyUserLeave = createAsyncThunk(
   });
 
   let data = new FormData();
-  data.append('leave-balance', id);
+  data.append('leave-balance', leaveBalance);
   data.append('days', userId);
   data.append('dateFrom', dateFrom);
   data.append('number_of_days', days);
@@ -56,10 +56,10 @@ export const applyUserLeave = createAsyncThunk(
   data.append('dateTo', dateTo);
   data.append('time_to', timeTo);
   data.append('reason', reason);
-  data.append('time_hours', '');
-  data.append('Time', '');
-  data.append('paid_unpaid', '');
-  data.append('created_at', '');
+  data.append('time_hours', timeHours);
+  data.append('Time', time);
+  data.append('paid_unpaid', paidUnpaid);
+  data.append('created_at', createdAT);
 
   try {
    const response: any = await api.post(BASE_URL + 'apply-leave', data, {});

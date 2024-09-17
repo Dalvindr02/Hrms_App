@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import axios, { AxiosResponse } from 'axios';
-import { BASE_URL, LIVE_URL } from '../Constants/ApiUrl';
+import { BASE_URL } from '../Constants/ApiUrl';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 // Define the async thunk for fetching user data
 
@@ -16,7 +16,7 @@ export const getAvailability = createAsyncThunk(
   };
   // console.warn(`${BASE_URL}/availability`, id.id, id.month);
   return axios
-   .get(`${LIVE_URL}availability/${userId}`, {
+   .get(`${BASE_URL}availability/${userId}`, {
     headers
     // params: {
     //  user_id: id.id,

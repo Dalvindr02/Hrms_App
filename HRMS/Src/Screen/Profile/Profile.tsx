@@ -65,7 +65,7 @@ const Profile = () => {
      backgroundColor: Colors.white,
      alignSelf: 'center',
      borderRadius: 12,
-     height: responsiveScreenHeight(63),
+     height: responsiveScreenHeight(66),
      marginTop: '3%'
     }}>
     <ScrollView showsVerticalScrollIndicator={false}>
@@ -121,7 +121,10 @@ const Profile = () => {
         <Text
          allowFontScaling={false}
          style={[Styles.textStyle, { left: responsiveScreenWidth(0.5) }]}>
-         +91-{userData?.userInfo?.mobile_no}
+         +91-
+         {userData?.userInfo?.mobile_no
+          ? userData?.userInfo?.mobile_no
+          : '..........'}
         </Text>
        </View>
       </View>

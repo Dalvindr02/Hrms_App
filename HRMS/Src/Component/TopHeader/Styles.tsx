@@ -46,7 +46,7 @@ export default StyleSheet.create({
  },
  btnStyle: {
   backgroundColor: Colors.btnGreen,
-  width: moderateScale(70),
+  width: moderateScale(120),
   padding: 8,
   borderRadius: 12,
   justifyContent: 'center',

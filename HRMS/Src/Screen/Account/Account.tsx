@@ -101,7 +101,7 @@ const Account = () => {
     style={{
      width: responsiveScreenWidth(92),
      backgroundColor: Colors.white,
-     height: responsiveScreenHeight(62),
+     height: responsiveScreenHeight(66),
      alignSelf: 'center',
      borderRadius: 12,
      marginTop: '3%'

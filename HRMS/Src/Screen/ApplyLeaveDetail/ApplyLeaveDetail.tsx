@@ -93,8 +93,8 @@ export default function ApplyLeaveDetail(props: any) {
   React.useCallback(() => {
    const onBackPress = () => {
     navigation.goBack();
-    // Return true to stop default back navigaton
-    // Return false to keep default back navigaton
+    // Return true to stop default back navigation
+    // Return false to keep default back navigation
     return true;
    };
 
@@ -213,7 +213,7 @@ export default function ApplyLeaveDetail(props: any) {
 
  const applyLeave = () => {
   let data: any = {
-   id: leaveData?.id,
+   leaveBalance: leaveData?.leave_balance,
    userId: userData?.data?.id,
    leaveType: leaveData?.id,
    dateFrom: startDate,
@@ -221,7 +221,11 @@ export default function ApplyLeaveDetail(props: any) {
    reason: reason,
    timeFrom: startTime,
    timeTo: endTime,
-   days: dayDifference
+   days: dayDifference,
+   timeHours: dayDifference,
+   time: dayDifference,
+   paidUnpaid: leaveData?.paid_unpaid,
+   createdAT: startTime
   };
   dispatch<any>(applyUserLeave(data)).then(
    (response: { payload: { data: { status: boolean }; message: string } }) => {

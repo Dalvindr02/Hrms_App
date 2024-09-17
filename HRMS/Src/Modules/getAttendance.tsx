@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import axios from 'axios';
-import { BASE_URL, LIVE_URL } from '../Constants/ApiUrl';
+import { BASE_URL } from '../Constants/ApiUrl';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 // Define the async thunk for fetching user data
 
@@ -14,7 +14,7 @@ export const getAttendance = createAsyncThunk('getAttendance', async (id) => {
   Authorization: `Bearer ${token}`
  };
  return axios
-  .get(`${LIVE_URL}attendence/${userId}`, { headers }) // Use `${id}` directly in the URL
+  .get(`${BASE_URL}attendence/${userId}`, { headers }) // Use `${id}` directly in the URL
   .then((res) => {
    console.warn('res api', res.data);
    return res.data;

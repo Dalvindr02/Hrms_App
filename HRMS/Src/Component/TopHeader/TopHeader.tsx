@@ -52,7 +52,7 @@ export default function TopHeader(props: any) {
     <View style={Styles.btnView}>
      <TouchableOpacity onPress={props.onPress} style={Styles.btnStyle}>
       <Text allowFontScaling={false} style={Styles.btnText}>
-       Apply
+       {props?.btnText}
       </Text>
      </TouchableOpacity>
     </View>

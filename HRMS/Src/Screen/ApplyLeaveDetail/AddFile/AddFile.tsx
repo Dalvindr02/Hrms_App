@@ -11,7 +11,6 @@ import {
 } from 'react-native';
 import FontFamily from '../../../Constants/FontFamily';
 import { moderateScale } from 'react-native-size-matters';
-import { APP_LOGO } from '../../../Constants/Icons';
 import Colors from '../../../Constants/Colors';
 import {
  responsiveScreenHeight,

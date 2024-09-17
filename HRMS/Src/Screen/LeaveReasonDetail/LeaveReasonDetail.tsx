@@ -5,15 +5,13 @@ import {
  Image,
  SafeAreaView,
  Text,
+ TouchableOpacity,
  View
 } from 'react-native';
 import TopHeader from '../../Component/TopHeader/TopHeader';
 import { moderateScale } from 'react-native-size-matters';
-import { USER } from '../../Constants/Icons';
 import Entypo from 'react-native-vector-icons/Entypo';
-import Feather from 'react-native-vector-icons/Feather';
 import Colors from '../../Constants/Colors';
-import FontFamily from '../../Constants/FontFamily';
 import Styles from './Styles';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getLeaveList } from '../../Modules/getLeaveList';
@@ -21,11 +19,13 @@ import { useSelector, useDispatch } from 'react-redux';
 import moment from 'moment';
 import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 import Loader from '../../Component/Loader';
-
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import { useAppSelector } from '../../store';
+import { MANAGER } from '../../Constants/ApiUrl';
 export default function LeaveReasonDetail() {
  const navigation = useNavigation<any>();
  const dispatch = useDispatch();
-
+ const userData = useAppSelector((state) => state.dataStore.user);
  const { loading } = useSelector((state: any) => state.getLeaveList);
  const [leaveArr, setLeaveArr] = useState([]);
 
@@ -63,7 +63,12 @@ export default function LeaveReasonDetail() {
    <View>
     <View style={Styles.listContainer}>
      {item?.photo == '' || item?.photo == null ? (
-      <Image style={Styles.imageStyle} source={USER} />
+      <FontAwesome5
+       name="user-alt"
+       color={Colors.black}
+       size={40}
+       style={{ bottom: 8 }}
+      />
      ) : (
       <Image style={Styles.imageStyle} source={{ uri: item?.photo }} />
      )}
@@ -218,7 +223,12 @@ export default function LeaveReasonDetail() {
     <TopHeader
      heading={'Leave'}
      isButton={true}
-     onPress={() => navigation.navigate('ApplyLeave')}
+     btnText={userData?.user_role == MANAGER ? 'Leave Requests' : 'Apply Leave'}
+     onPress={() => {
+      userData?.user_role == MANAGER
+       ? navigation.navigate('VerifyLeaveList')
+       : navigation.navigate('ApplyLeave');
+     }}
     />
     <View style={Styles.mainView}>
      {loading == true ? <Loader /> : null}
@@ -240,6 +250,19 @@ export default function LeaveReasonDetail() {
       )}
      </View>
      <View style={{ height: moderateScale(2) }} />
+     {userData?.user_role == MANAGER ? (
+      <View
+       style={{ position: 'absolute', bottom: moderateScale(12), right: 15 }}>
+       <TouchableOpacity
+        onPress={() => navigation.navigate('ApplyLeave')}
+        style={Styles.verifyBtn}>
+        <Text allowFontScaling={false} style={Styles.verifyBtnText}>
+         Apply
+        </Text>
+        <Entypo name="plus" color={Colors.white} size={16} />
+       </TouchableOpacity>
+      </View>
+     ) : null}
     </View>
    </View>
   </SafeAreaView>

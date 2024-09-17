@@ -31,6 +31,8 @@ import Attendance from '../Screen/Attendance/Attendance';
 import ViewLeave from '../Screen/LeaveReasonDetail/ViewLeave/ViewLeave';
 import Opertaions from '../Screen/ApplyLeave/Operations/Operations';
 import ViewAll from '../Screen/ViewAll/ViewAll';
+import VerifyLeaveList from '../Screen/VerifyLeaveList/VerifyLeaveList';
+import ViewLeaveList from '../Screen/VerifyLeaveList/ViewLeaveList/ViewLeaveList';
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
 
@@ -187,6 +189,8 @@ const leaveTab = () => {
    <Stack.Screen name="ApplyLeaveDetail" component={ApplyLeaveDetail} />
    <Stack.Screen name="ViewLeave" component={ViewLeave} />
    <Stack.Screen name="LeaveReasonDetail" component={LeaveReasonDetail} />
+   <Stack.Screen name="VerifyLeaveList" component={VerifyLeaveList} />
+   <Stack.Screen name="ViewLeaveList" component={ViewLeaveList} />
   </Stack.Navigator>
  );
 };

@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
 import axios, { AxiosResponse } from 'axios';
-import { BASE_URL, LIVE_URL } from '../Constants/ApiUrl';
+import { BASE_URL } from '../Constants/ApiUrl';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 // Define the async thunk for fetching user data
 type credential = {
