@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
  BackHandler,
+ DeviceEventEmitter,
  SafeAreaView,
  ScrollView,
  Text,
@@ -15,12 +16,23 @@ import Styles from './Styles';
 import moment from 'moment';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getUserVerifyLeave } from '../../../Modules/getUserVerifyLeave';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import FontFamily from '../../../Constants/FontFamily';
+import { verifyUserLeave } from '../../../Modules/verifyUserLeave';
+import { unVerifyUserLeave } from '../../../Modules/unVerifyUserLeave';
+import { showToast } from '../../../Component/ShowMessages';
+import PopUp from './PopUp';
 export default function ViewLeave(props: any) {
  const [leaveArr, setLeaveArr] = useState<any>('');
  const leaveId = props?.route?.params?.item;
+ const [modalVisible, setModalVisible] = useState(false);
+ const [modalHide, setmodalHide] = useState(false);
+ const { loading } = useSelector((state: any) => state.verifyUserLeave);
+ const { unVerifyLoading } = useSelector(
+  (state: any) => state.unVerifyUserLeave
+ );
 
+ const [reason, setReason] = useState('');
  console.warn(leaveId);
  const navigation = useNavigation();
  const dispatch = useDispatch();
@@ -53,6 +65,84 @@ export default function ViewLeave(props: any) {
  useEffect(() => {
   getUserLeaves();
  }, []);
+ const verifyLeave = () => {
+  let data = {
+   id: leaveArr[0]?.id,
+   remark: reason
+  };
+  dispatch<any>(verifyUserLeave(data)).then(
+   (response: {
+    payload: {
+     data: { status: boolean; message: string };
+     message: string;
+    };
+   }) => {
+    console.warn('res login api', response?.payload?.data?.status);
+    console.warn(' api message', response?.payload?.message);
+    console.warn('api data', response?.payload?.data);
+
+    if (response.payload?.data.status == true) {
+     showToast(response.payload?.data?.message);
+     DeviceEventEmitter.emit('verifyLeave', {
+      Signal: true
+     });
+     setModalVisible(!modalVisible);
+     navigation.goBack();
+    } else if (response.payload?.data.status == false) {
+     showToast(
+      response.payload?.data?.message
+       ? response.payload?.data?.message
+       : 'Network error ,please try again later'
+     );
+    } else {
+     showToast(
+      response.payload?.data?.message
+       ? response.payload?.data?.message
+       : 'Network error ,please try again later'
+     );
+    }
+   }
+  );
+ };
+ const unVerifyLeave = () => {
+  let data = {
+   id: leaveArr[0]?.id,
+   remark: reason
+  };
+  dispatch<any>(unVerifyUserLeave(data)).then(
+   (response: {
+    payload: {
+     data: { status: boolean; message: string };
+     message: string;
+    };
+   }) => {
+    console.warn('res login api', response?.payload?.data?.status);
+    console.warn(' api message', response?.payload?.message);
+    console.warn('api data', response?.payload?.data);
+
+    if (response.payload?.data.status == true) {
+     showToast(response.payload?.data?.message);
+     DeviceEventEmitter.emit('verifyLeave', {
+      Signal: true
+     });
+     setmodalHide(!modalHide);
+     navigation.goBack();
+    } else if (response.payload?.data.status == false) {
+     showToast(
+      response.payload?.data?.message
+       ? response.payload?.data?.message
+       : 'Network error ,please try again later'
+     );
+    } else {
+     showToast(
+      response.payload?.data?.message
+       ? response.payload?.data?.message
+       : 'Network error ,please try again later'
+     );
+    }
+   }
+  );
+ };
  return (
   <SafeAreaView style={Styles.container}>
    <TopHeader heading={'Verify Leave'} />
@@ -127,7 +217,22 @@ export default function ViewLeave(props: any) {
         </Text>
        </View>
       </View>
-
+      <PopUp
+       visible={modalVisible}
+       closeModal={() => verifyLeave()}
+       cancelModal={() => setModalVisible(!modalVisible)}
+       onChangeText={(text: any) => setReason(text)}
+       reason={reason}
+       loading={loading}
+      />
+      <PopUp
+       visible={modalHide}
+       closeModal={() => unVerifyLeave()}
+       cancelModal={() => setmodalHide(!modalHide)}
+       onChangeText={(text: any) => setReason(text)}
+       reason={reason}
+       loading={unVerifyLoading}
+      />
       <View style={Styles.reasonView}>
        <TextInput
         value={leaveArr[0]?.reason}
@@ -140,57 +245,27 @@ export default function ViewLeave(props: any) {
        />
       </View>
 
-      <View
-       style={{
-        flexDirection: 'row',
-        justifyContent: 'space-around',
-        alignItems: 'center',
-        width: moderateScale(300),
-        alignSelf: 'center',
-        padding: 5,
-        marginTop: '10%'
-       }}>
-       <TouchableOpacity
-        style={{
-         justifyContent: 'center',
-         alignItems: 'center',
-         width: moderateScale(100),
-         padding: 9,
-         backgroundColor: Colors.white,
-         borderWidth: 1,
-         borderColor: Colors.pureRed,
-         borderRadius: 5
-        }}>
-        <Text
-         allowFontScaling={false}
-         style={{
-          color: Colors.black,
-          fontFamily: FontFamily.firaRegular,
-          fontSize: 15
-         }}>
-         Unverify
-        </Text>
-       </TouchableOpacity>
-       <TouchableOpacity
-        style={{
-         justifyContent: 'center',
-         alignItems: 'center',
-         width: moderateScale(100),
-         padding: 10,
-         backgroundColor: Colors.green,
-         borderRadius: 5
-        }}>
-        <Text
-         allowFontScaling={false}
-         style={{
-          color: Colors.white,
-          fontFamily: FontFamily.firaRegular,
-          fontSize: 15
-         }}>
-         Verify
-        </Text>
-       </TouchableOpacity>
-      </View>
+      {leaveArr[0]?.verified_status == 1 ? null : leaveArr[0]
+         ?.verified_status == 2 ? null : leaveArr[0]?.verified_status ==
+        4 ? null : (
+       <View style={Styles.bottomView}>
+        <TouchableOpacity
+         onPress={() => setmodalHide(true)}
+         style={Styles.unVerifyBtn}>
+         <Text allowFontScaling={false} style={Styles.unVerifyText}>
+          Unverify
+         </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+         onPress={() => setModalVisible(true)}
+         style={Styles.verifyBtn}>
+         <Text allowFontScaling={false} style={Styles.verifyText}>
+          Verify
+         </Text>
+        </TouchableOpacity>
+       </View>
+      )}
+
       <View style={{ height: moderateScale(30) }} />
      </ScrollView>
     </View>

@@ -208,5 +208,42 @@ export default StyleSheet.create({
   alignItems: 'center',
   justifyContent: 'space-around',
   width: '100%'
+ },
+ bottomView: {
+  flexDirection: 'row',
+  justifyContent: 'space-around',
+  alignItems: 'center',
+  width: moderateScale(300),
+  alignSelf: 'center',
+  padding: 5,
+  marginTop: '10%'
+ },
+ unVerifyBtn: {
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: moderateScale(100),
+  padding: 9,
+  backgroundColor: Colors.white,
+  borderWidth: 1,
+  borderColor: Colors.pureRed,
+  borderRadius: 5
+ },
+ unVerifyText: {
+  color: Colors.black,
+  fontFamily: FontFamily.firaRegular,
+  fontSize: 15
+ },
+ verifyBtn: {
+  justifyContent: 'center',
+  alignItems: 'center',
+  width: moderateScale(100),
+  padding: 10,
+  backgroundColor: Colors.green,
+  borderRadius: 5
+ },
+ verifyText: {
+  color: Colors.white,
+  fontFamily: FontFamily.firaRegular,
+  fontSize: 15
  }
 });

@@ -12,12 +12,14 @@ type credential = {
 export const cancelUserLeave = createAsyncThunk(
  'cancelUserLeave',
  async ({ id, remark }: credential) => {
+  let token = await AsyncStorage.getItem('token');
   console.warn('login api params', { id, remark });
   const api = create({
    baseURL: '', // Specify your API base URL
    headers: {
     Accept: 'application/json',
-    'Content-Type': 'multipart/form-data'
+    'Content-Type': 'multipart/form-data',
+    Authorization: `Bearer ${token}`
    }
   });
 
@@ -28,19 +30,17 @@ export const cancelUserLeave = createAsyncThunk(
 
   try {
    const response: ApiResponse<any> = await api.post(
-    BASE_URL + `to-cancel-leave?leaveId=${id}&remarks=${remark}`,
-    data,
-    {}
+    BASE_URL + `to-cancel-leave?leave_id=${id}&cancel_remark=${remark}`
    );
-   console.warn('response from API', response?.data);
+   console.warn('response from API', response);
 
    // Check if response.data is defined before accessing its properties
-   const token = response?.data?.data?.token;
-   if (token) {
-    AsyncStorage.setItem('token', token.toString());
-   } else {
-    console.error('Token not found in response');
-   }
+   //  const token = response?.data?.data?.token;
+   //  if (token) {
+   //   AsyncStorage.setItem('token', token.toString());
+   //  } else {
+   //   console.error('Token not found in response');
+   //  }
 
    return response;
   } catch (error) {

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
  BackHandler,
+ DeviceEventEmitter,
  FlatList,
  Image,
  SafeAreaView,
@@ -26,6 +27,10 @@ export default function VerifyLeaveList() {
  const dispatch = useDispatch();
 
  const { loading } = useSelector((state: any) => state.getVerifyLeaveList);
+ const { submitLoading } = useSelector(
+  (state: any) => state.getVerifyLeaveList
+ );
+
  const [leaveArr, setLeaveArr] = useState([]);
  const statusColorMap = {
   0: Colors.lightDarkOrange,
@@ -43,6 +48,7 @@ export default function VerifyLeaveList() {
  };
  useEffect(() => {
   getUserLeaves();
+  reloadApi();
  }, []);
  useFocusEffect(
   React.useCallback(() => {
@@ -62,6 +68,16 @@ export default function VerifyLeaveList() {
    };
   }, [])
  );
+ const reloadApi = () => {
+  DeviceEventEmitter.addListener('verifyLeave', (event: any) => {
+   if (event) {
+    console.warn('emitter', event);
+    getUserLeaves();
+   } else {
+    console.warn('123');
+   }
+  });
+ };
  type ItemProps = { title: string };
  //@ts-ignore
  const leaveDetaiView = ({ item, index }) => {

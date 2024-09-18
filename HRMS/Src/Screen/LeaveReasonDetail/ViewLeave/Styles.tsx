@@ -128,7 +128,7 @@ export default StyleSheet.create({
  },
  reasonInput: {
   width: moderateScale(300),
-  height: moderateScale(100),
+  height: moderateScale(70),
   fontFamily: FontFamily.poppinRegular,
   textAlignVertical: 'top',
   padding: 1,
@@ -174,19 +174,22 @@ export default StyleSheet.create({
   fontSize: 15
  },
  applyBtn: {
-  padding: moderateScale(12),
+  padding: moderateScale(8),
   justifyContent: 'center',
   alignItems: 'center',
   alignSelf: 'center',
-  width: moderateScale(140),
-  backgroundColor: Colors.btnGreen,
+  width: moderateScale(120),
+  backgroundColor: Colors.red,
+  borderWidth: 1,
+  borderColor: Colors.red,
   borderRadius: 25,
-  marginTop: '15%'
+  marginTop: '7%'
  },
  applyText: {
   color: Colors.white,
   fontFamily: FontFamily.poppinRegular,
-  fontSize: 15
+  fontSize: 15,
+  top: 1
  },
  sickText: {
   fontSize: 17,

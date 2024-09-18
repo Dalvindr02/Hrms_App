@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
  BackHandler,
+ DeviceEventEmitter,
  FlatList,
  Image,
  SafeAreaView,
@@ -37,6 +38,7 @@ export default function LeaveReasonDetail() {
  };
  useEffect(() => {
   getUserLeaves();
+  reloadApi();
  }, []);
  useFocusEffect(
   React.useCallback(() => {
@@ -56,6 +58,16 @@ export default function LeaveReasonDetail() {
    };
   }, [])
  );
+ const reloadApi = () => {
+  DeviceEventEmitter.addListener('cancelLeave', (event: any) => {
+   if (event) {
+    console.warn('emitter', event);
+    getUserLeaves();
+   } else {
+    console.warn('123');
+   }
+  });
+ };
  type ItemProps = { title: string };
  //@ts-ignore
  const leaveDetaiView = ({ item, index }) => {

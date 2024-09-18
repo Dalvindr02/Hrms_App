@@ -12,12 +12,14 @@ type credential = {
 export const unVerifyUserLeave = createAsyncThunk(
  'unVerifyUserLeave',
  async ({ id, remark }: credential) => {
+  let token = await AsyncStorage.getItem('token');
   console.warn('login api params', { id, remark });
   const api = create({
    baseURL: '', // Specify your API base URL
    headers: {
     Accept: 'application/json',
-    'Content-Type': 'multipart/form-data'
+    'Content-Type': 'multipart/form-data',
+    Authorization: `Bearer ${token}`
    }
   });
 
@@ -28,19 +30,17 @@ export const unVerifyUserLeave = createAsyncThunk(
 
   try {
    const response: ApiResponse<any> = await api.post(
-    BASE_URL + `to-unverify-leave?leaveId=${id}&remarks=${remark}`,
-    data,
-    {}
+    BASE_URL + `to-unverify-leave?leaveId=${id}&remarks=${remark}`
    );
    console.warn('response from API', response?.data);
 
    // Check if response.data is defined before accessing its properties
-   const token = response?.data?.data?.token;
-   if (token) {
-    AsyncStorage.setItem('token', token.toString());
-   } else {
-    console.error('Token not found in response');
-   }
+   //  const token = response?.data?.data?.token;
+   //  if (token) {
+   //   AsyncStorage.setItem('token', token.toString());
+   //  } else {
+   //   console.error('Token not found in response');
+   //  }
 
    return response;
   } catch (error) {
@@ -52,19 +52,19 @@ export const unVerifyUserLeave = createAsyncThunk(
 // Define the user slice
 export const unVerifyUserLeaveReducer = createSlice({
  name: 'getUserProfile',
- initialState: { data: [], loading: false, error: null } as any,
+ initialState: { data: [], unVerifyLoading: false, error: null } as any,
  reducers: {},
  extraReducers: (builder) => {
   builder
    .addCase(unVerifyUserLeave.pending, (state) => {
-    state.loading = true;
+    state.unVerifyLoading = true;
    })
    .addCase(unVerifyUserLeave.fulfilled, (state, action) => {
-    state.loading = false;
+    state.unVerifyLoading = false;
     state.data = action.payload;
    })
    .addCase(unVerifyUserLeave.rejected, (state, action) => {
-    state.loading = false;
+    state.unVerifyLoading = false;
     // state.error = action.error.message;
    });
  }
