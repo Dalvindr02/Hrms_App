@@ -153,9 +153,9 @@ export default function ApplyLeaveDetail(props: any) {
    // Show an alert if the selected time is earlier than the current time
    showToast('Invalid Time,Please select a future time.');
 
-   // hideStartTimePicker();
+   hideStartTimePicker();
   } else {
-   setStartTime(moment(time).format('hh:mm:ss '));
+   setStartTime(moment(time).format('HH:mm:ss '));
    hideStartTimePicker();
   }
  };
@@ -173,7 +173,7 @@ export default function ApplyLeaveDetail(props: any) {
    // Show an alert if the calculated end time is in the past
    showToast('Invalid Time, Please select a future time.');
   } else {
-   setStartTime(moment(time).format('hh:mm:ss'));
+   setStartTime(moment(time).format('HH:mm:ss'));
    setEndTime(endTime.format('hh:mm:ss')); // Set the end time based on the calculated value
    hideStartTimePicker();
   }
@@ -210,19 +210,33 @@ export default function ApplyLeaveDetail(props: any) {
    (leaveData?.leave_type == 'Emergency Leave' && timeValue == 'Hours') ||
    (leaveData?.leave_type == 'Sick Leave' && timeValue == 'Hours')
   ) {
-   const start = moment(startTime, 'HH:mm:ss'); // Assuming startTime is stored in this format
-   const end = moment(time, 'HH:mm:ss');
-
+   const start = moment(startTime, 'HH:mm');
+   const end = moment(time, 'HH:mm');
+   console.warn('time 12333', start, end);
    // Calculate the difference
    const duration = moment.duration(end.diff(start));
 
-   const hours = Math.floor(duration.asHours());
-   const minutes = duration.minutes();
-   setEndTime(moment(time).format('hh:mm:ss'));
-   setdayDifference(hours + ':' + minutes);
-   console.warn(`Duration: ${hours} hours and ${minutes} minutes`);
+   // Extract hours and minutes from the duration object
+   let hours = duration.hours();
+   let minutes = duration.minutes();
+
+   // Handle negative durations (when end time is before start time)
+   if (hours < 0) {
+    hours = 24 + hours;
+   }
+
+   // Format the result as a string with leading zeros for single-digit minutes
+   const formattedDuration = `${Math.abs(hours)}:${minutes
+    .toString()
+    .padStart(2, '0')}`;
+
+   setdayDifference(formattedDuration);
+   setEndTime(moment(time).format('HH:mm:ss')); // Ensure you use 24-hour format here
+
+   console.warn(`Duration: ${formattedDuration}`);
+   hideEndTimePicker();
   } else {
-   setEndTime(moment(time).format('hh:mm:ss'));
+   setEndTime(moment(time).format('HH:mm:ss'));
    // calculate total duration
    hideEndTimePicker();
   }
@@ -246,7 +260,7 @@ export default function ApplyLeaveDetail(props: any) {
    showToast('Select Start Time');
   } else {
    // Set end time
-   setEndTime(moment(time).format('hh:mm:ss'));
+   setEndTime(moment(time).format('HH:mm:ss'));
 
    // Calculate total duration (assuming startTime is in a compatible format)
    const start = moment(startTime, 'HH:mm:ss'); // Assuming startTime is stored in this format
@@ -324,6 +338,16 @@ export default function ApplyLeaveDetail(props: any) {
      : leaveData?.leave_type == 'Short Day Leave'
      ? startDate
      : leaveData?.leave_type == 'Maternity Leave'
+     ? startDate
+     : leaveData?.leave_type == 'Sick Leave'
+     ? startDate
+     : typeValue == '1st Half'
+     ? startDate
+     : typeValue == '2nd Half'
+     ? startDate
+     : leaveData?.leave_type == 'Emergency Leave' && typeValue == '1st Half'
+     ? startDate
+     : leaveData?.leave_type == 'Emergency Leave' && typeValue == '2nd Half'
      ? startDate
      : endDate,
    reason: reason,
@@ -506,7 +530,8 @@ export default function ApplyLeaveDetail(props: any) {
          <Image style={Styles.dateIcon} source={DATE_ICON} />
         </TouchableOpacity>
        ) : typeValue == '1st Half' ||
-         (typeValue == '2nd Half' && leaveData?.leave_type == 'Sick Leave') ? (
+         (typeValue == '2nd Half' && leaveData?.leave_type == 'Sick Leave') ||
+         (leaveData?.leave_type == 'Sick Leave' && timeValue == 'Hours') ? (
         <TouchableOpacity
          disabled={true}
          onPress={() => showEndDatePicker()}
@@ -552,6 +577,8 @@ export default function ApplyLeaveDetail(props: any) {
         <DateTimePickerModal
          isVisible={isStartTimeOpen}
          mode="time"
+         locale={'en_GB'}
+         is24Hour={true}
          onConfirm={confirmStartTime}
          onCancel={hideStartTimePicker}
         />
@@ -566,6 +593,8 @@ export default function ApplyLeaveDetail(props: any) {
          </TouchableOpacity>
         )}
         <DateTimePickerModal
+         locale={'en_GB'}
+         is24Hour={true}
          isVisible={isEndTimeOpen}
          mode="time"
          onConfirm={confirmEndTime}
