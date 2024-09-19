@@ -12,7 +12,7 @@ export default StyleSheet.create({
  mainView: {
   width: '95%',
   backgroundColor: Colors.white,
-  height: responsiveScreenHeight(63),
+  height: responsiveScreenHeight(66),
   padding: 7,
   borderRadius: 8,
   alignSelf: 'center',

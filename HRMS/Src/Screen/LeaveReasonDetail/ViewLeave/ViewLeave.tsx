@@ -218,18 +218,7 @@ export default function ViewLeave(props: any) {
        reason={reason}
        loading={loading}
       />
-      {leaveData?.applied == 0 ? (
-       <TouchableOpacity
-        onPress={() => submitLeave()}
-        style={[
-         Styles.applyBtn,
-         { backgroundColor: Colors.btnGreen, borderWidth: 0 }
-        ]}>
-        <Text allowFontScaling={false} style={Styles.applyText}>
-         Submit
-        </Text>
-       </TouchableOpacity>
-      ) : leaveData?.verified_status == 1 ? null : leaveData?.status ==
+      {leaveData?.verified_status == 1 ? null : leaveData?.status ==
         1 ? null : leaveData?.applied == 1 ? null : leaveData?.status ==
         4 ? null : leaveData?.verified_status == 4 ? null : (
        <View style={Styles.btnMainView}>
@@ -240,6 +229,18 @@ export default function ViewLeave(props: any) {
           Cancel
          </Text>
         </TouchableOpacity>
+        {leaveData?.applied == 0 && (
+         <TouchableOpacity
+          onPress={() => submitLeave()}
+          style={[
+           Styles.applyBtn,
+           { backgroundColor: Colors.btnGreen, borderWidth: 0 }
+          ]}>
+          <Text allowFontScaling={false} style={Styles.applyText}>
+           Submit
+          </Text>
+         </TouchableOpacity>
+        )}
        </View>
       )}
 

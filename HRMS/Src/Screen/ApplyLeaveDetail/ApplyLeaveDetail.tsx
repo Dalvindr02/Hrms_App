@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
- Alert,
  BackHandler,
  Image,
  SafeAreaView,
@@ -19,11 +18,12 @@ import moment from 'moment';
 import { showToast } from '../../Component/ShowMessages';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import { applyUserLeave } from '../../Modules/applyUserLeave';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useAppSelector } from '../../store';
 import { Dropdown } from 'react-native-element-dropdown';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import DocumentPicker from 'react-native-document-picker';
+import Loader from '../../Component/Loader';
 export default function ApplyLeaveDetail(props: any) {
  const userData = useAppSelector((state) => state.dataStore.user);
  const [reason, setReason] = useState('');
@@ -38,7 +38,7 @@ export default function ApplyLeaveDetail(props: any) {
  const [startDate, setstartDate] = useState('');
  const [endDate, SetEndDate] = useState('');
  const dispatch = useDispatch();
-
+ const { loading } = useSelector((state: any) => state.applyUserLeave);
  const showStartTimePicker = () => {
   setStartTimeOpen(true);
  };
@@ -52,13 +52,14 @@ export default function ApplyLeaveDetail(props: any) {
  ];
  const halfData = [
   { label: '1st Half', value: 1 },
-  { label: '2nd half', value: 2 },
+  { label: '2nd Half', value: 2 },
   { label: 'Full Day', value: 3 }
  ];
  const [value, setValue] = useState<any>(null);
  const [timeValue, settimeValue] = useState<any>(
   leaveData?.leave_type == 'Casual Leave' ||
-   leaveData?.leave_type == 'Maternity Leave'
+   leaveData?.leave_type == 'Maternity Leave' ||
+   leaveData?.leave_type == 'Planned Leave'
    ? 'Days'
    : leaveData?.leave_type == 'Short Day Leave'
    ? 'Hours'
@@ -130,6 +131,7 @@ export default function ApplyLeaveDetail(props: any) {
    };
   }, [])
  );
+ console.warn('leaveData', leaveData);
  const confirmStartTime = (time: any) => {
   leaveData?.leave_type == 'Short Day Leave'
    ? confirmShortDayTime(time)
@@ -165,7 +167,7 @@ export default function ApplyLeaveDetail(props: any) {
 
   // Calculate the end time by adding 2 hours to the selected time
   const endTime = selectedTime.clone().add(2, 'hours');
-  setdayDifference('2:00 ');
+  setdayDifference('2:00');
   // Check if the end time is in the future
   if (endTime.isBefore(currentTime)) {
    // Show an alert if the calculated end time is in the past
@@ -204,12 +206,64 @@ export default function ApplyLeaveDetail(props: any) {
    // hideEndTimePicker();
   } else if (startTime === '') {
    showToast('Select Start Time');
+  } else if (
+   (leaveData?.leave_type == 'Emergency Leave' && timeValue == 'Hours') ||
+   (leaveData?.leave_type == 'Sick Leave' && timeValue == 'Hours')
+  ) {
+   const start = moment(startTime, 'HH:mm:ss'); // Assuming startTime is stored in this format
+   const end = moment(time, 'HH:mm:ss');
+
+   // Calculate the difference
+   const duration = moment.duration(end.diff(start));
+
+   const hours = Math.floor(duration.asHours());
+   const minutes = duration.minutes();
+   setEndTime(moment(time).format('hh:mm:ss'));
+   setdayDifference(hours + ':' + minutes);
+   console.warn(`Duration: ${hours} hours and ${minutes} minutes`);
   } else {
    setEndTime(moment(time).format('hh:mm:ss'));
    // calculate total duration
    hideEndTimePicker();
   }
  };
+ const confirmTimeDuration = (time: any) => {
+  console.warn('A date has been picked: ', time);
+
+  const selectedTime = moment(time, 'HH:mm');
+  const currentTime = moment();
+
+  // Clone the current time and set the selected time
+  const selectedDateTime = currentTime.clone().set({
+   hour: selectedTime.hour(),
+   minute: selectedTime.minute()
+  });
+
+  if (selectedDateTime.isBefore(currentTime)) {
+   // Show an alert if the selected time is earlier than the current time
+   showToast('Invalid Time, Please select a future time.');
+  } else if (startTime === '') {
+   showToast('Select Start Time');
+  } else {
+   // Set end time
+   setEndTime(moment(time).format('hh:mm:ss'));
+
+   // Calculate total duration (assuming startTime is in a compatible format)
+   const start = moment(startTime, 'HH:mm:ss'); // Assuming startTime is stored in this format
+   const end = moment(time, 'HH:mm:ss');
+
+   // Calculate the difference
+   const duration = moment.duration(end.diff(start));
+
+   const hours = Math.floor(duration.asHours());
+   const minutes = duration.minutes();
+   setdayDifference(hours + ':' + minutes);
+   console.log(`Duration: ${hours} hours and ${minutes} minutes`);
+
+   hideEndTimePicker();
+  }
+ };
+
  const showDatePicker = () => {
   setDatePickerVisibility(true);
  };
@@ -264,44 +318,52 @@ export default function ApplyLeaveDetail(props: any) {
    userId: userData?.data?.id,
    leaveType: leaveData?.id,
    dateFrom: startDate,
-   dateTo: endDate,
+   dateTo:
+    leaveData?.leave_type == 'Casual Leave'
+     ? startDate
+     : leaveData?.leave_type == 'Short Day Leave'
+     ? startDate
+     : leaveData?.leave_type == 'Maternity Leave'
+     ? startDate
+     : endDate,
    reason: reason,
    timeFrom: startTime,
    timeTo: endTime,
-   days: dayDifference,
+   days: leaveData?.leave_type == 'Casual Leave' ? '1' : dayDifference,
    timeHours: '',
    time: typeValue,
    paidUnpaid: leaveData?.paid_unpaid,
    createdAT: moment().format('hh:mm ')
   };
   dispatch<any>(applyUserLeave(data)).then(
-   (response: { payload: { data: { status: boolean }; message: string } }) => {
+   (response: {
+    payload: { data: { status: boolean; message: string }; message: string };
+   }) => {
     console.warn('res applyLeave api', response?.payload?.data);
-    //  if (response.payload?.data.status == true) {
-    //   showToast(response?.payload?.message);
-    //   navigation.goBack();
-    //   //   saveData(response.payload?.data);
-    //  } else if (response.payload?.data.status == false) {
-    //   showToast(
-    //    response?.payload?.message
-    //     ? response?.payload?.message
-    //     : 'Network error ,please try again later'
-    //   );
-    //   navigation.goBack();
-    //  } else {
-    //   showToast(
-    //    response?.payload?.message
-    //     ? response?.payload?.message
-    //     : 'Network error ,please try again later'
-    //   );
-    //  }
+    if (response.payload?.data.status == true) {
+     showToast(response?.payload?.data?.message);
+     navigation.goBack();
+     //   saveData(response.payload?.data);
+    } else if (response.payload?.data.status == false) {
+     showToast(
+      response?.payload?.data?.message
+       ? response?.payload?.data?.message
+       : 'Network error ,please try again later'
+     );
+    } else {
+     showToast(
+      response?.payload?.data?.message
+       ? response?.payload?.data?.message
+       : 'Network error ,please try again later'
+     );
+    }
    }
   );
  };
  return (
   <SafeAreaView style={Styles.container}>
    <TopHeader heading={'Application'} />
-
+   {loading == true ? <Loader /> : null}
    <View style={Styles.container}>
     {/* <Text style={Styles.headingText}>{leaveType}</Text> */}
     <View style={Styles.mainView}>
@@ -314,7 +376,8 @@ export default function ApplyLeaveDetail(props: any) {
        </TouchableOpacity>
 
        {leaveData?.leave_type == 'Casual Leave' ||
-       leaveData?.leave_type == 'Maternity Leave' ? (
+       leaveData?.leave_type == 'Maternity Leave' ||
+       leaveData?.leave_type == 'Planned Leave' ? (
         <View>
          <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
           <Text allowFontScaling={false} style={Styles.dateText}>
@@ -374,6 +437,16 @@ export default function ApplyLeaveDetail(props: any) {
          setIshalfFocus(false);
         }}
        />
+      ) : leaveData?.leave_type == 'Planned Leave' ? (
+       <TouchableOpacity
+        disabled={true}
+        onPress={() => showEndDatePicker()}
+        style={[Styles.startDateBtn, { marginLeft: '3%', marginTop: '5%' }]}>
+        <Text allowFontScaling={false} style={Styles.dateText}>
+         {'Full Day'}
+        </Text>
+        {/* <Image style={Styles.dateIcon} source={DATE_ICON} /> */}
+       </TouchableOpacity>
       ) : null}
 
       <View style={Styles.dateMainView}>
@@ -409,6 +482,40 @@ export default function ApplyLeaveDetail(props: any) {
          </Text>
          <Image style={Styles.dateIcon} source={DATE_ICON} />
         </TouchableOpacity>
+       ) : leaveData?.leave_type == 'Emergency Leave' &&
+         timeValue == 'Hours' ? (
+        <TouchableOpacity
+         disabled={true}
+         onPress={() => showEndDatePicker()}
+         style={Styles.startDateBtn}>
+         <Text allowFontScaling={false} style={Styles.dateText}>
+          {startDate == '' ? 'Date To' : startDate}
+         </Text>
+         <Image style={Styles.dateIcon} source={DATE_ICON} />
+        </TouchableOpacity>
+       ) : typeValue == '1st Half' ||
+         (typeValue == '2nd Half' &&
+          leaveData?.leave_type == 'Emergency Leave') ? (
+        <TouchableOpacity
+         disabled={true}
+         onPress={() => showEndDatePicker()}
+         style={Styles.startDateBtn}>
+         <Text allowFontScaling={false} style={Styles.dateText}>
+          {startDate == '' ? 'Date To' : startDate}
+         </Text>
+         <Image style={Styles.dateIcon} source={DATE_ICON} />
+        </TouchableOpacity>
+       ) : typeValue == '1st Half' ||
+         (typeValue == '2nd Half' && leaveData?.leave_type == 'Sick Leave') ? (
+        <TouchableOpacity
+         disabled={true}
+         onPress={() => showEndDatePicker()}
+         style={Styles.startDateBtn}>
+         <Text allowFontScaling={false} style={Styles.dateText}>
+          {startDate == '' ? 'Date To' : startDate}
+         </Text>
+         <Image style={Styles.dateIcon} source={DATE_ICON} />
+        </TouchableOpacity>
        ) : leaveData?.leave_type == 'Short Day Leave' ? (
         <TouchableOpacity
          disabled={true}
@@ -416,6 +523,15 @@ export default function ApplyLeaveDetail(props: any) {
          style={Styles.startDateBtn}>
          <Text allowFontScaling={false} style={Styles.dateText}>
           {startDate == '' ? 'Date To' : startDate}
+         </Text>
+         <Image style={Styles.dateIcon} source={DATE_ICON} />
+        </TouchableOpacity>
+       ) : leaveData?.leave_type == 'Emergency Leave' ? (
+        <TouchableOpacity
+         onPress={() => showEndDatePicker()}
+         style={Styles.startDateBtn}>
+         <Text allowFontScaling={false} style={Styles.dateText}>
+          {endDate == '' ? 'Date To' : endDate}
          </Text>
          <Image style={Styles.dateIcon} source={DATE_ICON} />
         </TouchableOpacity>
@@ -480,9 +596,31 @@ export default function ApplyLeaveDetail(props: any) {
             Styles.totalText,
             { fontSize: 14, right: moderateScale(12) }
            ]}>
-           {dayDifference}
+           {'1 Day'}
+          </Text>
+         ) : typeValue == '1st Half' ||
+           (typeValue == '2nd Half' &&
+            leaveData?.leave_type == 'Emergency leave') ? (
+          <Text
+           allowFontScaling={false}
+           style={[
+            Styles.totalText,
+            { fontSize: 14, right: moderateScale(12) }
+           ]}>
+           {'0.5 Day'}
           </Text>
          ) : leaveData?.leave_type == 'Short Day Leave' ? (
+          <Text
+           allowFontScaling={false}
+           style={[
+            Styles.totalText,
+            { fontSize: 14, right: moderateScale(12) }
+           ]}>
+           {dayDifference + ' ' + 'Hrs'}
+          </Text>
+         ) : (leaveData?.leave_type == 'Emergency Leave' &&
+            timeValue == 'Hours') ||
+           (leaveData?.leave_type == 'Sick Leave' && timeValue == 'Hours') ? (
           <Text
            allowFontScaling={false}
            style={[

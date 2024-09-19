@@ -21,6 +21,11 @@ import FontFamily from '../../../Constants/FontFamily';
 import { verifyUserLeave } from '../../../Modules/verifyUserLeave';
 import { unVerifyUserLeave } from '../../../Modules/unVerifyUserLeave';
 import { showToast } from '../../../Component/ShowMessages';
+import {
+ setAdjustResize,
+ setAdjustNothing,
+ setAdjustPan
+} from 'rn-android-keyboard-adjust';
 import PopUp from './PopUp';
 export default function ViewLeave(props: any) {
  const [leaveArr, setLeaveArr] = useState<any>('');
@@ -54,6 +59,7 @@ export default function ViewLeave(props: any) {
    };
   }, [])
  );
+
  const getUserLeaves = () => {
   //@ts-ignore
   dispatch<any>(getUserVerifyLeave(leaveId)).then((response: any) => {
@@ -64,6 +70,10 @@ export default function ViewLeave(props: any) {
  };
  useEffect(() => {
   getUserLeaves();
+  setAdjustNothing();
+  return () => {
+   setAdjustNothing();
+  };
  }, []);
  const verifyLeave = () => {
   let data = {
