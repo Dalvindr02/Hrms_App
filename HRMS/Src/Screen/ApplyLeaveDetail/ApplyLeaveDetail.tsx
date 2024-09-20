@@ -58,8 +58,52 @@ export default function ApplyLeaveDetail(props: any) {
  const [value, setValue] = useState<any>(null);
  const [timeValue, settimeValue] = useState<any>(
   leaveData?.leave_type == 'Casual Leave' ||
-   leaveData?.leave_type == 'Maternity Leave' ||
-   leaveData?.leave_type == 'Planned Leave'
+   leaveData?.leave_type == 'Maternity Leave' || (
+    <View style={[Styles.btnMainView]}>
+     <TouchableOpacity
+      onPress={() => applyLeave()}
+      //  disabled={
+      //   timeValue == '' ||
+      //   startDate == '' ||
+      //   endDate == '' ||
+      //   typeValue == '' ||
+      //   reason == ''
+      //    ? true
+      //    : false
+      //  }
+      style={[
+       Styles.applyBtn
+       // {
+       //  backgroundColor:
+       //   timeValue == '' ||
+       //   startDate == '' ||
+       //   endDate == '' ||
+       //   typeValue == '' ||
+       //   reason == ''
+       //    ? Colors?.white
+       //    : Colors.btnGreen
+       // }
+      ]}>
+      <Text
+       allowFontScaling={false}
+       style={[
+        Styles.applyText
+        //  {
+        //   color:
+        //    timeValue == '' ||
+        //    startDate == '' ||
+        //    endDate == '' ||
+        //    typeValue == '' ||
+        //    reason == ''
+        //     ? Colors.black
+        //     : Colors.white
+        //  }
+       ]}>
+       Apply
+      </Text>
+     </TouchableOpacity>
+    </View>
+   )
    ? 'Days'
    : leaveData?.leave_type == 'Short Day Leave'
    ? 'Hours'

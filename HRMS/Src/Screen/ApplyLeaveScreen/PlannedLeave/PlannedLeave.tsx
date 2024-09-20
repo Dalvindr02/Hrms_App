@@ -39,17 +39,11 @@ export default function PlannedLeave(props: any) {
  const [endDate, SetEndDate] = useState('');
  const dispatch = useDispatch();
  const { loading } = useSelector((state: any) => state.applyUserLeave);
- const showStartTimePicker = () => {
-  setStartTimeOpen(true);
- };
+
  const hideStartTimePicker = () => {
   setStartTimeOpen(false);
  };
 
- const data = [
-  { label: 'Days', value: 1 },
-  { label: 'Hours', value: 2 }
- ];
  const halfData = [
   { label: '1st Half', value: 1 },
   { label: '2nd Half', value: 2 },
@@ -57,13 +51,7 @@ export default function PlannedLeave(props: any) {
  ];
  const [value, setValue] = useState<any>(null);
  const [timeValue, settimeValue] = useState<any>(
-  leaveData?.leave_type == 'Casual Leave' ||
-   leaveData?.leave_type == 'Maternity Leave' ||
-   leaveData?.leave_type == 'Planned Leave'
-   ? 'Days'
-   : leaveData?.leave_type == 'Short Day Leave'
-   ? 'Hours'
-   : ''
+  leaveData?.leave_type == 'Planned Leave' ? 'Days' : ''
  );
  const [typeValue, settypeValue] = useState('');
  const [halfValue, sethalfValue] = useState<any>(null);
@@ -178,13 +166,7 @@ export default function PlannedLeave(props: any) {
    hideStartTimePicker();
   }
  };
- const showEndTimePicker = () => {
-  if (startTime == '') {
-   showToast('Select Start Time First');
-  } else {
-   setEndTimeOpen(true);
-  }
- };
+
  const hideEndTimePicker = () => {
   setEndTimeOpen(false);
  };
@@ -206,74 +188,9 @@ export default function PlannedLeave(props: any) {
    // hideEndTimePicker();
   } else if (startTime === '') {
    showToast('Select Start Time');
-  } else if (
-   (leaveData?.leave_type == 'Emergency Leave' && timeValue == 'Hours') ||
-   (leaveData?.leave_type == 'Sick Leave' && timeValue == 'Hours')
-  ) {
-   const start = moment(startTime, 'HH:mm');
-   const end = moment(time, 'HH:mm');
-   console.warn('time 12333', start, end);
-   // Calculate the difference
-   const duration = moment.duration(end.diff(start));
-
-   // Extract hours and minutes from the duration object
-   let hours = duration.hours();
-   let minutes = duration.minutes();
-
-   // Handle negative durations (when end time is before start time)
-   if (hours < 0) {
-    hours = 24 + hours;
-   }
-
-   // Format the result as a string with leading zeros for single-digit minutes
-   const formattedDuration = `${Math.abs(hours)}:${minutes
-    .toString()
-    .padStart(2, '0')}`;
-
-   setdayDifference(formattedDuration);
-   setEndTime(moment(time).format('HH:mm:ss')); // Ensure you use 24-hour format here
-
-   console.warn(`Duration: ${formattedDuration}`);
-   hideEndTimePicker();
   } else {
    setEndTime(moment(time).format('HH:mm:ss'));
    // calculate total duration
-   hideEndTimePicker();
-  }
- };
- const confirmTimeDuration = (time: any) => {
-  console.warn('A date has been picked: ', time);
-
-  const selectedTime = moment(time, 'HH:mm');
-  const currentTime = moment();
-
-  // Clone the current time and set the selected time
-  const selectedDateTime = currentTime.clone().set({
-   hour: selectedTime.hour(),
-   minute: selectedTime.minute()
-  });
-
-  if (selectedDateTime.isBefore(currentTime)) {
-   // Show an alert if the selected time is earlier than the current time
-   showToast('Invalid Time, Please select a future time.');
-  } else if (startTime === '') {
-   showToast('Select Start Time');
-  } else {
-   // Set end time
-   setEndTime(moment(time).format('HH:mm:ss'));
-
-   // Calculate total duration (assuming startTime is in a compatible format)
-   const start = moment(startTime, 'HH:mm:ss'); // Assuming startTime is stored in this format
-   const end = moment(time, 'HH:mm:ss');
-
-   // Calculate the difference
-   const duration = moment.duration(end.diff(start));
-
-   const hours = Math.floor(duration.asHours());
-   const minutes = duration.minutes();
-   setdayDifference(hours + ':' + minutes);
-   console.log(`Duration: ${hours} hours and ${minutes} minutes`);
-
    hideEndTimePicker();
   }
  };
@@ -333,21 +250,8 @@ export default function PlannedLeave(props: any) {
    leaveType: leaveData?.id,
    dateFrom: startDate,
    dateTo:
-    leaveData?.leave_type == 'Casual Leave'
-     ? startDate
-     : leaveData?.leave_type == 'Short Day Leave'
-     ? startDate
-     : leaveData?.leave_type == 'Maternity Leave'
-     ? startDate
-     : leaveData?.leave_type == 'Sick Leave'
-     ? startDate
-     : typeValue == '1st Half'
-     ? startDate
-     : typeValue == '2nd Half'
-     ? startDate
-     : leaveData?.leave_type == 'Emergency Leave' && typeValue == '1st Half'
-     ? startDate
-     : leaveData?.leave_type == 'Emergency Leave' && typeValue == '2nd Half'
+    typeValue == '1st Half' ||
+    (typeValue == '2nd Half' && leaveData?.leave_type == 'Planned Leave')
      ? startDate
      : endDate,
    reason: reason,
@@ -386,7 +290,7 @@ export default function PlannedLeave(props: any) {
  };
  return (
   <SafeAreaView style={Styles.container}>
-   <TopHeader heading={'Application'} />
+   <TopHeader heading={leaveData?.leave_type} />
    {loading == true ? <Loader /> : null}
    <View style={Styles.container}>
     {/* <Text style={Styles.headingText}>{leaveType}</Text> */}
@@ -399,9 +303,7 @@ export default function PlannedLeave(props: any) {
         </Text>
        </TouchableOpacity>
 
-       {leaveData?.leave_type == 'Casual Leave' ||
-       leaveData?.leave_type == 'Maternity Leave' ||
-       leaveData?.leave_type == 'Planned Leave' ? (
+       {leaveData?.leave_type == 'Planned Leave' && (
         <View>
          <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
           <Text allowFontScaling={false} style={Styles.dateText}>
@@ -409,35 +311,6 @@ export default function PlannedLeave(props: any) {
           </Text>
          </TouchableOpacity>
         </View>
-       ) : leaveData?.leave_type == 'Short Day Leave' ? (
-        <View>
-         <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
-          <Text allowFontScaling={false} style={Styles.dateText}>
-           {timeValue}
-          </Text>
-         </TouchableOpacity>
-        </View>
-       ) : (
-        <Dropdown
-         style={[Styles.dropdown]}
-         placeholderStyle={Styles.placeholderStyle}
-         selectedTextStyle={Styles.selectedTextStyle}
-         inputSearchStyle={Styles.inputSearchStyle}
-         iconStyle={Styles.iconStyle}
-         data={data}
-         maxHeight={300}
-         labelField="label"
-         valueField="value"
-         placeholder={!isFocus ? 'Select' : '...'}
-         value={value}
-         onFocus={() => setIsFocus(true)}
-         onBlur={() => setIsFocus(false)}
-         onChange={(item) => {
-          setValue(item.value);
-          settimeValue(item?.label);
-          setIsFocus(false);
-         }}
-        />
        )}
       </View>
       {timeValue == 'Days' ? (
@@ -461,16 +334,6 @@ export default function PlannedLeave(props: any) {
          setIshalfFocus(false);
         }}
        />
-      ) : leaveData?.leave_type == 'Planned Leave' ? (
-       <TouchableOpacity
-        disabled={true}
-        onPress={() => showEndDatePicker()}
-        style={[Styles.startDateBtn, { marginLeft: '3%', marginTop: '5%' }]}>
-        <Text allowFontScaling={false} style={Styles.dateText}>
-         {'Full Day'}
-        </Text>
-        {/* <Image style={Styles.dateIcon} source={DATE_ICON} /> */}
-       </TouchableOpacity>
       ) : null}
 
       <View style={Styles.dateMainView}>
@@ -496,67 +359,14 @@ export default function PlannedLeave(props: any) {
         onConfirm={handleConfirmEndDate}
         onCancel={hideEndDatePicker}
        />
-       {leaveData?.leave_type == 'Casual Leave' ? (
+       {typeValue == '1st Half' ||
+       (typeValue == '2nd Half' && leaveData?.leave_type == 'Planned Leave') ? (
         <TouchableOpacity
          disabled={true}
          onPress={() => showEndDatePicker()}
          style={Styles.startDateBtn}>
          <Text allowFontScaling={false} style={Styles.dateText}>
           {startDate == '' ? 'Date To' : startDate}
-         </Text>
-         <Image style={Styles.dateIcon} source={DATE_ICON} />
-        </TouchableOpacity>
-       ) : leaveData?.leave_type == 'Emergency Leave' &&
-         timeValue == 'Hours' ? (
-        <TouchableOpacity
-         disabled={true}
-         onPress={() => showEndDatePicker()}
-         style={Styles.startDateBtn}>
-         <Text allowFontScaling={false} style={Styles.dateText}>
-          {startDate == '' ? 'Date To' : startDate}
-         </Text>
-         <Image style={Styles.dateIcon} source={DATE_ICON} />
-        </TouchableOpacity>
-       ) : typeValue == '1st Half' ||
-         (typeValue == '2nd Half' &&
-          leaveData?.leave_type == 'Emergency Leave') ? (
-        <TouchableOpacity
-         disabled={true}
-         onPress={() => showEndDatePicker()}
-         style={Styles.startDateBtn}>
-         <Text allowFontScaling={false} style={Styles.dateText}>
-          {startDate == '' ? 'Date To' : startDate}
-         </Text>
-         <Image style={Styles.dateIcon} source={DATE_ICON} />
-        </TouchableOpacity>
-       ) : typeValue == '1st Half' ||
-         (typeValue == '2nd Half' && leaveData?.leave_type == 'Sick Leave') ||
-         (leaveData?.leave_type == 'Sick Leave' && timeValue == 'Hours') ? (
-        <TouchableOpacity
-         disabled={true}
-         onPress={() => showEndDatePicker()}
-         style={Styles.startDateBtn}>
-         <Text allowFontScaling={false} style={Styles.dateText}>
-          {startDate == '' ? 'Date To' : startDate}
-         </Text>
-         <Image style={Styles.dateIcon} source={DATE_ICON} />
-        </TouchableOpacity>
-       ) : leaveData?.leave_type == 'Short Day Leave' ? (
-        <TouchableOpacity
-         disabled={true}
-         onPress={() => showEndDatePicker()}
-         style={Styles.startDateBtn}>
-         <Text allowFontScaling={false} style={Styles.dateText}>
-          {startDate == '' ? 'Date To' : startDate}
-         </Text>
-         <Image style={Styles.dateIcon} source={DATE_ICON} />
-        </TouchableOpacity>
-       ) : leaveData?.leave_type == 'Emergency Leave' ? (
-        <TouchableOpacity
-         onPress={() => showEndDatePicker()}
-         style={Styles.startDateBtn}>
-         <Text allowFontScaling={false} style={Styles.dateText}>
-          {endDate == '' ? 'Date To' : endDate}
          </Text>
          <Image style={Styles.dateIcon} source={DATE_ICON} />
         </TouchableOpacity>
@@ -582,16 +392,7 @@ export default function PlannedLeave(props: any) {
          onConfirm={confirmStartTime}
          onCancel={hideStartTimePicker}
         />
-        {timeValue == 'Hours' && (
-         <TouchableOpacity
-          onPress={() => showStartTimePicker()}
-          style={Styles.startDateBtn}>
-          <Text allowFontScaling={false} style={Styles.dateText}>
-           {startTime == '' ? ' Start Time' : startTime}
-          </Text>
-          <Image style={Styles.dateIcon} source={CLOCK} />
-         </TouchableOpacity>
-        )}
+
         <DateTimePickerModal
          locale={'en_GB'}
          is24Hour={true}
@@ -600,17 +401,6 @@ export default function PlannedLeave(props: any) {
          onConfirm={confirmEndTime}
          onCancel={hideEndTimePicker}
         />
-        {timeValue == 'Hours' && (
-         <TouchableOpacity
-          disabled={leaveData?.leave_type == 'Short Day Leave' ? true : false}
-          onPress={() => showEndTimePicker()}
-          style={Styles.startDateBtn}>
-          <Text allowFontScaling={false} style={Styles.dateText}>
-           {endTime == '' ? 'End Time' : endTime}
-          </Text>
-          <Image style={Styles.dateIcon} source={CLOCK} />
-         </TouchableOpacity>
-        )}
        </View>
        <View style={[Styles.dateMainView, { marginTop: '-1%' }]}>
         <View
@@ -618,56 +408,14 @@ export default function PlannedLeave(props: any) {
           Styles.totalBtn,
           { marginTop: timeValue == 'Hours' ? '7%' : 0 }
          ]}>
-         {leaveData?.leave_type == 'Casual Leave' ? (
-          <Text
-           allowFontScaling={false}
-           style={[
-            Styles.totalText,
-            { fontSize: 14, right: moderateScale(12) }
-           ]}>
-           {'1 Day'}
-          </Text>
-         ) : typeValue == '1st Half' ||
-           (typeValue == '2nd Half' &&
-            leaveData?.leave_type == 'Emergency leave') ? (
-          <Text
-           allowFontScaling={false}
-           style={[
-            Styles.totalText,
-            { fontSize: 14, right: moderateScale(12) }
-           ]}>
-           {'0.5 Day'}
-          </Text>
-         ) : leaveData?.leave_type == 'Short Day Leave' ? (
-          <Text
-           allowFontScaling={false}
-           style={[
-            Styles.totalText,
-            { fontSize: 14, right: moderateScale(12) }
-           ]}>
-           {dayDifference + ' ' + 'Hrs'}
-          </Text>
-         ) : (leaveData?.leave_type == 'Emergency Leave' &&
-            timeValue == 'Hours') ||
-           (leaveData?.leave_type == 'Sick Leave' && timeValue == 'Hours') ? (
-          <Text
-           allowFontScaling={false}
-           style={[
-            Styles.totalText,
-            { fontSize: 14, right: moderateScale(12) }
-           ]}>
-           {dayDifference + ' ' + 'Hrs'}
-          </Text>
-         ) : (
-          <Text
-           allowFontScaling={false}
-           style={[
-            Styles.totalText,
-            { fontSize: 14, right: moderateScale(12) }
-           ]}>
-           {dayDifference == '' ? 'Total Days' : dayDifference + ' ' + 'Day'}
-          </Text>
-         )}
+         <Text
+          allowFontScaling={false}
+          style={[
+           Styles.totalText,
+           { fontSize: 14, right: moderateScale(12) }
+          ]}>
+          {dayDifference == '' ? 'Total Days' : dayDifference + ' ' + 'Day'}
+         </Text>
         </View>
         <TouchableOpacity
          onPress={() => selectOneFile()}
@@ -698,102 +446,47 @@ export default function PlannedLeave(props: any) {
        />
       </View>
 
-      {timeValue == 'Hours' ? (
-       <View style={[Styles.btnMainView]}>
-        <TouchableOpacity
-         onPress={() => applyLeave()}
-         // disabled={
-         //  timeValue == '' ||
-         //  startTime == '' ||
-         //  endTime == '' ||
-         //  startDate == '' ||
-         //  endDate == '' ||
-         //  reason == ''
-         //   ? true
-         //   : false
-         // }
+      <View style={[Styles.btnMainView]}>
+       <TouchableOpacity
+        onPress={() => applyLeave()}
+        disabled={
+         startDate == '' ||
+         typeValue == '' ||
+         reason == '' ||
+         (endDate == '' && typeValue == 'Full Day')
+          ? true
+          : false
+        }
+        style={[
+         Styles.applyBtn,
+         {
+          backgroundColor:
+           startDate == '' ||
+           typeValue == '' ||
+           reason == '' ||
+           (endDate == '' && typeValue == 'Full Day')
+            ? Colors?.white
+            : Colors.btnGreen
+         }
+        ]}>
+        <Text
+         allowFontScaling={false}
          style={[
-          Styles.applyBtn
-          //  {
-          //   backgroundColor:
-          //    timeValue == '' ||
-          //    startTime == '' ||
-          //    endTime == '' ||
-          //    startDate == '' ||
-          //    endDate == '' ||
-          //    typeValue == '' ||
-          //    reason == ''
-          //     ? Colors?.white
-          //     : Colors.btnGreen
-          //  }
+          Styles.applyText,
+          {
+           color:
+            startDate == '' ||
+            typeValue == '' ||
+            reason == '' ||
+            (endDate == '' && typeValue == 'Full Day')
+             ? Colors.black
+             : Colors.white
+          }
          ]}>
-         <Text
-          allowFontScaling={false}
-          style={[
-           Styles.applyText
-           //   {
-           //    color:
-           //     timeValue == '' ||
-           //     startDate == '' ||
-           //     endDate == '' ||
-           //     startDate == '' ||
-           //     endDate == '' ||
-           //     typeValue == '' ||
-           //     reason == ''
-           //      ? Colors.black
-           //      : Colors.white
-           //   }
-          ]}>
-          Apply
-         </Text>
-        </TouchableOpacity>
-       </View>
-      ) : (
-       <View style={[Styles.btnMainView]}>
-        <TouchableOpacity
-         onPress={() => applyLeave()}
-         //  disabled={
-         //   timeValue == '' ||
-         //   startDate == '' ||
-         //   endDate == '' ||
-         //   typeValue == '' ||
-         //   reason == ''
-         //    ? true
-         //    : false
-         //  }
-         style={[
-          Styles.applyBtn
-          // {
-          //  backgroundColor:
-          //   timeValue == '' ||
-          //   startDate == '' ||
-          //   endDate == '' ||
-          //   typeValue == '' ||
-          //   reason == ''
-          //    ? Colors?.white
-          //    : Colors.btnGreen
-          // }
-         ]}>
-         <Text
-          allowFontScaling={false}
-          style={[
-           Styles.applyText
-           //  {
-           //   color:
-           //    timeValue == '' ||
-           //    startDate == '' ||
-           //    endDate == '' ||
-           //    typeValue == '' ||
-           //    reason == ''
-           //     ? Colors.black
-           //     : Colors.white
-           //  }
-          ]}>
-          Apply
-         </Text>
-        </TouchableOpacity>
-       </View>
-      )}
+         Apply
+        </Text>
+       </TouchableOpacity>
+      </View>
       <View style={{ height: moderateScale(30) }} />
      </ScrollView>
     </View>
