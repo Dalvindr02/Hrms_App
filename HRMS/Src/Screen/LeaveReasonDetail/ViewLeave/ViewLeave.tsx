@@ -190,12 +190,28 @@ export default function ViewLeave(props: any) {
          </Text>
         </View>
        </View>
-       <View style={[Styles.totalBtn, { marginLeft: '4%', marginTop: '7%' }]}>
-        <Text
-         allowFontScaling={false}
-         style={[Styles.totalText, { fontSize: 11 }]}>
-         Total {leaveData?.time_hours}
-        </Text>
+       <View
+        style={{
+         flexDirection: 'row',
+         justifyContent: 'space-between',
+         alignItems: 'center',
+         width: '93%',
+         alignSelf: 'center'
+        }}>
+        <View style={[Styles.totalBtn, { marginTop: '7%' }]}>
+         <Text
+          allowFontScaling={false}
+          style={[Styles.totalText, { fontSize: 11 }]}>
+          Total {leaveData?.time_hours}
+         </Text>
+        </View>
+        <View style={[Styles.totalBtn, { marginTop: '7%' }]}>
+         <Text
+          allowFontScaling={false}
+          style={[Styles.totalText, { fontSize: 11 }]}>
+          Balance {leaveData?.leave_balance}
+         </Text>
+        </View>
        </View>
       </View>
 
@@ -218,9 +234,22 @@ export default function ViewLeave(props: any) {
        reason={reason}
        loading={loading}
       />
-      {leaveData?.verified_status == 1 ? null : leaveData?.status ==
-        1 ? null : leaveData?.applied == 1 ? null : leaveData?.status ==
-        4 ? null : leaveData?.verified_status == 4 ? null : (
+      {leaveData?.verified_status == 1 && leaveData?.applied == 0 ? (
+       <View style={Styles.btnMainView}>
+        <TouchableOpacity
+         onPress={() => submitLeave()}
+         style={[
+          Styles.applyBtn,
+          { backgroundColor: Colors.btnGreen, borderWidth: 0 }
+         ]}>
+         <Text allowFontScaling={false} style={Styles.applyText}>
+          Submit
+         </Text>
+        </TouchableOpacity>
+       </View>
+      ) : leaveData?.status == 1 ? null : leaveData?.applied ==
+        1 ? null : leaveData?.status == 4 ? null : leaveData?.verified_status ==
+        4 ? null : (
        <View style={Styles.btnMainView}>
         <TouchableOpacity
          onPress={() => setModalVisible(true)}
@@ -229,21 +258,22 @@ export default function ViewLeave(props: any) {
           Cancel
          </Text>
         </TouchableOpacity>
-        {leaveData?.applied == 0 && (
-         <TouchableOpacity
-          onPress={() => submitLeave()}
-          style={[
-           Styles.applyBtn,
-           { backgroundColor: Colors.btnGreen, borderWidth: 0 }
-          ]}>
-          <Text allowFontScaling={false} style={Styles.applyText}>
-           Submit
-          </Text>
-         </TouchableOpacity>
-        )}
        </View>
       )}
-
+      {/* {leaveData?.applied == 1 && (
+       <View style={Styles.btnMainView}>
+        <TouchableOpacity
+         onPress={() => submitLeave()}
+         style={[
+          Styles.applyBtn,
+          { backgroundColor: Colors.btnGreen, borderWidth: 0 }
+         ]}>
+         <Text allowFontScaling={false} style={Styles.applyText}>
+          Submit
+         </Text>
+        </TouchableOpacity>
+       </View>
+      )} */}
       <View style={{ height: moderateScale(30) }} />
      </ScrollView>
     </View>

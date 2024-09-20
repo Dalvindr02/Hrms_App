@@ -1,5 +1,4 @@
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import axios, { AxiosResponse } from 'axios';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { BASE_URL } from '../Constants/ApiUrl';
 import { ApiResponse, create } from 'apisauce';
 import AsyncStorage from '@react-native-async-storage/async-storage';

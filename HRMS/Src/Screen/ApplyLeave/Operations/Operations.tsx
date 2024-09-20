@@ -9,11 +9,9 @@ import {
  View
 } from 'react-native';
 import Styles from './Styles';
-import Colors from '../../../Constants/Colors';
 import TopHeader from '../../../Component/TopHeader/TopHeader';
-import { moderateScale } from 'react-native-size-matters';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import {
  ASSETS,
  COMP_OFF,

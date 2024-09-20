@@ -150,11 +150,42 @@ export default function ApplyLeave() {
      ) : null}
      {item.id !== 8 ? (
       <TouchableOpacity
-       onPress={() =>
-        navigation.navigate('ApplyLeaveDetail', {
-         item: item
-        })
-       }
+       //    onPress={() =>
+       //     navigation.navigate('ApplyLeaveDetail', {
+       //      item: item
+       //     })
+       //    }
+       onPress={() => {
+        item?.leave_type == 'Maternity Leave'
+         ? navigation.navigate('MaternityLeave', {
+            item: item
+           })
+         : item?.leave_type == 'Casual Leave'
+         ? navigation.navigate('CasualLeave', {
+            item: item
+           })
+         : item?.leave_type == 'Planned Leave'
+         ? navigation.navigate('PlannedLeave', {
+            item: item
+           })
+         : item?.leave_type == 'Sick Leave'
+         ? navigation.navigate('SickLeave', {
+            item: item
+           })
+         : item?.leave_type == 'Short Day Leave'
+         ? navigation.navigate('ShortDayLeave', {
+            item: item
+           })
+         : item?.leave_type == 'Emergency Leave'
+         ? navigation.navigate('EmergencyLeave', {
+            item: item
+           })
+         : item?.leave_type == 'Earned Leave'
+         ? navigation.navigate('EarnedLeave', {
+            item: item
+           })
+         : null;
+       }}
        style={[Styles.applyBtn, { backgroundColor: item?.color }]}>
        <Text allowFontScaling={false} style={Styles.btnText}>
         {item.id == 7 ? 'Encash' : 'Apply'}

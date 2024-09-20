@@ -33,6 +33,13 @@ import Opertaions from '../Screen/ApplyLeave/Operations/Operations';
 import ViewAll from '../Screen/ViewAll/ViewAll';
 import VerifyLeaveList from '../Screen/VerifyLeaveList/VerifyLeaveList';
 import ViewLeaveList from '../Screen/VerifyLeaveList/ViewLeaveList/ViewLeaveList';
+import MaternityLeave from '../Screen/ApplyLeaveScreen/MaternityLeave/MaternityLeave';
+import CasualLeave from '../Screen/ApplyLeaveScreen/CasualLeave/CasualLeave';
+import PlannedLeave from '../Screen/ApplyLeaveScreen/PlannedLeave/PlannedLeave';
+import SickLeave from '../Screen/ApplyLeaveScreen/SickLeave/SickLeave';
+import ShortDayLeave from '../Screen/ApplyLeaveScreen/ShortDayleave/ShortDayLeave';
+import EmergencyLeave from '../Screen/ApplyLeaveScreen/EmergencyLeave/EmergencyLeave';
+import EarnedLeave from '../Screen/ApplyLeaveScreen/EarnedLeave/EarnedLeave';
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
 
@@ -187,6 +194,13 @@ const leaveTab = () => {
    <Stack.Screen name="Operations" component={Opertaions} />
    <Stack.Screen name="ApplyLeave" component={ApplyLeave} />
    <Stack.Screen name="ApplyLeaveDetail" component={ApplyLeaveDetail} />
+   <Stack.Screen name="MaternityLeave" component={MaternityLeave} />
+   <Stack.Screen name="PlannedLeave" component={PlannedLeave} />
+   <Stack.Screen name="SickLeave" component={SickLeave} />
+   <Stack.Screen name="ShortDayLeave" component={ShortDayLeave} />
+   <Stack.Screen name="EmergencyLeave" component={EmergencyLeave} />
+   <Stack.Screen name="EarnedLeave" component={EarnedLeave} />
+   <Stack.Screen name="CasualLeave" component={CasualLeave} />
    <Stack.Screen name="ViewLeave" component={ViewLeave} />
    <Stack.Screen name="LeaveReasonDetail" component={LeaveReasonDetail} />
    <Stack.Screen name="VerifyLeaveList" component={VerifyLeaveList} />
