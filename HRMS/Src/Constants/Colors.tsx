@@ -4,6 +4,7 @@ export default {
  primaryLite: '#637aff99',
  black: '#000',
  white: 'white',
+ diableBackground: '#a3b99c',
  accent: '#112233',
  pureRed: 'red',
  green: 'green',

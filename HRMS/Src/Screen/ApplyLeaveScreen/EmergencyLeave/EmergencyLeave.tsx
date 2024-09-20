@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+ Alert,
  BackHandler,
  Image,
  SafeAreaView,
@@ -24,6 +25,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import DocumentPicker from 'react-native-document-picker';
 import Loader from '../../../Component/Loader';
+import FontFamily from '../../../Constants/FontFamily';
 export default function EmergencyLeave(props: any) {
  const userData = useAppSelector((state) => state.dataStore.user);
  const [reason, setReason] = useState('');
@@ -125,9 +127,13 @@ export default function EmergencyLeave(props: any) {
  );
  console.warn('leaveData', leaveData);
  const confirmStartTime = (time: any) => {
-  leaveData?.leave_type == 'Short Day Leave'
-   ? confirmShortDayTime(time)
-   : confirmOtherTime(time);
+  const curentDate = moment().format('YYYY-MM-DD');
+
+  if (startDate > curentDate) {
+   confirmFutureTime(time);
+  } else {
+   confirmOtherTime(time);
+  }
  };
  const confirmOtherTime = (time: any) => {
   console.warn('A date has been picked: ', time);
@@ -151,25 +157,15 @@ export default function EmergencyLeave(props: any) {
    hideStartTimePicker();
   }
  };
- const confirmShortDayTime = (time: any) => {
+ const confirmFutureTime = (time: any) => {
   console.warn('A date has been picked: ', time);
+  //   setStartTime(moment(time).format('h'));
+  //   hideStartTimePicker();
 
-  const selectedTime = moment(time, 'HH:mm');
-  const currentTime = moment();
-
-  // Calculate the end time by adding 2 hours to the selected time
-  const endTime = selectedTime.clone().add(2, 'hours');
-  setdayDifference('2:00');
-  // Check if the end time is in the future
-  if (endTime.isBefore(currentTime)) {
-   // Show an alert if the calculated end time is in the past
-   showToast('Invalid Time, Please select a future time.');
-  } else {
-   setStartTime(moment(time).format('HH:mm:ss'));
-   setEndTime(endTime.format('hh:mm:ss')); // Set the end time based on the calculated value
-   hideStartTimePicker();
-  }
+  setStartTime(moment(time).format('HH:mm:ss '));
+  hideStartTimePicker();
  };
+
  const showEndTimePicker = () => {
   if (startTime == '') {
    showToast('Select Start Time First');
@@ -180,6 +176,7 @@ export default function EmergencyLeave(props: any) {
  const hideEndTimePicker = () => {
   setEndTimeOpen(false);
  };
+ const confirmFutureEndTime = (time: any) => {};
  const confirmEndTime = (time: any) => {
   console.warn('A date has been picked: ', time);
   //   setEndTime(moment(time).format('h'));
@@ -559,53 +556,47 @@ export default function EmergencyLeave(props: any) {
         onChangeText={(text: any) => setReason(text)}
        />
       </View>
-
+      <Text
+       allowFontScaling={false}
+       style={{
+        color: Colors.black,
+        fontFamily: FontFamily.firaMedium,
+        fontSize: 15,
+        marginTop: '5%',
+        marginLeft: '5%'
+       }}>
+       Remaining Balance:
+       {leaveData?.leave_balance ? leaveData?.leave_balance : '0'}
+      </Text>
       {timeValue == 'Hours' ? (
        <View style={[Styles.btnMainView]}>
         <TouchableOpacity
          onPress={() => applyLeave()}
-         // disabled={
-         //  timeValue == '' ||
-         //  startTime == '' ||
-         //  endTime == '' ||
-         //  startDate == '' ||
-         //  endDate == '' ||
-         //  reason == ''
-         //   ? true
-         //   : false
-         // }
+         disabled={
+          timeValue == '' ||
+          startTime == '' ||
+          endTime == '' ||
+          startDate == '' ||
+          typeValue == '' ||
+          reason == ''
+           ? true
+           : false
+         }
          style={[
-          Styles.applyBtn
-          //  {
-          //   backgroundColor:
-          //    timeValue == '' ||
-          //    startTime == '' ||
-          //    endTime == '' ||
-          //    startDate == '' ||
-          //    endDate == '' ||
-          //    typeValue == '' ||
-          //    reason == ''
-          //     ? Colors?.white
-          //     : Colors.btnGreen
-          //  }
+          Styles.applyBtn,
+          {
+           backgroundColor:
+            timeValue == '' ||
+            startTime == '' ||
+            endTime == '' ||
+            startDate == '' ||
+            typeValue == '' ||
+            reason == ''
+             ? Colors?.diableBackground
+             : Colors.btnGreen
+          }
          ]}>
-         <Text
-          allowFontScaling={false}
-          style={[
-           Styles.applyText
-           //   {
-           //    color:
-           //     timeValue == '' ||
-           //     startDate == '' ||
-           //     endDate == '' ||
-           //     startDate == '' ||
-           //     endDate == '' ||
-           //     typeValue == '' ||
-           //     reason == ''
-           //      ? Colors.black
-           //      : Colors.white
-           //   }
-          ]}>
+         <Text allowFontScaling={false} style={[Styles.applyText]}>
           Apply
          </Text>
         </TouchableOpacity>
@@ -614,43 +605,29 @@ export default function EmergencyLeave(props: any) {
        <View style={[Styles.btnMainView]}>
         <TouchableOpacity
          onPress={() => applyLeave()}
-         //  disabled={
-         //   timeValue == '' ||
-         //   startDate == '' ||
-         //   endDate == '' ||
-         //   typeValue == '' ||
-         //   reason == ''
-         //    ? true
-         //    : false
-         //  }
+         disabled={
+          timeValue == '' ||
+          startDate == '' ||
+          endDate == '' ||
+          typeValue == '' ||
+          reason == ''
+           ? true
+           : false
+         }
          style={[
-          Styles.applyBtn
-          // {
-          //  backgroundColor:
-          //   timeValue == '' ||
-          //   startDate == '' ||
-          //   endDate == '' ||
-          //   typeValue == '' ||
-          //   reason == ''
-          //    ? Colors?.white
-          //    : Colors.btnGreen
-          // }
+          Styles.applyBtn,
+          {
+           backgroundColor:
+            timeValue == '' ||
+            startDate == '' ||
+            endDate == '' ||
+            typeValue == '' ||
+            reason == ''
+             ? Colors?.diableBackground
+             : Colors.btnGreen
+          }
          ]}>
-         <Text
-          allowFontScaling={false}
-          style={[
-           Styles.applyText
-           //  {
-           //   color:
-           //    timeValue == '' ||
-           //    startDate == '' ||
-           //    endDate == '' ||
-           //    typeValue == '' ||
-           //    reason == ''
-           //     ? Colors.black
-           //     : Colors.white
-           //  }
-          ]}>
+         <Text allowFontScaling={false} style={[Styles.applyText]}>
           Apply
          </Text>
         </TouchableOpacity>

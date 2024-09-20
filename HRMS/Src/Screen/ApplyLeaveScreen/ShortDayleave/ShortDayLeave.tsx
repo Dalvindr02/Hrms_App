@@ -24,6 +24,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import DocumentPicker from 'react-native-document-picker';
 import Loader from '../../../Component/Loader';
+import FontFamily from '../../../Constants/FontFamily';
 export default function ShortDayLeave(props: any) {
  const userData = useAppSelector((state) => state.dataStore.user);
  const [reason, setReason] = useState('');
@@ -420,7 +421,18 @@ export default function ShortDayLeave(props: any) {
         onChangeText={(text: any) => setReason(text)}
        />
       </View>
-
+      <Text
+       allowFontScaling={false}
+       style={{
+        color: Colors.black,
+        fontFamily: FontFamily.firaMedium,
+        fontSize: 15,
+        marginTop: '5%',
+        marginLeft: '5%'
+       }}>
+       Remaining Balance:
+       {leaveData?.leave_balance ? leaveData?.leave_balance : '0'}
+      </Text>
       <View style={[Styles.btnMainView]}>
        <TouchableOpacity
         onPress={() => applyLeave()}
@@ -434,24 +446,11 @@ export default function ShortDayLeave(props: any) {
          {
           backgroundColor:
            timeValue == '' || startDate == '' || startTime == '' || reason == ''
-            ? Colors?.white
+            ? Colors?.diableBackground
             : Colors.btnGreen
          }
         ]}>
-        <Text
-         allowFontScaling={false}
-         style={[
-          Styles.applyText,
-          {
-           color:
-            timeValue == '' ||
-            startDate == '' ||
-            startTime == '' ||
-            reason == ''
-             ? Colors.black
-             : Colors.white
-          }
-         ]}>
+        <Text allowFontScaling={false} style={[Styles.applyText]}>
          Apply
         </Text>
        </TouchableOpacity>

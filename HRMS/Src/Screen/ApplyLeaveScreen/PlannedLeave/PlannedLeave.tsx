@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+ Alert,
  BackHandler,
  Image,
  SafeAreaView,
@@ -24,6 +25,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import DocumentPicker from 'react-native-document-picker';
 import Loader from '../../../Component/Loader';
+import FontFamily from '../../../Constants/FontFamily';
 export default function PlannedLeave(props: any) {
  const userData = useAppSelector((state) => state.dataStore.user);
  const [reason, setReason] = useState('');
@@ -152,7 +154,6 @@ export default function PlannedLeave(props: any) {
 
   const selectedTime = moment(time, 'HH:mm');
   const currentTime = moment();
-
   // Calculate the end time by adding 2 hours to the selected time
   const endTime = selectedTime.clone().add(2, 'hours');
   setdayDifference('2:00');
@@ -445,7 +446,18 @@ export default function PlannedLeave(props: any) {
         onChangeText={(text: any) => setReason(text)}
        />
       </View>
-
+      <Text
+       allowFontScaling={false}
+       style={{
+        color: Colors.black,
+        fontFamily: FontFamily.firaMedium,
+        fontSize: 15,
+        marginTop: '5%',
+        marginLeft: '5%'
+       }}>
+       Remaining Balance:
+       {leaveData?.leave_balance ? leaveData?.leave_balance : '0'}
+      </Text>
       <View style={[Styles.btnMainView]}>
        <TouchableOpacity
         onPress={() => applyLeave()}
@@ -465,24 +477,11 @@ export default function PlannedLeave(props: any) {
            typeValue == '' ||
            reason == '' ||
            (endDate == '' && typeValue == 'Full Day')
-            ? Colors?.white
+            ? Colors?.diableBackground
             : Colors.btnGreen
          }
         ]}>
-        <Text
-         allowFontScaling={false}
-         style={[
-          Styles.applyText,
-          {
-           color:
-            startDate == '' ||
-            typeValue == '' ||
-            reason == '' ||
-            (endDate == '' && typeValue == 'Full Day')
-             ? Colors.black
-             : Colors.white
-          }
-         ]}>
+        <Text allowFontScaling={false} style={[Styles.applyText]}>
          Apply
         </Text>
        </TouchableOpacity>

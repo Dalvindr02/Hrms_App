@@ -150,6 +150,7 @@ export default function ApplyLeave() {
      ) : null}
      {item.id !== 8 ? (
       <TouchableOpacity
+       disabled={item?.leave_type == 'Earned Leave' ? true : false}
        //    onPress={() =>
        //     navigation.navigate('ApplyLeaveDetail', {
        //      item: item

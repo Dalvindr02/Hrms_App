@@ -24,6 +24,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import DocumentPicker from 'react-native-document-picker';
 import Loader from '../../../Component/Loader';
+import FontFamily from '../../../Constants/FontFamily';
 export default function SickLeave(props: any) {
  const userData = useAppSelector((state) => state.dataStore.user);
  const [reason, setReason] = useState('');
@@ -164,6 +165,10 @@ export default function SickLeave(props: any) {
   if (endTime.isBefore(currentTime)) {
    // Show an alert if the calculated end time is in the past
    showToast('Invalid Time, Please select a future time.');
+  } else if (startDate || endDate > moment().format('YYYY-MM-DD')) {
+   setStartTime(moment(time).format('HH:mm:ss'));
+   setEndTime(endTime.format('hh:mm:ss')); // Set the end time based on the calculated value
+   hideStartTimePicker();
   } else {
    setStartTime(moment(time).format('HH:mm:ss'));
    setEndTime(endTime.format('hh:mm:ss')); // Set the end time based on the calculated value
@@ -466,7 +471,11 @@ export default function SickLeave(props: any) {
          </TouchableOpacity>
         )}
        </View>
-       <View style={[Styles.dateMainView, { marginTop: '-1%' }]}>
+       <View
+        style={[
+         Styles.dateMainView,
+         { marginTop: timeValue == 'Hours' ? '-2%' : '-6%' }
+        ]}>
         <View
          style={[
           Styles.totalBtn,
@@ -520,7 +529,18 @@ export default function SickLeave(props: any) {
         onChangeText={(text: any) => setReason(text)}
        />
       </View>
-
+      <Text
+       allowFontScaling={false}
+       style={{
+        color: Colors.black,
+        fontFamily: FontFamily.firaMedium,
+        fontSize: 15,
+        marginTop: '5%',
+        marginLeft: '5%'
+       }}>
+       Remaining Balance:{' '}
+       {leaveData?.leave_balance ? leaveData?.leave_balance : '0'}
+      </Text>
       {timeValue == 'Hours' ? (
        <View style={[Styles.btnMainView]}>
         <TouchableOpacity
@@ -545,26 +565,11 @@ export default function SickLeave(props: any) {
             endTime == '' ||
             typeValue == '' ||
             reason == ''
-             ? Colors?.white
+             ? Colors?.diableBackground
              : Colors.btnGreen
           }
          ]}>
-         <Text
-          allowFontScaling={false}
-          style={[
-           Styles.applyText,
-           {
-            color:
-             timeValue == '' ||
-             startDate == '' ||
-             startTime == '' ||
-             endTime == '' ||
-             typeValue == '' ||
-             reason == ''
-              ? Colors.black
-              : Colors.white
-           }
-          ]}>
+         <Text allowFontScaling={false} style={[Styles.applyText]}>
           Apply
          </Text>
         </TouchableOpacity>
@@ -591,25 +596,11 @@ export default function SickLeave(props: any) {
             typeValue == '' ||
             endDate == '' ||
             reason == ''
-             ? Colors?.white
+             ? Colors?.diableBackground
              : Colors.btnGreen
           }
          ]}>
-         <Text
-          allowFontScaling={false}
-          style={[
-           Styles.applyText,
-           {
-            color:
-             timeValue == '' ||
-             startDate == '' ||
-             typeValue == '' ||
-             endDate == '' ||
-             reason == ''
-              ? Colors.black
-              : Colors.white
-           }
-          ]}>
+         <Text allowFontScaling={false} style={[Styles.applyText]}>
           Apply
          </Text>
         </TouchableOpacity>

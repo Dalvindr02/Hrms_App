@@ -178,8 +178,8 @@ export default StyleSheet.create({
   width: moderateScale(140),
   backgroundColor: Colors.btnGreen,
   borderRadius: 25,
-  borderWidth: 1,
-  borderColor: Colors.btnGreen,
+  //   borderWidth: 1,
+  //   borderColor: Colors.btnGreen,
   marginTop: '15%'
  },
  applyText: {
