@@ -234,12 +234,10 @@ export default function LeaveReasonDetail() {
    <View style={Styles.container}>
     <TopHeader
      heading={'Leave'}
-     isButton={true}
-     btnText={userData?.user_role == MANAGER ? 'Leave Requests' : 'Apply Leave'}
+     isButton={userData?.user_role == MANAGER && true}
+     btnText={userData?.user_role == MANAGER && 'Leave Requests'}
      onPress={() => {
-      userData?.user_role == MANAGER
-       ? navigation.navigate('VerifyLeaveList')
-       : navigation.navigate('ApplyLeave');
+      userData?.user_role == MANAGER && navigation.navigate('VerifyLeaveList');
      }}
     />
     <View style={Styles.mainView}>
@@ -262,19 +260,17 @@ export default function LeaveReasonDetail() {
       )}
      </View>
      <View style={{ height: moderateScale(2) }} />
-     {userData?.user_role == MANAGER ? (
-      <View
-       style={{ position: 'absolute', bottom: moderateScale(12), right: 15 }}>
-       <TouchableOpacity
-        onPress={() => navigation.navigate('ApplyLeave')}
-        style={Styles.verifyBtn}>
-        <Text allowFontScaling={false} style={Styles.verifyBtnText}>
-         Apply
-        </Text>
-        <Entypo name="plus" color={Colors.white} size={16} />
-       </TouchableOpacity>
-      </View>
-     ) : null}
+     <View
+      style={{ position: 'absolute', bottom: moderateScale(12), right: 15 }}>
+      <TouchableOpacity
+       onPress={() => navigation.navigate('ApplyLeave')}
+       style={Styles.verifyBtn}>
+       <Text allowFontScaling={false} style={Styles.verifyBtnText}>
+        Apply
+       </Text>
+       <Entypo name="plus" color={Colors.white} size={16} />
+      </TouchableOpacity>
+     </View>
     </View>
    </View>
   </SafeAreaView>

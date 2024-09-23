@@ -33,36 +33,29 @@ export default function MaternityLeave(props: any) {
  const [isEndDatePicker, setisEndDatePicker] = useState(false);
  const [endTime, setEndTime] = useState('');
  console.warn(props?.route?.params?.item);
+ console.warn('dropdown 1323', props?.route?.params?.data);
+ const [leavTypes, setLeavesType] = useState<any>([]);
  const leaveData = props?.route?.params?.item;
  const [isStartTimeOpen, setStartTimeOpen] = useState(false);
- const [isEndTimeOpen, setEndTimeOpen] = useState(false);
  const [startDate, setstartDate] = useState('');
  const [endDate, SetEndDate] = useState('');
  const dispatch = useDispatch();
  const { loading } = useSelector((state: any) => state.applyUserLeave);
- const showStartTimePicker = () => {
-  setStartTimeOpen(true);
- };
- const hideStartTimePicker = () => {
-  setStartTimeOpen(false);
- };
 
- const data = [
-  { label: 'Days', value: 1 },
-  { label: 'Hours', value: 2 }
- ];
+ const [userLeaveType, SetuserLeaveType] = useState(leaveData?.leave_type);
+
  const halfData = [
   { label: '1st Half', value: 1 },
   { label: '2nd Half', value: 2 },
   { label: 'Full Day', value: 3 }
  ];
- const [value, setValue] = useState<any>(null);
  const [timeValue, settimeValue] = useState<any>(
   leaveData?.leave_type == 'Maternity Leave' ? 'Days' : ''
  );
  const [typeValue, settypeValue] = useState('');
  const [halfValue, sethalfValue] = useState<any>(null);
-
+ const [leaveId, setleaveId] = useState(leaveData?.id);
+ const [leaveValue, setleaveValue] = useState<any>(null);
  const [dayDifference, setdayDifference] = useState<any>('');
 
  useEffect(() => {
@@ -127,87 +120,21 @@ export default function MaternityLeave(props: any) {
   }, [])
  );
  console.warn('leaveData', leaveData);
- const confirmStartTime = (time: any) => {
-  leaveData?.leave_type == 'Short Day Leave'
-   ? confirmShortDayTime(time)
-   : confirmOtherTime(time);
- };
- const confirmOtherTime = (time: any) => {
-  console.warn('A date has been picked: ', time);
-  //   setStartTime(moment(time).format('h'));
-  //   hideStartTimePicker();
-  const selectedTime = moment(time, 'HH:mm');
-  const currentTime = moment();
-  // Clone the current time and set the selected time
-  const selectedDateTime = currentTime.clone().set({
-   hour: selectedTime.hour(),
-   minute: selectedTime.minute()
+ const getDropDownData = () => {
+  const leaveTypes = props?.route?.params?.data?.map((item?: any) => {
+   return {
+    label: item?.leave_type,
+    value: item?.id
+   };
   });
-
-  if (selectedDateTime.isBefore(currentTime)) {
-   // Show an alert if the selected time is earlier than the current time
-   showToast('Invalid Time,Please select a future time.');
-
-   hideStartTimePicker();
-  } else {
-   setStartTime(moment(time).format('HH:mm:ss '));
-   hideStartTimePicker();
-  }
+  console.warn('picker 123 jg ', leaveTypes);
+  setLeavesType(leaveTypes);
+  return leaveTypes;
  };
- const confirmShortDayTime = (time: any) => {
-  console.warn('A date has been picked: ', time);
-
-  const selectedTime = moment(time, 'HH:mm');
-  const currentTime = moment();
-
-  // Calculate the end time by adding 2 hours to the selected time
-  const endTime = selectedTime.clone().add(2, 'hours');
-  setdayDifference('2:00');
-  // Check if the end time is in the future
-  if (endTime.isBefore(currentTime)) {
-   // Show an alert if the calculated end time is in the past
-   showToast('Invalid Time, Please select a future time.');
-  } else {
-   setStartTime(moment(time).format('HH:mm:ss'));
-   setEndTime(endTime.format('hh:mm:ss')); // Set the end time based on the calculated value
-   hideStartTimePicker();
-  }
- };
- const showEndTimePicker = () => {
-  if (startTime == '') {
-   showToast('Select Start Time First');
-  } else {
-   setEndTimeOpen(true);
-  }
- };
- const hideEndTimePicker = () => {
-  setEndTimeOpen(false);
- };
- const confirmEndTime = (time: any) => {
-  console.warn('A date has been picked: ', time);
-  //   setEndTime(moment(time).format('h'));
-  // calculate total duration
-  //   hideEndTimePicker();
-  const selectedTime = moment(time, 'HH:mm');
-  const currentTime = moment();
-  // Clone the current time and set the selected time
-  const selectedDateTime = currentTime.clone().set({
-   hour: selectedTime.hour(),
-   minute: selectedTime.minute()
-  });
-  if (selectedDateTime.isBefore(currentTime)) {
-   // Show an alert if the selected time is earlier than the current time
-   showToast('Invalid Time,Please select a future time.');
-   // hideEndTimePicker();
-  } else if (startTime === '') {
-   showToast('Select Start Time');
-  } else {
-   setEndTime(moment(time).format('HH:mm:ss'));
-   // calculate total duration
-   hideEndTimePicker();
-  }
- };
-
+ useEffect(() => {
+  getDropDownData();
+  console.warn('picker 123 useEffect ', leavTypes);
+ }, [leavTypes == '']);
  const showDatePicker = () => {
   setDatePickerVisibility(true);
  };
@@ -260,7 +187,7 @@ export default function MaternityLeave(props: any) {
   let data: any = {
    leaveBalance: leaveData?.leave_balance,
    userId: userData?.data?.id,
-   leaveType: leaveData?.id,
+   leaveType: leaveId,
    dateFrom: startDate,
    dateTo: leaveData?.leave_type == 'Maternity Leave' ? startDate : endDate,
    reason: reason,
@@ -306,11 +233,34 @@ export default function MaternityLeave(props: any) {
     <View style={Styles.mainView}>
      <ScrollView showsVerticalScrollIndicator={false}>
       <View style={Styles.dateMainView}>
-       <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
+       {/* <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
          {leaveData?.leave_type}
         </Text>
-       </TouchableOpacity>
+       </TouchableOpacity> */}
+       <Dropdown
+        showsVerticalScrollIndicator={false}
+        style={[Styles.dropdown, { marginTop: 1, marginLeft: '1%' }]}
+        placeholderStyle={[Styles.placeholderStyle, { fontSize: 14 }]}
+        selectedTextStyle={Styles.selectedTextStyle}
+        inputSearchStyle={Styles.inputSearchStyle}
+        iconStyle={Styles.iconStyle}
+        data={leavTypes}
+        maxHeight={300}
+        labelField="label"
+        valueField="value"
+        placeholder={!isFocus ? 'Leave Type' : '...'}
+        value={leaveValue}
+        onFocus={() => setIshalfFocus(true)}
+        onBlur={() => setIshalfFocus(false)}
+        onChange={(item) => {
+         SetuserLeaveType(item?.label);
+         console.warn('kl', item);
+         setleaveId(item.value);
+         //  settypeValue(item?.label);
+         //  setIshalfFocus(false);
+        }}
+       />
 
        {leaveData?.leave_type == 'Maternity Leave' && (
         <View>

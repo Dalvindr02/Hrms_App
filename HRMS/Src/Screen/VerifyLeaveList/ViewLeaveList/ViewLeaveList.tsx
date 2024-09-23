@@ -17,15 +17,10 @@ import moment from 'moment';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getUserVerifyLeave } from '../../../Modules/getUserVerifyLeave';
 import { useDispatch, useSelector } from 'react-redux';
-import FontFamily from '../../../Constants/FontFamily';
 import { verifyUserLeave } from '../../../Modules/verifyUserLeave';
 import { unVerifyUserLeave } from '../../../Modules/unVerifyUserLeave';
 import { showToast } from '../../../Component/ShowMessages';
-import {
- setAdjustResize,
- setAdjustNothing,
- setAdjustPan
-} from 'rn-android-keyboard-adjust';
+import { setAdjustNothing } from 'rn-android-keyboard-adjust';
 import PopUp from './PopUp';
 export default function ViewLeave(props: any) {
  const [leaveArr, setLeaveArr] = useState<any>('');
@@ -88,8 +83,6 @@ export default function ViewLeave(props: any) {
     };
    }) => {
     console.warn('res login api', response?.payload?.data?.status);
-    console.warn(' api message', response?.payload?.message);
-    console.warn('api data', response?.payload?.data);
 
     if (response.payload?.data.status == true) {
      showToast(response.payload?.data?.message);
@@ -223,7 +216,7 @@ export default function ViewLeave(props: any) {
         <Text
          allowFontScaling={false}
          style={[Styles.totalText, { fontSize: 11 }]}>
-         Total:- {leaveArr[0]?.time_hours}
+         Total:- {leaveArr[0]?.time_hours ? leaveArr[0]?.time_hours : 'Time'}
         </Text>
        </View>
       </View>

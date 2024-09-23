@@ -61,7 +61,6 @@ export default function EmergencyLeave(props: any) {
  const [timeValue, settimeValue] = useState<any>('');
  const [typeValue, settypeValue] = useState('');
  const [halfValue, sethalfValue] = useState<any>(null);
-
  const [dayDifference, setdayDifference] = useState<any>('');
 
  useEffect(() => {
@@ -176,8 +175,48 @@ export default function EmergencyLeave(props: any) {
  const hideEndTimePicker = () => {
   setEndTimeOpen(false);
  };
- const confirmFutureEndTime = (time: any) => {};
- const confirmEndTime = (time: any) => {
+
+ const confirmFutureEndTime = (time: any) => {
+  console.warn('A date has been picked: ', time);
+
+  if (startTime === '') {
+   showToast('Select Start Time');
+  } else if (
+   leaveData?.leave_type == 'Emergency Leave' &&
+   timeValue == 'Hours'
+  ) {
+   const start = moment(startTime, 'HH:mm');
+   const end = moment(time, 'HH:mm');
+   console.warn('time 12333', start, end);
+   // Calculate the difference
+   const duration = moment.duration(end.diff(start));
+
+   // Extract hours and minutes from the duration object
+   let hours = duration.hours();
+   let minutes = duration.minutes();
+
+   // Handle negative durations (when end time is before start time)
+   if (hours < 0) {
+    hours = 24 + hours;
+   }
+   // Format the result as a string with leading zeros for single-digit minutes
+   const formattedDuration = `${Math.abs(hours)}:${minutes
+    .toString()
+    .padStart(2, '0')}`;
+   console.warn('123 hlo', formattedDuration);
+
+   setdayDifference(formattedDuration);
+   setEndTime(moment(time).format('HH:mm:ss')); // Ensure you use 24-hour format here
+
+   console.warn(`Duration: ${formattedDuration}`);
+   hideEndTimePicker();
+  } else {
+   setEndTime(moment(time).format('HH:mm:ss'));
+   // calculate total duration
+   hideEndTimePicker();
+  }
+ };
+ const confirmCurrentEntTime = (time: any) => {
   console.warn('A date has been picked: ', time);
   //   setEndTime(moment(time).format('h'));
   // calculate total duration
@@ -228,6 +267,15 @@ export default function EmergencyLeave(props: any) {
    setEndTime(moment(time).format('HH:mm:ss'));
    // calculate total duration
    hideEndTimePicker();
+  }
+ };
+ const confirmEndTime = (time: any) => {
+  const curentDate = moment().format('YYYY-MM-DD');
+
+  if (startDate > curentDate) {
+   confirmFutureEndTime(time);
+  } else {
+   confirmCurrentEntTime(time);
   }
  };
 

@@ -128,9 +128,12 @@ export default function CasualLeave(props: any) {
  );
  console.warn('leaveData', leaveData);
  const confirmStartTime = (time: any) => {
-  leaveData?.leave_type == 'Short Day Leave'
-   ? confirmShortDayTime(time)
-   : confirmOtherTime(time);
+  const currentDate = moment().format('YYYY-MM-DD');
+  if (startDate > currentDate) {
+   confirmFutureTime(time);
+  } else {
+   confirmOtherTime(time);
+  }
  };
  const confirmOtherTime = (time: any) => {
   console.warn('A date has been picked: ', time);
@@ -154,24 +157,13 @@ export default function CasualLeave(props: any) {
    hideStartTimePicker();
   }
  };
- const confirmShortDayTime = (time: any) => {
+ const confirmFutureTime = (time: any) => {
   console.warn('A date has been picked: ', time);
+  //   setStartTime(moment(time).format('h'));
+  //   hideStartTimePicker();
 
-  const selectedTime = moment(time, 'HH:mm');
-  const currentTime = moment();
-
-  // Calculate the end time by adding 2 hours to the selected time
-  const endTime = selectedTime.clone().add(2, 'hours');
-  setdayDifference('2:00');
-  // Check if the end time is in the future
-  if (endTime.isBefore(currentTime)) {
-   // Show an alert if the calculated end time is in the past
-   showToast('Invalid Time, Please select a future time.');
-  } else {
-   setStartTime(moment(time).format('HH:mm:ss'));
-   setEndTime(endTime.format('hh:mm:ss')); // Set the end time based on the calculated value
-   hideStartTimePicker();
-  }
+  setStartTime(moment(time).format('HH:mm:ss '));
+  hideStartTimePicker();
  };
  const showEndTimePicker = () => {
   if (startTime == '') {

@@ -136,6 +136,7 @@ export default StyleSheet.create({
  verifyBtnText: {
   color: Colors.white,
   fontFamily: FontFamily.medium,
-  fontSize: 15
+  fontSize: 14,
+  bottom: 1
  }
 });

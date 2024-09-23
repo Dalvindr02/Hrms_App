@@ -126,9 +126,19 @@ export default function SickLeave(props: any) {
  );
  console.warn('leaveData', leaveData);
  const confirmStartTime = (time: any) => {
-  leaveData?.leave_type == 'Short Day Leave'
-   ? confirmShortDayTime(time)
-   : confirmOtherTime(time);
+  const currentDate = moment().format('YYYY-MM-DD');
+  if (startDate > currentDate) {
+   confirmFutureTime(time);
+  } else {
+   confirmOtherTime(time);
+  }
+ };
+ const confirmFutureTime = (time: any) => {
+  console.warn('A date has been picked: ', time);
+
+  // Clone the current time and set the selected time
+  setStartTime(moment(time).format('HH:mm:ss '));
+  hideStartTimePicker();
  };
  const confirmOtherTime = (time: any) => {
   console.warn('A date has been picked: ', time);
@@ -152,29 +162,7 @@ export default function SickLeave(props: any) {
    hideStartTimePicker();
   }
  };
- const confirmShortDayTime = (time: any) => {
-  console.warn('A date has been picked: ', time);
 
-  const selectedTime = moment(time, 'HH:mm');
-  const currentTime = moment();
-
-  // Calculate the end time by adding 2 hours to the selected time
-  const endTime = selectedTime.clone().add(2, 'hours');
-  setdayDifference('2:00');
-  // Check if the end time is in the future
-  if (endTime.isBefore(currentTime)) {
-   // Show an alert if the calculated end time is in the past
-   showToast('Invalid Time, Please select a future time.');
-  } else if (startDate || endDate > moment().format('YYYY-MM-DD')) {
-   setStartTime(moment(time).format('HH:mm:ss'));
-   setEndTime(endTime.format('hh:mm:ss')); // Set the end time based on the calculated value
-   hideStartTimePicker();
-  } else {
-   setStartTime(moment(time).format('HH:mm:ss'));
-   setEndTime(endTime.format('hh:mm:ss')); // Set the end time based on the calculated value
-   hideStartTimePicker();
-  }
- };
  const showEndTimePicker = () => {
   if (startTime == '') {
    showToast('Select Start Time First');
@@ -185,7 +173,46 @@ export default function SickLeave(props: any) {
  const hideEndTimePicker = () => {
   setEndTimeOpen(false);
  };
- const confirmEndTime = (time: any) => {
+ const confirmFutureEndTime = (time: any) => {
+  console.warn('A date has been picked: ', time);
+  //   setEndTime(moment(time).format('h'));
+  // calculate total duration
+  //   hideEndTimePicker();
+  if (startTime === '') {
+   showToast('Select Start Time');
+  } else if (leaveData?.leave_type == 'Sick Leave' && timeValue == 'Hours') {
+   const start = moment(startTime, 'HH:mm');
+   const end = moment(time, 'HH:mm');
+   console.warn('time 12333', start, end);
+   // Calculate the difference
+   const duration = moment.duration(end.diff(start));
+
+   // Extract hours and minutes from the duration object
+   let hours = duration.hours();
+   let minutes = duration.minutes();
+
+   // Handle negative durations (when end time is before start time)
+   if (hours < 0) {
+    hours = 24 + hours;
+   }
+
+   // Format the result as a string with leading zeros for single-digit minutes
+   const formattedDuration = `${Math.abs(hours)}:${minutes
+    .toString()
+    .padStart(2, '0')}`;
+
+   setdayDifference(formattedDuration);
+   setEndTime(moment(time).format('HH:mm:ss')); // Ensure you use 24-hour format here
+
+   console.warn(`Duration: ${formattedDuration}`);
+   hideEndTimePicker();
+  } else {
+   setEndTime(moment(time).format('HH:mm:ss'));
+   // calculate total duration
+   hideEndTimePicker();
+  }
+ };
+ const confirmCurrentTime = (time: any) => {
   console.warn('A date has been picked: ', time);
   //   setEndTime(moment(time).format('h'));
   // calculate total duration
@@ -233,6 +260,14 @@ export default function SickLeave(props: any) {
    setEndTime(moment(time).format('HH:mm:ss'));
    // calculate total duration
    hideEndTimePicker();
+  }
+ };
+ const confirmEndTime = (time: any) => {
+  const currentDate = moment().format('YYYY-MM-DD');
+  if (startDate > currentDate) {
+   confirmFutureEndTime(time);
+  } else {
+   confirmCurrentTime(time);
   }
  };
 

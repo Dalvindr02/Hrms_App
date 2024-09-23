@@ -24,7 +24,7 @@ export default function ApplyLeave() {
  const { loading } = useSelector((state: any) => state.getApplyLeaveList);
  const getUserLeaves = () => {
   dispatch<any>(getApplyLeaveList()).then((response: any) => {
-   console.warn('apply list data', response?.payload);
+   console.warn('apply list data', response?.payload?.leave_type);
 
    const colors = [
     { color: Colors.darkYellow, bar: 89 },
@@ -36,7 +36,7 @@ export default function ApplyLeave() {
     { color: Colors.blueCard, bar: 75 },
     { color: Colors.pinkCard, bar: 50 }
    ];
-   // Map over the response data and add color and bar properties
+   // Map over the response data and add color and bar properties.200
    const updatedLeaveArr = response?.payload.data?.leave_type.map(
     (item: any, index: number) => ({
      ...item,
@@ -159,31 +159,38 @@ export default function ApplyLeave() {
        onPress={() => {
         item?.leave_type == 'Maternity Leave'
          ? navigation.navigate('MaternityLeave', {
-            item: item
+            item: item,
+            data: leaveArr
            })
          : item?.leave_type == 'Casual Leave'
          ? navigation.navigate('CasualLeave', {
-            item: item
+            item: item,
+            data: leaveArr
            })
          : item?.leave_type == 'Planned Leave'
          ? navigation.navigate('PlannedLeave', {
-            item: item
+            item: item,
+            data: leaveArr
            })
          : item?.leave_type == 'Sick Leave'
          ? navigation.navigate('SickLeave', {
-            item: item
+            item: item,
+            data: leaveArr
            })
          : item?.leave_type == 'Short Day Leave'
          ? navigation.navigate('ShortDayLeave', {
-            item: item
+            item: item,
+            data: leaveArr
            })
          : item?.leave_type == 'Emergency Leave'
          ? navigation.navigate('EmergencyLeave', {
-            item: item
+            item: item,
+            data: leaveArr
            })
          : item?.leave_type == 'Earned Leave'
          ? navigation.navigate('EarnedLeave', {
-            item: item
+            item: item,
+            data: leaveArr
            })
          : null;
        }}
