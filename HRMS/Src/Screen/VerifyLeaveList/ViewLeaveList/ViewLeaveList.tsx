@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
  BackHandler,
  DeviceEventEmitter,
+ Image,
  SafeAreaView,
  ScrollView,
  Text,
@@ -22,12 +23,18 @@ import { unVerifyUserLeave } from '../../../Modules/unVerifyUserLeave';
 import { showToast } from '../../../Component/ShowMessages';
 import { setAdjustNothing } from 'rn-android-keyboard-adjust';
 import PopUp from './PopUp';
+import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
+import Icon from 'react-native-vector-icons/FontAwesome5';
+import Loader from '../../../Component/Loader';
+import FontFamily from '../../../Constants/FontFamily';
 export default function ViewLeave(props: any) {
  const [leaveArr, setLeaveArr] = useState<any>('');
  const leaveId = props?.route?.params?.item;
  const [modalVisible, setModalVisible] = useState(false);
  const [modalHide, setmodalHide] = useState(false);
  const { loading } = useSelector((state: any) => state.verifyUserLeave);
+ const { loadingData } = useSelector((state: any) => state.getUserVerifyLeave);
+
  const { unVerifyLoading } = useSelector(
   (state: any) => state.unVerifyUserLeave
  );
@@ -152,8 +159,20 @@ export default function ViewLeave(props: any) {
 
    <View style={Styles.container}>
     {/* <Text style={Styles.headingText}>{leaveType}</Text> */}
+
     <View style={Styles.mainView}>
      <ScrollView showsVerticalScrollIndicator={false}>
+      <View style={Styles.profileView}>
+       {leaveArr[0]?.emp_pic == '' || leaveArr[0]?.emp_pic == null ? (
+        <Icon name="user" size={65} color={Colors.black} />
+       ) : (
+        <Image
+         style={Styles.userView}
+         //@ts-ignore
+         source={{ uri: leaveArr[0]?.emp_pic }}
+        />
+       )}
+      </View>
       <View style={Styles.dateMainView}>
        <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
@@ -212,12 +231,29 @@ export default function ViewLeave(props: any) {
          </Text>
         </View>
        </View>
-       <View style={[Styles.totalBtn, { marginLeft: '4%', marginTop: '7%' }]}>
-        <Text
-         allowFontScaling={false}
-         style={[Styles.totalText, { fontSize: 11 }]}>
-         Total:- {leaveArr[0]?.time_hours ? leaveArr[0]?.time_hours : 'Time'}
+       <View style={[Styles.textView, { top: 20, marginTop: '1%' }]}>
+        <Text style={[Styles.dateText, { right: moderateScale(15) }]}>
+         Total Time
         </Text>
+        <Text style={[Styles.dateText, { left: moderateScale(25) }]}>
+         Applied Date
+        </Text>
+       </View>
+       <View style={[Styles.dateMainView, { marginTop: '5%' }]}>
+        <View style={[Styles.totalBtn]}>
+         <Text
+          allowFontScaling={false}
+          style={[Styles.totalText, { fontSize: 11 }]}>
+          Total:- {leaveArr[0]?.time_hours ? leaveArr[0]?.time_hours : 'Time'}
+         </Text>
+        </View>
+        <View style={[Styles.totalBtn]}>
+         <Text
+          allowFontScaling={false}
+          style={[Styles.totalText, { fontSize: 11 }]}>
+          {moment(leaveArr[0]?.created_at).format('YYYY-MM-DD')}
+         </Text>
+        </View>
        </View>
       </View>
       <PopUp
@@ -236,7 +272,18 @@ export default function ViewLeave(props: any) {
        reason={reason}
        loading={unVerifyLoading}
       />
-      <View style={Styles.reasonView}>
+      <Text
+       style={{
+        bottom: 10,
+        color: Colors.black,
+        fontFamily: FontFamily.firaRegular,
+        fontSize: 15,
+        marginLeft: '6%',
+        marginTop: '-3%'
+       }}>
+       Reason
+      </Text>
+      <View style={[Styles.reasonView, { marginTop: '-1%' }]}>
        <TextInput
         value={leaveArr[0]?.reason}
         allowFontScaling={false}
@@ -248,9 +295,61 @@ export default function ViewLeave(props: any) {
        />
       </View>
 
-      {leaveArr[0]?.verified_status == 1 ? null : leaveArr[0]
-         ?.verified_status == 2 ? null : leaveArr[0]?.verified_status ==
-        4 ? null : (
+      {leaveArr[0]?.verified_status == 1 ? (
+       <TouchableOpacity
+        disabled={true}
+        style={[
+         Styles.verifyBtn,
+         {
+          alignSelf: 'center',
+          marginTop: '5%',
+          backgroundColor: Colors.green,
+          width: responsiveScreenWidth(70)
+         }
+        ]}>
+        <Text
+         allowFontScaling={false}
+         style={[Styles.verifyText, { color: Colors.white }]}>
+         Verified
+        </Text>
+       </TouchableOpacity>
+      ) : leaveArr[0]?.verified_status == 2 ? (
+       <TouchableOpacity
+        disabled={true}
+        style={[
+         Styles.unVerifyBtn,
+         {
+          alignSelf: 'center',
+          marginTop: '5%',
+          backgroundColor: Colors.pureRed,
+          width: responsiveScreenWidth(70)
+         }
+        ]}>
+        <Text
+         allowFontScaling={false}
+         style={[Styles.unVerifyText, { color: Colors.white }]}>
+         Unverified
+        </Text>
+       </TouchableOpacity>
+      ) : leaveArr[0]?.verified_status == 4 ? (
+       <TouchableOpacity
+        disabled={true}
+        style={[
+         Styles.unVerifyBtn,
+         {
+          alignSelf: 'center',
+          marginTop: '5%',
+          backgroundColor: Colors.pureRed,
+          width: responsiveScreenWidth(70)
+         }
+        ]}>
+        <Text
+         allowFontScaling={false}
+         style={[Styles.unVerifyText, { color: Colors.white }]}>
+         Cancelled
+        </Text>
+       </TouchableOpacity>
+      ) : (
        <View style={Styles.bottomView}>
         <TouchableOpacity
          onPress={() => setmodalHide(true)}

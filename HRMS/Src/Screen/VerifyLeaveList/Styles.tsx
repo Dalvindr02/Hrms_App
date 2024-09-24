@@ -23,6 +23,7 @@ export default StyleSheet.create({
   marginTop: '2%',
   borderRadius: 20
  },
+
  listView: {
   width: '90%',
   height: responsiveScreenHeight(64)

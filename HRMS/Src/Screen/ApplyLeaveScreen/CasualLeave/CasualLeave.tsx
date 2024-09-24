@@ -11,7 +11,7 @@ import {
 import { moderateScale } from 'react-native-size-matters';
 import TopHeader from '../../../Component/TopHeader/TopHeader';
 import Colors from '../../../Constants/Colors';
-import { CLOCK, DATE_ICON } from '../../../Constants/Icons';
+import { CLOCK, DATE_ICON, FILE_ICON } from '../../../Constants/Icons';
 import { TextInput } from 'react-native-gesture-handler';
 import Styles from './Styles';
 import moment from 'moment';
@@ -32,13 +32,17 @@ export default function CasualLeave(props: any) {
  const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
  const [isEndDatePicker, setisEndDatePicker] = useState(false);
  const [endTime, setEndTime] = useState('');
- console.warn(props?.route?.params?.item);
+ console.warn('param from dropdown', props?.route?.params?.item);
  const leaveData = props?.route?.params?.item;
  const [isStartTimeOpen, setStartTimeOpen] = useState(false);
  const [isEndTimeOpen, setEndTimeOpen] = useState(false);
  const [startDate, setstartDate] = useState('');
  const [endDate, SetEndDate] = useState('');
  const dispatch = useDispatch();
+ const [leavTypes, setLeavesType] = useState<any>([]);
+ const [leaveId, setleaveId] = useState(leaveData?.id);
+ const [leaveValue, setleaveValue] = useState<any>(null);
+ const [userLeaveType, SetuserLeaveType] = useState(leaveData?.leave_type);
  const { loading } = useSelector((state: any) => state.applyUserLeave);
  const showStartTimePicker = () => {
   setStartTimeOpen(true);
@@ -81,8 +85,21 @@ export default function CasualLeave(props: any) {
 
  const [isFocus, setIsFocus] = useState(false);
  const [ishalfFocus, setIshalfFocus] = useState(false);
- const navigation = useNavigation();
-
+ const navigation = useNavigation<any>();
+ const getDropDownData = () => {
+  const leaveTypes = props?.route?.params?.data?.map((item?: any) => {
+   return {
+    label: item?.leave_type,
+    value: item?.id
+   };
+  });
+  console.warn('picker 123 jg ', leaveTypes);
+  setLeavesType(leaveTypes);
+  return leaveTypes;
+ };
+ useEffect(() => {
+  getDropDownData();
+ }, [leavTypes == '']);
  const selectOneFile = async () => {
   //Opening Document Picker for selection of one file
   try {
@@ -234,13 +251,10 @@ export default function CasualLeave(props: any) {
  console.warn('12345', dayDifference);
  const handleConfirmEndDate = (date: any) => {
   console.warn('A date has been picked: ', date);
-
   // Convert the selected date to a moment object
   const endDateMoment = moment(date);
-
   // Calculate the difference in days between two dates
   const differenceInDays: any = endDateMoment.diff(startDate, 'days');
-
   console.warn('Difference in days:', differenceInDays);
 
   setdayDifference(differenceInDays == '0' || 0 ? 1 : differenceInDays + 1);
@@ -271,7 +285,7 @@ export default function CasualLeave(props: any) {
     console.warn('res applyLeave api', response?.payload?.data);
     if (response.payload?.data.status == true) {
      showToast(response?.payload?.data?.message);
-     navigation.goBack();
+     navigation?.goBack();
      //   saveData(response.payload?.data);
     } else if (response.payload?.data.status == false) {
      showToast(
@@ -303,10 +317,57 @@ export default function CasualLeave(props: any) {
          {leaveData?.leave_type}
         </Text>
        </TouchableOpacity>
-
-       {leaveData?.leave_type == 'Casual Leave' ||
-       leaveData?.leave_type == 'Maternity Leave' ||
-       leaveData?.leave_type == 'Planned Leave' ? (
+       {/* <Dropdown
+        showsVerticalScrollIndicator={false}
+        style={[Styles.dropdown, { marginTop: 1, marginLeft: '1%' }]}
+        placeholderStyle={[Styles.placeholderStyle, { fontSize: 14 }]}
+        selectedTextStyle={Styles.selectedTextStyle}
+        inputSearchStyle={Styles.inputSearchStyle}
+        iconStyle={Styles.iconStyle}
+        data={leavTypes}
+        maxHeight={300}
+        labelField="label"
+        valueField="value"
+        placeholder={!isFocus ? 'Casual Leave' : '...'}
+        value={leaveValue}
+        onFocus={() => setIshalfFocus(true)}
+        onBlur={() => setIshalfFocus(false)}
+        onChange={(item) => {
+         SetuserLeaveType(item?.label);
+         console.warn('kl', item);
+         setleaveId(item.value);
+         const filteredData = props?.route?.params?.data?.filter(
+          (el: { id: number; label: string }) => el?.id == item?.value
+         );
+         console.warn('filtered data', filteredData);
+         item?.label == 'Maternity Leave'
+          ? navigation?.navigate('MaternityLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Emergency Leave'
+          ? navigation?.navigate('EmergencyLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Casual Leave'
+          ? navigation?.navigate('CasualLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Planned Leave'
+          ? navigation.navigate('PlannedLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Sick Leave'
+          ? navigation?.navigate('SickLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Short Day Leave'
+          ? navigation?.navigate('ShortDayLeave', {
+             item: filteredData[0]
+            })
+          : null;
+        }}
+       /> */}
+       {leaveData?.leave_type == 'Casual Leave' ? (
         <View>
          <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
           <Text allowFontScaling={false} style={Styles.dateText}>
@@ -462,8 +523,16 @@ export default function CasualLeave(props: any) {
          onPress={() => selectOneFile()}
          style={[
           Styles.totalBtn,
-          { marginTop: timeValue == 'Hours' ? '7%' : 0 }
+          {
+           marginTop: timeValue == 'Hours' ? '7%' : 0,
+           flexDirection: 'row',
+           justifyContent: 'space-around'
+          }
          ]}>
+         <Image
+          style={{ width: moderateScale(25), height: moderateScale(25) }}
+          source={FILE_ICON}
+         />
          <Text
           allowFontScaling={false}
           style={[

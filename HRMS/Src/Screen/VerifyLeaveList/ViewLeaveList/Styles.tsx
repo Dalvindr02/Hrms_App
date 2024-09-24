@@ -23,6 +23,26 @@ export default StyleSheet.create({
   shadowRadius: 2,
   elevation: 1
  },
+ profileView: {
+  width: moderateScale(130),
+  height: moderateScale(130),
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: Colors.white,
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 1 },
+  shadowOpacity: 0.2,
+  shadowRadius: 2,
+  elevation: 1,
+  alignSelf: 'center',
+  marginTop: '6%',
+  borderRadius: 100
+ },
+ userView: {
+  width: moderateScale(130),
+  height: moderateScale(130),
+  borderRadius: 70
+ },
  textView: {
   top: moderateScale(22),
   width: '80%',
@@ -228,6 +248,7 @@ export default StyleSheet.create({
   borderColor: Colors.pureRed,
   borderRadius: 5
  },
+
  unVerifyText: {
   color: Colors.black,
   fontFamily: FontFamily.firaRegular,

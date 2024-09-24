@@ -22,6 +22,9 @@ import PopUp from './PopUp';
 import { showToast } from '../../../Component/ShowMessages';
 import Loader from '../../../Component/Loader';
 import { submitUserLeave } from '../../../Modules/submitUserLeave';
+import FontFamily from '../../../Constants/FontFamily';
+import Icon from 'react-native-vector-icons/FontAwesome5';
+import { getLeaveList } from '../../../Modules/getLeaveList';
 export default function ViewLeave(props: any) {
  const [toggleValue, setToggleValue] = useState(0);
  const leaveData = props?.route?.params?.item;
@@ -31,7 +34,7 @@ export default function ViewLeave(props: any) {
  const dispatch = useDispatch();
  const { loading } = useSelector((state: any) => state.cancelUserLeave);
  const { submitLoading } = useSelector((state: any) => state.submitUserLeave);
-
+ const currentDate = moment().format('YYYY-MM-DD');
  const navigation = useNavigation();
  useFocusEffect(
   React.useCallback(() => {
@@ -51,6 +54,12 @@ export default function ViewLeave(props: any) {
    };
   }, [])
  );
+
+ const getUserLeaves = () => {
+  dispatch<any>(getLeaveList()).then((response: any) => {
+   console.warn('leave list 123', response?.payload.data?.leaves);
+  });
+ };
  const cancelLeave = () => {
   let data = {
    id: leaveData?.id,
@@ -65,6 +74,7 @@ export default function ViewLeave(props: any) {
     console.warn('api data', response?.payload?.data);
 
     if (response.payload?.data.status == true) {
+     getUserLeaves();
      showToast(response.payload?.data?.message);
      DeviceEventEmitter.emit('cancelLeave', {
       Signal: true
@@ -132,6 +142,17 @@ export default function ViewLeave(props: any) {
     {/* <Text style={Styles.headingText}>{leaveType}</Text> */}
     <View style={Styles.mainView}>
      <ScrollView showsVerticalScrollIndicator={false}>
+      <View style={Styles.profileView}>
+       {leaveData?.photo == '' || leaveData?.photo == null ? (
+        <Icon name="user" size={65} color={Colors.black} />
+       ) : (
+        <Image
+         style={Styles.userView}
+         //@ts-ignore
+         source={{ uri: leaveData?.photo }}
+        />
+       )}
+      </View>
       <View style={Styles.dateMainView}>
        <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
@@ -190,15 +211,40 @@ export default function ViewLeave(props: any) {
          </Text>
         </View>
        </View>
-       <View style={[Styles.totalBtn, { marginTop: '7%', marginLeft: '4%' }]}>
+       <Text
+        allowFontScaling={false}
+        style={{
+         bottom: 10,
+         color: Colors.black,
+         fontFamily: FontFamily.firaRegular,
+         fontSize: 15,
+         marginLeft: '6%',
+         top: '3%',
+         marginTop: '3%'
+        }}>
+        Time
+       </Text>
+       <View style={[Styles.totalBtn, { marginTop: '3%', marginLeft: '4%' }]}>
         <Text
          allowFontScaling={false}
          style={[Styles.totalText, { fontSize: 11 }]}>
-         Total {leaveData?.time_hours}
+         Total:- {leaveData?.time_hours}
         </Text>
        </View>
       </View>
-
+      <Text
+       allowFontScaling={false}
+       style={{
+        bottom: 10,
+        color: Colors.black,
+        fontFamily: FontFamily.firaRegular,
+        fontSize: 15,
+        marginLeft: '6%',
+        top: '3%',
+        marginTop: '2%'
+       }}>
+       Reason
+      </Text>
       <View style={Styles.reasonView}>
        <TextInput
         value={leaveData?.reason}
@@ -233,7 +279,9 @@ export default function ViewLeave(props: any) {
          </TouchableOpacity>
         </View>
        ) : null}
-       {leaveData?.verified_status == 4 ? null : (
+       {leaveData?.verified_status == 4 ||
+       leaveData?.status == 4 ? null : currentDate >
+         moment(leaveData?.date_to).format('YYYY-MM-DD') ? null : (
         <View style={Styles.btnMainView}>
          <TouchableOpacity
           onPress={() => setModalVisible(true)}

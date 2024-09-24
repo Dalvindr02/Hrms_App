@@ -47,19 +47,19 @@ export const getUserVerifyLeave = createAsyncThunk(
 // Define the user slice
 export const getUserVerifyLeaveReducer = createSlice({
  name: 'getUserVerifyLeave',
- initialState: { data: null, loading: false, error: null },
+ initialState: { data: null, loadinData: false, error: null },
  reducers: {},
  extraReducers: (builder) => {
   builder
    .addCase(getUserVerifyLeave.pending, (state) => {
-    state.loading = true;
+    state.loadinData = true;
    })
    .addCase(getUserVerifyLeave.fulfilled, (state, action) => {
-    state.loading = false;
+    state.loadinData = false;
     state.data = action.payload;
    })
    .addCase(getUserVerifyLeave.rejected, (state, action) => {
-    state.loading = false;
+    state.loadinData = false;
     // state.error = action.error.message;
    });
  }

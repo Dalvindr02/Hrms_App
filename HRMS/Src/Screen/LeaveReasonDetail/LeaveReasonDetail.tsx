@@ -99,6 +99,11 @@ export default function LeaveReasonDetail() {
       <Text
        allowFontScaling={false}
        style={[Styles.paidText, { marginTop: '1%' }]}>
+       Applied :-{moment(item?.created_at).format('YYYY-MM-DD')}
+      </Text>
+      <Text
+       allowFontScaling={false}
+       style={[Styles.paidText, { marginTop: '1%' }]}>
        {moment(item?.date_from).format('ddd D MMMM YYYY')}
       </Text>
 

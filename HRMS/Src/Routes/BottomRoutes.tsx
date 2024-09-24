@@ -239,6 +239,17 @@ const homeTab = () => {
    <Stack.Screen name="Home" component={Home} />
    <Stack.Screen name="ApplyLeave" component={ApplyLeave} />
    <Stack.Screen name="ApplyLeaveDetail" component={ApplyLeaveDetail} />
+   <Stack.Screen name="MaternityLeave" component={MaternityLeave} />
+   <Stack.Screen name="PlannedLeave" component={PlannedLeave} />
+   <Stack.Screen name="SickLeave" component={SickLeave} />
+   <Stack.Screen name="ShortDayLeave" component={ShortDayLeave} />
+   <Stack.Screen name="EmergencyLeave" component={EmergencyLeave} />
+   <Stack.Screen name="EarnedLeave" component={EarnedLeave} />
+   <Stack.Screen name="CasualLeave" component={CasualLeave} />
+   <Stack.Screen name="ViewLeave" component={ViewLeave} />
+   <Stack.Screen name="LeaveReasonDetail" component={LeaveReasonDetail} />
+   <Stack.Screen name="VerifyLeaveList" component={VerifyLeaveList} />
+   <Stack.Screen name="ViewLeaveList" component={ViewLeaveList} />
    <Stack.Screen name="ViewAll" component={ViewAll} />
   </Stack.Navigator>
  );

@@ -84,7 +84,7 @@ export default function VerifyLeaveList() {
   return (
    <View>
     <View style={Styles.listContainer}>
-     {item?.photo == '' || item?.photo == null ? (
+     {item?.emp_pic == '' || item?.emp_pic == null ? (
       <FontAwesome5
        name="user-alt"
        color={Colors.black}
@@ -92,7 +92,7 @@ export default function VerifyLeaveList() {
        style={{ bottom: 8 }}
       />
      ) : (
-      <Image style={Styles.imageStyle} source={{ uri: item?.photo }} />
+      <Image style={Styles.imageStyle} source={{ uri: item?.emp_pic }} />
      )}
      <View
       style={{
@@ -113,12 +113,17 @@ export default function VerifyLeaveList() {
         LeaveType:- {item?.leave_type}
        </Text>
       </View>
+
+      <Text
+       allowFontScaling={false}
+       style={[Styles.paidText, { marginTop: '1%' }]}>
+       Applied :- {moment(item?.created_at).format('YYYY-MM-DD')}
+      </Text>
       <Text
        allowFontScaling={false}
        style={[Styles.paidText, { marginTop: '1%' }]}>
        {moment(item?.date_from).format('ddd D MMMM YYYY')}
       </Text>
-
       <Text allowFontScaling={false} style={Styles.paidText}>
        {item?.days} days
       </Text>

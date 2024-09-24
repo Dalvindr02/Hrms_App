@@ -11,7 +11,7 @@ import {
 import { moderateScale } from 'react-native-size-matters';
 import TopHeader from '../../../Component/TopHeader/TopHeader';
 import Colors from '../../../Constants/Colors';
-import { CLOCK, DATE_ICON } from '../../../Constants/Icons';
+import { CLOCK, DATE_ICON, FILE_ICON } from '../../../Constants/Icons';
 import { TextInput } from 'react-native-gesture-handler';
 import Styles from './Styles';
 import moment from 'moment';
@@ -64,7 +64,24 @@ export default function ShortDayLeave(props: any) {
  const [halfValue, sethalfValue] = useState<any>(null);
 
  const [dayDifference, setdayDifference] = useState<any>('');
-
+ const [leavTypes, setLeavesType] = useState<any>([]);
+ const [leaveId, setleaveId] = useState(leaveData?.id);
+ const [leaveValue, setleaveValue] = useState<any>(null);
+ const [userLeaveType, SetuserLeaveType] = useState(leaveData?.leave_type);
+ const getDropDownData = () => {
+  const leaveTypes = props?.route?.params?.data?.map((item?: any) => {
+   return {
+    label: item?.leave_type,
+    value: item?.id
+   };
+  });
+  console.warn('picker 123 jg ', leaveTypes);
+  setLeavesType(leaveTypes);
+  return leaveTypes;
+ };
+ useEffect(() => {
+  getDropDownData();
+ }, [leavTypes == '']);
  useEffect(() => {
   switch (halfValue) {
    case 1:
@@ -81,7 +98,7 @@ export default function ShortDayLeave(props: any) {
 
  const [isFocus, setIsFocus] = useState(false);
  const [ishalfFocus, setIshalfFocus] = useState(false);
- const navigation = useNavigation();
+ const navigation = useNavigation<any>();
 
  const selectOneFile = async () => {
   //Opening Document Picker for selection of one file
@@ -281,7 +298,56 @@ export default function ShortDayLeave(props: any) {
          {leaveData?.leave_type}
         </Text>
        </TouchableOpacity>
-
+       {/* <Dropdown
+        showsVerticalScrollIndicator={false}
+        style={[Styles.dropdown, { marginTop: 1, marginLeft: '1%' }]}
+        placeholderStyle={[Styles.placeholderStyle, { fontSize: 14 }]}
+        selectedTextStyle={Styles.selectedTextStyle}
+        inputSearchStyle={Styles.inputSearchStyle}
+        iconStyle={Styles.iconStyle}
+        data={leavTypes}
+        maxHeight={300}
+        labelField="label"
+        valueField="value"
+        placeholder={!isFocus ? 'Planned Leave' : '...'}
+        value={leaveValue}
+        onFocus={() => setIshalfFocus(true)}
+        onBlur={() => setIshalfFocus(false)}
+        onChange={(item) => {
+         SetuserLeaveType(item?.label);
+         console.warn('kl', item);
+         setleaveId(item.value);
+         const filteredData = props?.route?.params?.data?.filter(
+          (el: { id: number; label: string }) => el?.id == item?.value
+         );
+         console.warn('filtered data', filteredData);
+         item?.label == 'Maternity Leave'
+          ? navigation?.navigate('MaternityLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Emergency Leave'
+          ? navigation?.navigate('EmergencyLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Casual Leave'
+          ? navigation?.navigate('CasualLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Planned Leave'
+          ? navigation.navigate('PlannedLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Sick Leave'
+          ? navigation?.navigate('SickLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Short Day Leave'
+          ? navigation?.navigate('ShortDayLeave', {
+             item: filteredData[0]
+            })
+          : null;
+        }}
+       /> */}
        {leaveData?.leave_type == 'Short Day Leave' && (
         <View>
          <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
@@ -390,8 +456,16 @@ export default function ShortDayLeave(props: any) {
          onPress={() => selectOneFile()}
          style={[
           Styles.totalBtn,
-          { marginTop: timeValue == 'Hours' ? '7%' : 0 }
+          {
+           marginTop: timeValue == 'Hours' ? '7%' : 0,
+           flexDirection: 'row',
+           justifyContent: 'space-around'
+          }
          ]}>
+         <Image
+          style={{ width: moderateScale(25), height: moderateScale(25) }}
+          source={FILE_ICON}
+         />
          <Text
           allowFontScaling={false}
           style={[

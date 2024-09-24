@@ -11,7 +11,7 @@ import {
 import { moderateScale } from 'react-native-size-matters';
 import TopHeader from '../../../Component/TopHeader/TopHeader';
 import Colors from '../../../Constants/Colors';
-import { CLOCK, DATE_ICON } from '../../../Constants/Icons';
+import { CLOCK, DATE_ICON, FILE_ICON } from '../../../Constants/Icons';
 import { TextInput } from 'react-native-gesture-handler';
 import Styles from './Styles';
 import moment from 'moment';
@@ -74,7 +74,7 @@ export default function MaternityLeave(props: any) {
 
  const [isFocus, setIsFocus] = useState(false);
  const [ishalfFocus, setIshalfFocus] = useState(false);
- const navigation = useNavigation();
+ const navigation = useNavigation<any>();
 
  const selectOneFile = async () => {
   //Opening Document Picker for selection of one file
@@ -224,21 +224,25 @@ export default function MaternityLeave(props: any) {
    }
   );
  };
+
  return (
   <SafeAreaView style={Styles.container}>
-   <TopHeader heading={leaveData?.leave_type} />
+   <TopHeader
+    heading={leaveData?.leave_type}
+    onBack={() => navigation?.navigate('LeaveReasonDetail')}
+   />
    {loading == true ? <Loader /> : null}
    <View style={Styles.container}>
     {/* <Text style={Styles.headingText}>{leaveType}</Text> */}
     <View style={Styles.mainView}>
      <ScrollView showsVerticalScrollIndicator={false}>
       <View style={Styles.dateMainView}>
-       {/* <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
+       <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
          {leaveData?.leave_type}
         </Text>
-       </TouchableOpacity> */}
-       <Dropdown
+       </TouchableOpacity>
+       {/* <Dropdown
         showsVerticalScrollIndicator={false}
         style={[Styles.dropdown, { marginTop: 1, marginLeft: '1%' }]}
         placeholderStyle={[Styles.placeholderStyle, { fontSize: 14 }]}
@@ -249,7 +253,7 @@ export default function MaternityLeave(props: any) {
         maxHeight={300}
         labelField="label"
         valueField="value"
-        placeholder={!isFocus ? 'Leave Type' : '...'}
+        placeholder={!isFocus ? 'Maternity Leave' : '...'}
         value={leaveValue}
         onFocus={() => setIshalfFocus(true)}
         onBlur={() => setIshalfFocus(false)}
@@ -257,10 +261,37 @@ export default function MaternityLeave(props: any) {
          SetuserLeaveType(item?.label);
          console.warn('kl', item);
          setleaveId(item.value);
-         //  settypeValue(item?.label);
-         //  setIshalfFocus(false);
+         const filteredData = props?.route?.params?.data?.filter(
+          (el: { id: number; label: string }) => el?.id == item?.value
+         );
+         console.warn('filtered data', filteredData);
+         item?.label == 'Maternity Leave'
+          ? navigation?.navigate('MaternityLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Emergency Leave'
+          ? navigation?.navigate('EmergencyLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Casual Leave'
+          ? navigation?.navigate('CasualLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Planned Leave'
+          ? navigation.navigate('PlannedLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Sick Leave'
+          ? navigation?.navigate('SickLeave', {
+             item: filteredData[0]
+            })
+          : item?.label == 'Short Day Leave'
+          ? navigation?.navigate('ShortDayLeave', {
+             item: filteredData[0]
+            })
+          : null;
         }}
-       />
+       /> */}
 
        {leaveData?.leave_type == 'Maternity Leave' && (
         <View>
@@ -413,8 +444,16 @@ export default function MaternityLeave(props: any) {
          onPress={() => selectOneFile()}
          style={[
           Styles.totalBtn,
-          { marginTop: timeValue == 'Hours' ? '7%' : 0 }
+          {
+           marginTop: timeValue == 'Hours' ? '7%' : 0,
+           flexDirection: 'row',
+           justifyContent: 'space-around'
+          }
          ]}>
+         <Image
+          style={{ width: moderateScale(25), height: moderateScale(25) }}
+          source={FILE_ICON}
+         />
          <Text
           allowFontScaling={false}
           style={[

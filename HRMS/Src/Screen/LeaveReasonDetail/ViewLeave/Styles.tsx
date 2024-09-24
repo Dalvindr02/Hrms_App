@@ -59,6 +59,26 @@ export default StyleSheet.create({
   padding: 7,
   marginTop: '6%'
  },
+ profileView: {
+  width: moderateScale(130),
+  height: moderateScale(130),
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: Colors.white,
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 1 },
+  shadowOpacity: 0.2,
+  shadowRadius: 2,
+  elevation: 1,
+  alignSelf: 'center',
+  marginTop: '6%',
+  borderRadius: 100
+ },
+ userView: {
+  width: moderateScale(130),
+  height: moderateScale(130),
+  borderRadius: 70
+ },
  startDateBtn: {
   width: moderateScale(140),
   borderColor: Colors.gray,
