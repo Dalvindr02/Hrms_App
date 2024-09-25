@@ -2,7 +2,10 @@ import { StyleSheet } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../../../Constants/Colors';
 import FontFamily from '../../../Constants/FontFamily';
-import { responsiveScreenHeight } from 'react-native-responsive-dimensions';
+import {
+ responsiveScreenHeight,
+ responsiveScreenWidth
+} from 'react-native-responsive-dimensions';
 
 export default StyleSheet.create({
  container: {
@@ -24,7 +27,7 @@ export default StyleSheet.create({
   elevation: 1
  },
  textView: {
-  top: moderateScale(22),
+  top: moderateScale(26),
   width: '90%',
   justifyContent: 'space-between',
   flexDirection: 'row',
@@ -75,6 +78,22 @@ export default StyleSheet.create({
   alignSelf: 'center',
   marginTop: '6%',
   borderRadius: 100
+ },
+ editMainView: {
+  position: 'absolute',
+  right: responsiveScreenWidth(18),
+  top: 5
+ },
+ editBtn: {
+  position: 'absolute',
+  flexDirection: 'row',
+  justifyContent: 'space-evenly',
+  alignItems: 'center',
+  width: moderateScale(80),
+  padding: 2
+  //  borderWidth: 1,
+  //  borderColor: Colors.darkOrange,
+  //  borderRadius: 6
  },
  userView: {
   width: moderateScale(130),
@@ -153,7 +172,7 @@ export default StyleSheet.create({
   height: moderateScale(70),
   fontFamily: FontFamily.poppinRegular,
   textAlignVertical: 'top',
-  padding: 1,
+  padding: 3,
   color: Colors.black,
   paddingLeft: 15,
   marginTop: '3%',
@@ -205,7 +224,7 @@ export default StyleSheet.create({
   borderWidth: 1,
   borderColor: Colors.red,
   borderRadius: 25,
-  marginTop: '5%'
+  marginTop: '1%'
  },
  applyText: {
   color: Colors.white,

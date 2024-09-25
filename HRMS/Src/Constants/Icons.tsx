@@ -29,6 +29,7 @@ export const HOLIDAY = require('../Images/holiday.png');
 export const PARTY = require('../Images/party.png');
 export const PROFILE_TAB = require('../Images/profileTab.png');
 export const FILE_ICON = require('../Images/file.png');
+export const EDIT_ICON = require('../Images/edit.png');
 
 export const COMP_OFF =
  'https://maxxhrms.maxxmannsupport.com/new_dashboard/img/operation/Comp-off.png';

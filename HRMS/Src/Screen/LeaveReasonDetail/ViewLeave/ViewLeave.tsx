@@ -27,6 +27,8 @@ import FontFamily from '../../../Constants/FontFamily';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import { getLeaveList } from '../../../Modules/getLeaveList';
 import DocumentPicker from 'react-native-document-picker';
+import { EDIT_ICON } from '../../../Constants/Icons';
+import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 export default function ViewLeave(props: any) {
  const [toggleValue, setToggleValue] = useState(0);
  const leaveData = props?.route?.params?.item;
@@ -41,7 +43,7 @@ export default function ViewLeave(props: any) {
  const { loading } = useSelector((state: any) => state.cancelUserLeave);
  const { reviseLoading } = useSelector((state: any) => state.reviseUserLeave);
  const currentDate = moment().format('YYYY-MM-DD');
- const navigation = useNavigation();
+ const navigation = useNavigation<any>();
  useFocusEffect(
   React.useCallback(() => {
    const onBackPress = () => {
@@ -206,6 +208,29 @@ export default function ViewLeave(props: any) {
     {/* <Text style={Styles.headingText}>{leaveType}</Text> */}
     <View style={Styles.mainView}>
      <ScrollView showsVerticalScrollIndicator={false}>
+      <View style={Styles.editMainView}>
+       <TouchableOpacity
+        onPress={() => navigation?.navigate('EditLeave', { item: leaveData })}
+        style={Styles.editBtn}>
+        {/* <Text
+         allowFontScaling={false}
+         style={{
+          color: Colors.black,
+          fontFamily: FontFamily.firaRegular,
+          fontSize: 15
+         }}>
+         Edit
+        </Text> */}
+        <Image
+         style={{
+          width: moderateScale(20),
+          height: moderateScale(20),
+          bottom: 1
+         }}
+         source={EDIT_ICON}
+        />
+       </TouchableOpacity>
+      </View>
       <View style={Styles.profileView}>
        {leaveData?.photo == '' || leaveData?.photo == null ? (
         <Icon name="user" size={65} color={Colors.black} />
@@ -217,9 +242,13 @@ export default function ViewLeave(props: any) {
         />
        )}
       </View>
-      <View style={[Styles.textView, { top: 20, marginTop: '1%' }]}>
-       <Text style={[Styles.dateText]}>Leave Type</Text>
-       <Text style={[Styles.dateText]}>Total Days</Text>
+      <View style={[Styles.textView, { top: 26, marginTop: '1%' }]}>
+       <Text allowFontScaling={false} style={[Styles.dateText]}>
+        Leave Type
+       </Text>
+       <Text allowFontScaling={false} style={[Styles.dateText]}>
+        Total Days
+       </Text>
       </View>
       <View style={Styles.dateMainView}>
        <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
@@ -230,14 +259,20 @@ export default function ViewLeave(props: any) {
        </TouchableOpacity>
        <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
-         {leaveData?.days} Days
+         {Number(leaveData?.days).toFixed(0)}
+         {''}
+         {leaveData?.days > 1 ? ' Days' : ' Day'}
         </Text>
         {/* <SimpleLineIcons name="arrow-down" size={18} color={Colors.black} /> */}
        </TouchableOpacity>
       </View>
       <View style={Styles.textView}>
-       <Text style={[Styles.dateText]}>Date From</Text>
-       <Text style={[Styles.dateText]}>Date To</Text>
+       <Text allowFontScaling={false} style={[Styles.dateText]}>
+        Date From
+       </Text>
+       <Text allowFontScaling={false} style={[Styles.dateText]}>
+        Date To
+       </Text>
       </View>
       <View style={Styles.dateMainView}>
        <View style={Styles.startDateBtn}>
@@ -255,7 +290,9 @@ export default function ViewLeave(props: any) {
       </View>
       <View>
        <View style={Styles.textView}>
-        <Text style={[Styles.dateText]}>Start Time</Text>
+        <Text allowFontScaling={false} style={[Styles.dateText]}>
+         Start Time
+        </Text>
         <View style={{ alignSelf: 'flex-end' }}>
          <Text style={[Styles.dateText]}>End Time</Text>
         </View>
@@ -281,9 +318,13 @@ export default function ViewLeave(props: any) {
          Total:- {leaveData?.time_hours}
         </Text>
        </View> */}
-       <View style={[Styles.textView, { top: 20, marginTop: '1%' }]}>
-        <Text style={[Styles.dateText]}>Total Time</Text>
-        <Text style={[Styles.dateText]}>Applied Date</Text>
+       <View style={[Styles.textView, { top: 25, marginTop: '1%' }]}>
+        <Text allowFontScaling={false} style={[Styles.dateText]}>
+         Total Time
+        </Text>
+        <Text allowFontScaling={false} style={[Styles.dateText]}>
+         Applied Date
+        </Text>
        </View>
        <View style={[Styles.dateMainView, { marginTop: '5%' }]}>
         <View style={[Styles.totalBtn]}>

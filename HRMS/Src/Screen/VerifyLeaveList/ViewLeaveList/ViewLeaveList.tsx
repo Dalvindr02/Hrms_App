@@ -174,8 +174,12 @@ export default function ViewLeave(props: any) {
        )}
       </View>
       <View style={[Styles.textView, { top: 20, marginTop: '1%' }]}>
-       <Text style={[Styles.dateText]}>Leave Type</Text>
-       <Text style={[Styles.dateText]}>Total Days</Text>
+       <Text allowFontScaling={false} style={[Styles.dateText]}>
+        Leave Type
+       </Text>
+       <Text allowFontScaling={false} style={[Styles.dateText]}>
+        Total Days
+       </Text>
       </View>
       <View style={Styles.dateMainView}>
        <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
@@ -192,8 +196,12 @@ export default function ViewLeave(props: any) {
        </TouchableOpacity>
       </View>
       <View style={Styles.textView}>
-       <Text style={[Styles.dateText]}>Date From</Text>
-       <Text style={[Styles.dateText]}>Date To</Text>
+       <Text allowFontScaling={false} style={[Styles.dateText]}>
+        Date From
+       </Text>
+       <Text allowFontScaling={false} style={[Styles.dateText]}>
+        Date To
+       </Text>
       </View>
       <View style={Styles.dateMainView}>
        <View style={Styles.startDateBtn}>
@@ -211,8 +219,12 @@ export default function ViewLeave(props: any) {
       </View>
       <View>
        <View style={Styles.textView}>
-        <Text style={[Styles.dateText]}>Start Time</Text>
-        <Text style={[Styles.dateText]}>End Time</Text>
+        <Text allowFontScaling={false} style={[Styles.dateText]}>
+         Start Time
+        </Text>
+        <Text allowFontScaling={false} style={[Styles.dateText]}>
+         End Time
+        </Text>
        </View>
        <View style={Styles.dateMainView}>
         <View style={Styles.startDateBtn}>
@@ -228,8 +240,12 @@ export default function ViewLeave(props: any) {
         </View>
        </View>
        <View style={[Styles.textView, { top: 20, marginTop: '1%' }]}>
-        <Text style={[Styles.dateText]}>Total Time</Text>
-        <Text style={[Styles.dateText]}>Applied Date</Text>
+        <Text allowFontScaling={false} style={[Styles.dateText]}>
+         Total Time
+        </Text>
+        <Text allowFontScaling={false} style={[Styles.dateText]}>
+         Applied Date
+        </Text>
        </View>
        <View style={[Styles.dateMainView, { marginTop: '5%' }]}>
         <View style={[Styles.totalBtn]}>
@@ -265,6 +281,7 @@ export default function ViewLeave(props: any) {
        loading={unVerifyLoading}
       />
       <Text
+       allowFontScaling={false}
        style={{
         bottom: 10,
         color: Colors.black,
