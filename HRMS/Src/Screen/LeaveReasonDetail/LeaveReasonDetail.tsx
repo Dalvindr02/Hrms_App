@@ -108,7 +108,7 @@ export default function LeaveReasonDetail() {
       </Text>
 
       <Text allowFontScaling={false} style={Styles.paidText}>
-       {item?.days} days
+       {Number(item?.days).toFixed(0)} {item?.days > 1 ? 'days' : 'day'}
       </Text>
       <View style={Styles.btnView}>
        <View

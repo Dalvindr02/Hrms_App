@@ -68,8 +68,9 @@ export default function BottomRoutes() {
         ]}>
         <Image
          style={{
-          width: moderateScale(24),
-          height: moderateScale(24),
+          width: focused ? moderateScale(30) : moderateScale(24),
+          height: focused ? moderateScale(30) : moderateScale(24),
+          bottom: focused ? 2 : 0,
           tintColor: focused ? Colors.white : Colors.gray
          }}
          source={HOMETAB}
@@ -90,8 +91,8 @@ export default function BottomRoutes() {
         ]}>
         <Image
          style={{
-          width: moderateScale(24),
-          height: moderateScale(24),
+          width: focused ? moderateScale(30) : moderateScale(24),
+          height: focused ? moderateScale(30) : moderateScale(24),
           tintColor: focused ? Colors.white : Colors.gray
          }}
          source={CALENDAR}
@@ -120,8 +121,8 @@ export default function BottomRoutes() {
         }}>
         <Image
          style={{
-          width: moderateScale(22),
-          height: moderateScale(22),
+          width: focused ? moderateScale(28) : moderateScale(24),
+          height: focused ? moderateScale(28) : moderateScale(24),
           top: 1,
           tintColor: focused ? Colors.white : Colors.gray
          }}
@@ -149,8 +150,8 @@ export default function BottomRoutes() {
         ]}>
         <Image
          style={{
-          width: moderateScale(24),
-          height: moderateScale(24),
+          width: focused ? moderateScale(30) : moderateScale(24),
+          height: focused ? moderateScale(30) : moderateScale(24),
           tintColor: focused ? Colors.white : Colors.gray
          }}
          source={LEAVE_TAB}
@@ -165,15 +166,12 @@ export default function BottomRoutes() {
      component={profileTab}
      options={{
       tabBarIcon: ({ focused }) => (
-       <View
-        style={[
-         styles.iconStyle
-         //  { backgroundColor: focused ? 'gray' : 'none' }
-        ]}>
+       <View style={[styles.iconStyle]}>
         <Image
          style={{
-          width: moderateScale(21),
-          height: moderateScale(21),
+          width: focused ? moderateScale(26) : moderateScale(22),
+          height: focused ? moderateScale(26) : moderateScale(22),
+          bottom: focused ? 2 : 0,
           tintColor: focused ? Colors.white : Colors.gray
          }}
          source={PROFILE_TAB}

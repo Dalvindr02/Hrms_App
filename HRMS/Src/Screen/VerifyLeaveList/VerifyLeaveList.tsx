@@ -125,7 +125,7 @@ export default function VerifyLeaveList() {
        {moment(item?.date_from).format('ddd D MMMM YYYY')}
       </Text>
       <Text allowFontScaling={false} style={Styles.paidText}>
-       {item?.days} days
+       {Number(item?.days).toFixed(0)} {item?.days > 1 ? 'days' : 'day'}
       </Text>
       <View style={Styles.btnView}>
        <View style={Styles.approveBtn}>
