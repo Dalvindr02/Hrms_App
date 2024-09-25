@@ -173,6 +173,10 @@ export default function ViewLeave(props: any) {
         />
        )}
       </View>
+      <View style={[Styles.textView, { top: 20, marginTop: '1%' }]}>
+       <Text style={[Styles.dateText]}>Leave Type</Text>
+       <Text style={[Styles.dateText]}>Total Days</Text>
+      </View>
       <View style={Styles.dateMainView}>
        <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
@@ -188,12 +192,8 @@ export default function ViewLeave(props: any) {
        </TouchableOpacity>
       </View>
       <View style={Styles.textView}>
-       <Text style={[Styles.dateText, { right: moderateScale(24) }]}>
-        Date From
-       </Text>
-       <Text style={[Styles.dateText, { left: moderateScale(5) }]}>
-        Date To
-       </Text>
+       <Text style={[Styles.dateText]}>Date From</Text>
+       <Text style={[Styles.dateText]}>Date To</Text>
       </View>
       <View style={Styles.dateMainView}>
        <View style={Styles.startDateBtn}>
@@ -211,12 +211,8 @@ export default function ViewLeave(props: any) {
       </View>
       <View>
        <View style={Styles.textView}>
-        <Text style={[Styles.dateText, { right: moderateScale(24) }]}>
-         Start Time
-        </Text>
-        <Text style={[Styles.dateText, { left: moderateScale(9) }]}>
-         End Time
-        </Text>
+        <Text style={[Styles.dateText]}>Start Time</Text>
+        <Text style={[Styles.dateText]}>End Time</Text>
        </View>
        <View style={Styles.dateMainView}>
         <View style={Styles.startDateBtn}>
@@ -232,12 +228,8 @@ export default function ViewLeave(props: any) {
         </View>
        </View>
        <View style={[Styles.textView, { top: 20, marginTop: '1%' }]}>
-        <Text style={[Styles.dateText, { right: moderateScale(15) }]}>
-         Total Time
-        </Text>
-        <Text style={[Styles.dateText, { left: moderateScale(25) }]}>
-         Applied Date
-        </Text>
+        <Text style={[Styles.dateText]}>Total Time</Text>
+        <Text style={[Styles.dateText]}>Applied Date</Text>
        </View>
        <View style={[Styles.dateMainView, { marginTop: '5%' }]}>
         <View style={[Styles.totalBtn]}>

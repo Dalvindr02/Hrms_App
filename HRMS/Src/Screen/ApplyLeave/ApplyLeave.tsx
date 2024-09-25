@@ -219,7 +219,7 @@ export default function ApplyLeave() {
  return (
   <SafeAreaView style={Styles.container}>
    <View style={Styles.container}>
-    <TopHeader heading={'Leave13'} />
+    <TopHeader heading={'Leave'} />
     {loading == true ? <Loader /> : null}
     <View style={Styles.listContainer}>
      {leaveArr?.length > 0 ? (

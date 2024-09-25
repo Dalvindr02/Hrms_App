@@ -25,9 +25,11 @@ export default StyleSheet.create({
  },
  textView: {
   top: moderateScale(22),
-  width: '80%',
-  justifyContent: 'space-around',
-  flexDirection: 'row'
+  width: '90%',
+  justifyContent: 'space-between',
+  flexDirection: 'row',
+  alignSelf: 'center',
+  padding: 2
  },
  btnView: {
   width: '97%',
@@ -203,7 +205,7 @@ export default StyleSheet.create({
   borderWidth: 1,
   borderColor: Colors.red,
   borderRadius: 25,
-  marginTop: '7%'
+  marginTop: '5%'
  },
  applyText: {
   color: Colors.white,

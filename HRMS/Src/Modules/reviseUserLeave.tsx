@@ -26,6 +26,7 @@ interface MyResponse {
 export const reviseUserLeave = createAsyncThunk(
  'reviseUserLeave',
  async (id) => {
+  console.warn('revuse api id', id);
   let token = await AsyncStorage.getItem('token');
   let userId = await AsyncStorage.getItem('userId');
   console.warn('token in redux', token);
@@ -48,19 +49,19 @@ export const reviseUserLeave = createAsyncThunk(
 // Define the user slice
 export const reviseUserLeaveReducer = createSlice({
  name: 'reviseUserLeave',
- initialState: { data: null, loading: false, error: null },
+ initialState: { data: null, reviseLoading: false, error: null },
  reducers: {},
  extraReducers: (builder) => {
   builder
    .addCase(reviseUserLeave.pending, (state) => {
-    state.loading = true;
+    state.reviseLoading = true;
    })
    .addCase(reviseUserLeave.fulfilled, (state, action) => {
-    state.loading = false;
+    state.reviseLoading = false;
     state.data = action.payload;
    })
    .addCase(reviseUserLeave.rejected, (state, action) => {
-    state.loading = false;
+    state.reviseLoading = false;
     // state.error = action.error.message;
    });
  }

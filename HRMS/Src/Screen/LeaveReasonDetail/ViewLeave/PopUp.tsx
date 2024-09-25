@@ -7,11 +7,12 @@ import {
  Pressable,
  View,
  Image,
- TextInput
+ TextInput,
+ TouchableOpacity
 } from 'react-native';
 import FontFamily from '../../../Constants/FontFamily';
 import { moderateScale } from 'react-native-size-matters';
-import { APP_LOGO } from '../../../Constants/Icons';
+import { APP_LOGO, FILE_ICON } from '../../../Constants/Icons';
 import Colors from '../../../Constants/Colors';
 import {
  responsiveScreenHeight,
@@ -31,9 +32,25 @@ const PopUp = (props: any) => {
         placeholderTextColor={Colors.black}
         multiline={true}
         onChangeText={props.onChangeText}
-        style={styles.reasonInput}
+        style={[
+         styles.reasonInput,
+         { marginTop: props?.isFile == true ? '3%' : '16%' }
+        ]}
        />
       </View>
+      {props?.isFile == true ? (
+       <TouchableOpacity onPress={props?.selectFile} style={[styles.totalBtn]}>
+        <Image
+         style={{ width: moderateScale(25), height: moderateScale(25) }}
+         source={FILE_ICON}
+        />
+        <Text
+         allowFontScaling={false}
+         style={[styles.totalText, { fontSize: 14, right: moderateScale(12) }]}>
+         Add Document
+        </Text>
+       </TouchableOpacity>
+      ) : null}
       <View>{props?.loading == true ? <Loader /> : null}</View>
 
       <View
@@ -118,6 +135,22 @@ const styles = StyleSheet.create({
   shadowRadius: 4,
   elevation: 5
  },
+ totalBtn: {
+  width: moderateScale(220),
+  borderColor: Colors.gray,
+  borderWidth: 1,
+  justifyContent: 'space-around',
+  flexDirection: 'row',
+  alignItems: 'center',
+  height: moderateScale(40),
+  borderRadius: 7,
+  marginTop: '5%'
+ },
+ totalText: {
+  color: Colors.black,
+  fontSize: 16,
+  fontFamily: FontFamily.poppinRegular
+ },
  button: {
   borderRadius: 20,
   padding: 10,
@@ -141,7 +174,7 @@ const styles = StyleSheet.create({
   borderRadius: 7,
   borderWidth: 1,
   borderColor: Colors.gray,
-  marginTop: '17%'
+  marginTop: '11%'
  },
  reasonInput: {
   width: moderateScale(220),
@@ -151,7 +184,7 @@ const styles = StyleSheet.create({
   padding: 1,
   color: Colors.black,
   paddingLeft: 15,
-  marginTop: '3%',
+  marginTop: '15%',
   backgroundColor: Colors.white,
   alignSelf: 'center'
  },

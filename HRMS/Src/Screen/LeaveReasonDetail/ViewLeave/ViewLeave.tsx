@@ -21,19 +21,25 @@ import { cancelUserLeave } from '../../../Modules/cancelUserLeave';
 import PopUp from './PopUp';
 import { showToast } from '../../../Component/ShowMessages';
 import Loader from '../../../Component/Loader';
+import { reviseUserLeave } from '../../../Modules/reviseUserLeave';
 import { submitUserLeave } from '../../../Modules/submitUserLeave';
 import FontFamily from '../../../Constants/FontFamily';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import { getLeaveList } from '../../../Modules/getLeaveList';
+import DocumentPicker from 'react-native-document-picker';
 export default function ViewLeave(props: any) {
  const [toggleValue, setToggleValue] = useState(0);
  const leaveData = props?.route?.params?.item;
  console.warn(leaveData);
  const [modalVisible, setModalVisible] = useState(false);
+ const [reviseVisible, setreviseVisible] = useState(false);
  const [reason, setReason] = useState('');
+ const [reviseReason, setreviseReason] = useState('');
+ const [fileUrl, setFileUrl] = useState('');
+
  const dispatch = useDispatch();
  const { loading } = useSelector((state: any) => state.cancelUserLeave);
- const { submitLoading } = useSelector((state: any) => state.submitUserLeave);
+ const { reviseLoading } = useSelector((state: any) => state.reviseUserLeave);
  const currentDate = moment().format('YYYY-MM-DD');
  const navigation = useNavigation();
  useFocusEffect(
@@ -97,28 +103,61 @@ export default function ViewLeave(props: any) {
    }
   );
  };
- const submitLeave = () => {
-  let data = {
-   id: leaveData?.id
-  };
-  dispatch<any>(submitUserLeave(data)).then(
+ const reviseLeave = () => {
+  //@ts-ignore
+  dispatch<any>(reviseUserLeave(leaveData?.id)).then(
    (response: {
     payload: {
      data: { status: boolean; message: string };
      message: string;
+     status: boolean;
     };
    }) => {
-    console.warn('res login api', response?.payload?.data?.status);
-    console.warn(' api message', response?.payload?.message);
-    console.warn('api data', response?.payload?.data);
-
-    if (response.payload?.data.status == true) {
+    // console.warn('res revise api', response?.payload?.data?.status);
+    // console.warn(' api message', response?.payload?.message);
+    console.warn('api data 123 revise', response?.payload);
+    if (response.payload?.status == true) {
+     showToast(response.payload?.message);
+     DeviceEventEmitter.emit('cancelLeave', {
+      Signal: true
+     });
+     navigation.goBack();
+    } else if (response.payload?.status == false) {
+     showToast(
+      response.payload?.message
+       ? response.payload?.message
+       : 'Network error ,please try again later'
+     );
+    } else {
+     showToast(
+      response.payload?.message
+       ? response.payload?.message
+       : 'Network error ,please try again later'
+     );
+    }
+   }
+  );
+ };
+ const submitLeave = () => {
+  //@ts-ignore
+  dispatch<any>(submitUserLeave(leaveData?.id)).then(
+   (response: {
+    payload: {
+     data: { status: boolean; message: string };
+     message: string;
+     status: boolean;
+    };
+   }) => {
+    // console.warn('res revise api', response?.payload?.data?.status);
+    // console.warn(' api message', response?.payload?.message);
+    console.warn('api data 123 revise', response?.payload);
+    if (response.payload?.data?.status == true) {
      showToast(response.payload?.data?.message);
      DeviceEventEmitter.emit('cancelLeave', {
       Signal: true
      });
      navigation.goBack();
-    } else if (response.payload?.data.status == false) {
+    } else if (response.payload?.data?.status == false) {
      showToast(
       response.payload?.data?.message
        ? response.payload?.data?.message
@@ -134,10 +173,35 @@ export default function ViewLeave(props: any) {
    }
   );
  };
+ const selectOneFile = async () => {
+  //Opening Document Picker for selection of one file
+  try {
+   const res = await DocumentPicker.pick({
+    type: [DocumentPicker.types.allFiles]
+   });
+   //Printing the log realted to the file
+   console.warn('res : ' + JSON.stringify(res));
+   const url = res[0].uri;
+   console.warn('URI', url);
+   setFileUrl(url);
+   //  SetSongName(res[0].name);
+   console.warn('Type : ' + res[0].type);
+  } catch (err) {
+   //Handling any exception (If any)
+   if (DocumentPicker.isCancel(err)) {
+    //If user canceled the document selection
+    showToast('Document Selection Cancel');
+   } else {
+    //For Unknown Error
+    showToast('Unknown Error: ' + JSON.stringify(err));
+    throw err;
+   }
+  }
+ };
  return (
   <SafeAreaView style={Styles.container}>
    <TopHeader heading={'Application'} />
-   {submitLoading == true ? <Loader /> : null}
+   {reviseLoading == true ? <Loader /> : null}
    <View style={Styles.container}>
     {/* <Text style={Styles.headingText}>{leaveType}</Text> */}
     <View style={Styles.mainView}>
@@ -152,6 +216,10 @@ export default function ViewLeave(props: any) {
          source={{ uri: leaveData?.photo }}
         />
        )}
+      </View>
+      <View style={[Styles.textView, { top: 20, marginTop: '1%' }]}>
+       <Text style={[Styles.dateText]}>Leave Type</Text>
+       <Text style={[Styles.dateText]}>Total Days</Text>
       </View>
       <View style={Styles.dateMainView}>
        <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
@@ -168,12 +236,8 @@ export default function ViewLeave(props: any) {
        </TouchableOpacity>
       </View>
       <View style={Styles.textView}>
-       <Text style={[Styles.dateText, { right: moderateScale(24) }]}>
-        Date From
-       </Text>
-       <Text style={[Styles.dateText, { left: moderateScale(5) }]}>
-        Date To
-       </Text>
+       <Text style={[Styles.dateText]}>Date From</Text>
+       <Text style={[Styles.dateText]}>Date To</Text>
       </View>
       <View style={Styles.dateMainView}>
        <View style={Styles.startDateBtn}>
@@ -191,12 +255,10 @@ export default function ViewLeave(props: any) {
       </View>
       <View>
        <View style={Styles.textView}>
-        <Text style={[Styles.dateText, { right: moderateScale(24) }]}>
-         Start Time
-        </Text>
-        <Text style={[Styles.dateText, { left: moderateScale(9) }]}>
-         End Time
-        </Text>
+        <Text style={[Styles.dateText]}>Start Time</Text>
+        <View style={{ alignSelf: 'flex-end' }}>
+         <Text style={[Styles.dateText]}>End Time</Text>
+        </View>
        </View>
        <View style={Styles.dateMainView}>
         <View style={Styles.startDateBtn}>
@@ -211,25 +273,33 @@ export default function ViewLeave(props: any) {
          </Text>
         </View>
        </View>
-       <Text
-        allowFontScaling={false}
-        style={{
-         bottom: 10,
-         color: Colors.black,
-         fontFamily: FontFamily.firaRegular,
-         fontSize: 15,
-         marginLeft: '6%',
-         top: '3%',
-         marginTop: '3%'
-        }}>
-        Time
-       </Text>
-       <View style={[Styles.totalBtn, { marginTop: '3%', marginLeft: '4%' }]}>
+
+       {/* <View style={[Styles.totalBtn, { marginTop: '3%', marginLeft: '4%' }]}>
         <Text
          allowFontScaling={false}
          style={[Styles.totalText, { fontSize: 11 }]}>
          Total:- {leaveData?.time_hours}
         </Text>
+       </View> */}
+       <View style={[Styles.textView, { top: 20, marginTop: '1%' }]}>
+        <Text style={[Styles.dateText]}>Total Time</Text>
+        <Text style={[Styles.dateText]}>Applied Date</Text>
+       </View>
+       <View style={[Styles.dateMainView, { marginTop: '5%' }]}>
+        <View style={[Styles.totalBtn]}>
+         <Text
+          allowFontScaling={false}
+          style={[Styles.totalText, { fontSize: 11 }]}>
+          Total:- {leaveData?.time_hours ? leaveData?.time_hours : 'Time'}
+         </Text>
+        </View>
+        <View style={[Styles.totalBtn]}>
+         <Text
+          allowFontScaling={false}
+          style={[Styles.totalText, { fontSize: 11 }]}>
+          {moment(leaveData?.created_at).format('YYYY-MM-DD')}
+         </Text>
+        </View>
        </View>
       </View>
       <Text
@@ -240,7 +310,7 @@ export default function ViewLeave(props: any) {
         fontFamily: FontFamily.firaRegular,
         fontSize: 15,
         marginLeft: '6%',
-        top: '3%',
+        top: '2%',
         marginTop: '2%'
        }}>
        Reason
@@ -264,8 +334,18 @@ export default function ViewLeave(props: any) {
        reason={reason}
        loading={loading}
       />
+      <PopUp
+       visible={reviseVisible}
+       isFile={true}
+       selectFile={() => selectOneFile()}
+       closeModal={() => reviseLeave()}
+       cancelModal={() => setreviseVisible(!reviseVisible)}
+       onChangeText={(text: any) => setreviseReason(text)}
+       reason={reviseReason}
+       loading={reviseLoading}
+      />
       <View style={Styles.btnMainView}>
-       {leaveData?.verified_status == 1 && leaveData?.applied == 0 ? (
+       {leaveData?.verified_status == 4 && leaveData?.status == 4 ? (
         <View style={Styles.btnMainView}>
          <TouchableOpacity
           onPress={() => submitLeave()}
@@ -281,11 +361,26 @@ export default function ViewLeave(props: any) {
        ) : null}
        {leaveData?.verified_status == 4 ||
        leaveData?.status == 4 ? null : currentDate >
-         moment(leaveData?.date_to).format('YYYY-MM-DD') ? null : (
+         moment(leaveData?.date_to).format(
+          'YYYY-MM-DD'
+         ) ? null : leaveData?.verified_status == 2 ? (
+        <View style={Styles.btnMainView}>
+         <TouchableOpacity
+          onPress={() => reviseLeave()}
+          style={[
+           Styles.applyBtn,
+           { backgroundColor: Colors.btnGreen, borderWidth: 0 }
+          ]}>
+          <Text allowFontScaling={false} style={Styles.applyText}>
+           Revise
+          </Text>
+         </TouchableOpacity>
+        </View>
+       ) : (
         <View style={Styles.btnMainView}>
          <TouchableOpacity
           onPress={() => setModalVisible(true)}
-          style={Styles.applyBtn}>
+          style={[Styles.applyBtn, { marginTop: 0 }]}>
           <Text allowFontScaling={false} style={Styles.applyText}>
            Cancel
           </Text>
@@ -293,25 +388,11 @@ export default function ViewLeave(props: any) {
         </View>
        )}
       </View>
-      {/* {leaveData?.applied == 1 && (
-       <View style={Styles.btnMainView}>
-        <TouchableOpacity
-         onPress={() => submitLeave()}
-         style={[
-          Styles.applyBtn,
-          { backgroundColor: Colors.btnGreen, borderWidth: 0 }
-         ]}>
-         <Text allowFontScaling={false} style={Styles.applyText}>
-          Submit
-         </Text>
-        </TouchableOpacity>
-       </View>
-      )} */}
+
       <View style={{ height: moderateScale(30) }} />
      </ScrollView>
     </View>
    </View>
-   {/* <View style={{ height: moderateScale(50) }} /> */}
   </SafeAreaView>
  );
 }
