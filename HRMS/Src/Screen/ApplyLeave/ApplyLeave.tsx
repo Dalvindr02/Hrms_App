@@ -24,7 +24,7 @@ export default function ApplyLeave() {
  const { loading } = useSelector((state: any) => state.getApplyLeaveList);
  const getUserLeaves = () => {
   dispatch<any>(getApplyLeaveList()).then((response: any) => {
-   console.warn('apply list data', response?.payload?.leave_type);
+   console.warn('apply list data', response?.payload?.data?.leave_type);
 
    const colors = [
     { color: Colors.darkYellow, bar: 89 },

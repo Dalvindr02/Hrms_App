@@ -26,6 +26,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import DocumentPicker from 'react-native-document-picker';
 import Loader from '../../../Component/Loader';
 import FontFamily from '../../../Constants/FontFamily';
+import { getApplyLeaveList } from '../../../Modules/getApplyLeaveList';
 export default function PlannedLeave(props: any) {
  const userData = useAppSelector((state) => state.dataStore.user);
  const [reason, setReason] = useState('');
@@ -57,6 +58,7 @@ export default function PlannedLeave(props: any) {
  );
  const [typeValue, settypeValue] = useState('');
  const [halfValue, sethalfValue] = useState<any>(null);
+ const [leaveFocus, setleaveFocus] = useState(false);
 
  const [dayDifference, setdayDifference] = useState<any>('');
 
@@ -81,20 +83,27 @@ export default function PlannedLeave(props: any) {
  const [leaveId, setleaveId] = useState(leaveData?.id);
  const [leaveValue, setleaveValue] = useState<any>(null);
  const [userLeaveType, SetuserLeaveType] = useState(leaveData?.leave_type);
- const getDropDownData = () => {
-  const leaveTypes = props?.route?.params?.data?.map((item?: any) => {
-   return {
-    label: item?.leave_type,
-    value: item?.id
-   };
+ const [leaveArr, setleaveArr] = useState([]);
+
+ const getUserLeaveTypes = () => {
+  //@ts-ignore
+  dispatch<any>(getApplyLeaveList()).then((response: any) => {
+   console.warn('apply list data', response?.payload?.data?.leave_type);
+   setleaveArr(response?.payload?.data?.leave_type);
+   const leaveTypes = response?.payload?.data?.leave_type.map((item?: any) => {
+    return {
+     label: item?.leave_type,
+     value: item?.id
+    };
+   });
+   console.warn('picker 123 jg ', leaveTypes);
+   setLeavesType(leaveTypes);
+   return leaveTypes;
   });
-  console.warn('picker 123 jg ', leaveTypes);
-  setLeavesType(leaveTypes);
-  return leaveTypes;
  };
  useEffect(() => {
-  getDropDownData();
- }, [leavTypes == '']);
+  getUserLeaveTypes();
+ }, []);
  const selectOneFile = async () => {
   //Opening Document Picker for selection of one file
   try {
@@ -288,7 +297,7 @@ export default function PlannedLeave(props: any) {
     console.warn('res applyLeave api', response?.payload?.data);
     if (response.payload?.data.status == true) {
      showToast(response?.payload?.data?.message);
-     navigation.goBack();
+     navigation?.navigate('LeaveReasonDetail');
      //   saveData(response.payload?.data);
     } else if (response.payload?.data.status == false) {
      showToast(
@@ -315,12 +324,12 @@ export default function PlannedLeave(props: any) {
     <View style={Styles.mainView}>
      <ScrollView showsVerticalScrollIndicator={false}>
       <View style={Styles.dateMainView}>
-       <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
+       {/* <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
          {leaveData?.leave_type}
         </Text>
-       </TouchableOpacity>
-       {/* <Dropdown
+       </TouchableOpacity> */}
+       <Dropdown
         showsVerticalScrollIndicator={false}
         style={[Styles.dropdown, { marginTop: 1, marginLeft: '1%' }]}
         placeholderStyle={[Styles.placeholderStyle, { fontSize: 14 }]}
@@ -331,45 +340,47 @@ export default function PlannedLeave(props: any) {
         maxHeight={300}
         labelField="label"
         valueField="value"
-        placeholder={!isFocus ? 'Planned Leave' : '...'}
+        placeholder={!leaveFocus ? 'Planned Leave' : '...'}
         value={leaveValue}
-        onFocus={() => setIshalfFocus(true)}
-        onBlur={() => setIshalfFocus(false)}
+        onFocus={() => setleaveFocus(true)}
+        onBlur={() => setleaveFocus(false)}
         onChange={(item) => {
          SetuserLeaveType(item?.label);
          console.warn('kl', item);
          setleaveId(item.value);
-         const filteredData = props?.route?.params?.data?.filter(
+         const filteredData = leaveArr?.filter(
           (el: { id: number; label: string }) => el?.id == item?.value
          );
          console.warn('filtered data', filteredData);
-         item?.label == 'Maternity Leave'
-          ? navigation?.navigate('MaternityLeave', {
-             item: filteredData[0]
-            })
-          : item?.label == 'Emergency Leave'
-          ? navigation?.navigate('EmergencyLeave', {
-             item: filteredData[0]
-            })
-          : item?.label == 'Casual Leave'
-          ? navigation?.navigate('CasualLeave', {
-             item: filteredData[0]
-            })
-          : item?.label == 'Planned Leave'
-          ? navigation.navigate('PlannedLeave', {
-             item: filteredData[0]
-            })
-          : item?.label == 'Sick Leave'
-          ? navigation?.navigate('SickLeave', {
-             item: filteredData[0]
-            })
-          : item?.label == 'Short Day Leave'
-          ? navigation?.navigate('ShortDayLeave', {
-             item: filteredData[0]
-            })
-          : null;
+         if (item?.label == 'Maternity Leave') {
+          navigation?.navigate('MaternityLeave', {
+           item: filteredData[0]
+          });
+         } else if (item?.label == 'Emergency Leave') {
+          navigation?.navigate('EmergencyLeave', {
+           item: filteredData[0]
+          });
+         } else if (item?.label == 'Casual Leave') {
+          navigation?.navigate('CasualLeave', {
+           item: filteredData[0]
+          });
+         } else if (item?.label == 'Planned Leave') {
+          navigation?.navigate('PlannedLeave', {
+           item: filteredData[0]
+          });
+         } else if (item?.label == 'Sick Leave') {
+          navigation?.navigate('SickLeave', {
+           item: filteredData[0]
+          });
+         } else if (item?.label == 'Short Day Leave') {
+          navigation?.navigate('ShortDayLeave', {
+           item: filteredData[0]
+          });
+         } else {
+          console.warn('123');
+         }
         }}
-       /> */}
+       />
        {leaveData?.leave_type == 'Planned Leave' && (
         <View>
          <TouchableOpacity disabled={true} style={Styles.startDateBtn}>

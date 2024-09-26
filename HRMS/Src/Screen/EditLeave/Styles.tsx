@@ -2,10 +2,7 @@ import { StyleSheet } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../../Constants/Colors';
 import FontFamily from '../../Constants/FontFamily';
-import {
- responsiveScreenHeight,
- responsiveScreenWidth
-} from 'react-native-responsive-dimensions';
+import { responsiveScreenHeight } from 'react-native-responsive-dimensions';
 
 export default StyleSheet.create({
  container: {
@@ -19,20 +16,12 @@ export default StyleSheet.create({
   padding: 7,
   borderRadius: 8,
   alignSelf: 'center',
-  marginTop: '3%',
+  marginTop: '4%',
   shadowColor: '#000',
   shadowOffset: { width: 0, height: 1 },
   shadowOpacity: 0.1,
   shadowRadius: 2,
   elevation: 1
- },
- textView: {
-  top: moderateScale(26),
-  width: '90%',
-  justifyContent: 'space-between',
-  flexDirection: 'row',
-  alignSelf: 'center',
-  padding: 2
  },
  btnView: {
   width: '97%',
@@ -41,7 +30,11 @@ export default StyleSheet.create({
   flexDirection: 'row',
   justifyContent: 'space-around',
   marginTop: '4%',
-
+  //   shadowColor: '#000',
+  //   shadowOffset: { width: 0, height: 1 },
+  //   shadowOpacity: 0.1,
+  //   shadowRadius: 2,
+  //   elevation: 1,
   borderRadius: 23
  },
  leaveBtn: {
@@ -63,42 +56,6 @@ export default StyleSheet.create({
   justifyContent: 'space-between',
   padding: 7,
   marginTop: '6%'
- },
- profileView: {
-  width: moderateScale(130),
-  height: moderateScale(130),
-  justifyContent: 'center',
-  alignItems: 'center',
-  backgroundColor: Colors.white,
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 1 },
-  shadowOpacity: 0.2,
-  shadowRadius: 2,
-  elevation: 1,
-  alignSelf: 'center',
-  marginTop: '6%',
-  borderRadius: 100
- },
- editMainView: {
-  position: 'absolute',
-  right: responsiveScreenWidth(18),
-  top: 5
- },
- editBtn: {
-  position: 'absolute',
-  flexDirection: 'row',
-  justifyContent: 'space-evenly',
-  alignItems: 'center',
-  width: moderateScale(80),
-  padding: 2
-  //  borderWidth: 1,
-  //  borderColor: Colors.darkOrange,
-  //  borderRadius: 6
- },
- userView: {
-  width: moderateScale(130),
-  height: moderateScale(130),
-  borderRadius: 70
  },
  startDateBtn: {
   width: moderateScale(140),
@@ -169,11 +126,10 @@ export default StyleSheet.create({
  },
  reasonInput: {
   width: moderateScale(300),
-  height: moderateScale(70),
+  height: moderateScale(100),
   fontFamily: FontFamily.poppinRegular,
   textAlignVertical: 'top',
-  padding: 3,
-  color: Colors.black,
+  padding: 1,
   paddingLeft: 15,
   marginTop: '3%',
   backgroundColor: Colors.white,
@@ -215,20 +171,19 @@ export default StyleSheet.create({
   fontSize: 15
  },
  applyBtn: {
-  padding: moderateScale(8),
+  padding: moderateScale(12),
   justifyContent: 'center',
   alignItems: 'center',
   alignSelf: 'center',
-  width: moderateScale(120),
-  backgroundColor: Colors.green,
+  width: moderateScale(140),
+  backgroundColor: Colors.btnGreen,
   borderRadius: 25,
-  marginTop: '6%'
+  marginTop: '7%'
  },
  applyText: {
   color: Colors.white,
   fontFamily: FontFamily.poppinRegular,
-  fontSize: 15,
-  top: 1
+  fontSize: 15
  },
  sickText: {
   fontSize: 17,
@@ -250,5 +205,45 @@ export default StyleSheet.create({
   alignItems: 'center',
   justifyContent: 'space-around',
   width: '100%'
+ },
+ dropdown: {
+  height: moderateScale(42),
+  width: moderateScale(138),
+  borderColor: Colors.gray,
+  borderWidth: 0.5,
+  borderRadius: 8,
+  paddingHorizontal: 8
+ },
+ icon: {
+  marginRight: 5
+ },
+ label: {
+  position: 'absolute',
+  backgroundColor: 'white',
+  left: 22,
+  top: 8,
+  zIndex: 999,
+  paddingHorizontal: 8,
+  fontSize: 14
+ },
+ placeholderStyle: {
+  fontSize: 16,
+  color: Colors.black
+ },
+ selectedTextStyle: {
+  fontSize: 13,
+  fontFamily: FontFamily.firaRegular,
+  color: Colors.black
+ },
+ iconStyle: {
+  width: moderateScale(25),
+  height: moderateScale(25),
+  color: Colors.black,
+  right: 7
+ },
+ inputSearchStyle: {
+  height: 40,
+  fontSize: 16,
+  color: Colors.black
  }
 });

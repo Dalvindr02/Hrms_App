@@ -25,6 +25,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import DocumentPicker from 'react-native-document-picker';
 import Loader from '../../../Component/Loader';
 import FontFamily from '../../../Constants/FontFamily';
+import { getApplyLeaveList } from '../../../Modules/getApplyLeaveList';
 export default function CasualLeave(props: any) {
  const userData = useAppSelector((state) => state.dataStore.user);
  const [reason, setReason] = useState('');
@@ -32,7 +33,9 @@ export default function CasualLeave(props: any) {
  const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
  const [isEndDatePicker, setisEndDatePicker] = useState(false);
  const [endTime, setEndTime] = useState('');
- console.warn('param from dropdown', props?.route?.params?.item);
+ // console.warn('param from dropdown', props?.route?.params?.item);
+ console.warn('param from dropdown', props?.route?.params?.data);
+
  const leaveData = props?.route?.params?.item;
  const [isStartTimeOpen, setStartTimeOpen] = useState(false);
  const [isEndTimeOpen, setEndTimeOpen] = useState(false);
@@ -60,6 +63,8 @@ export default function CasualLeave(props: any) {
   { label: '2nd Half', value: 2 },
   { label: 'Full Day', value: 3 }
  ];
+ const [leaveFocus, setleaveFocus] = useState(false);
+
  const [value, setValue] = useState<any>(null);
  const [timeValue, settimeValue] = useState<any>(
   leaveData?.leave_type == 'Casual Leave' ? 'Days' : ''
@@ -86,20 +91,27 @@ export default function CasualLeave(props: any) {
  const [isFocus, setIsFocus] = useState(false);
  const [ishalfFocus, setIshalfFocus] = useState(false);
  const navigation = useNavigation<any>();
- const getDropDownData = () => {
-  const leaveTypes = props?.route?.params?.data?.map((item?: any) => {
-   return {
-    label: item?.leave_type,
-    value: item?.id
-   };
+
+ const [leaveArr, setleaveArr] = useState([]);
+ const getUserLeaveTypes = () => {
+  //@ts-ignore
+  dispatch<any>(getApplyLeaveList()).then((response: any) => {
+   console.warn('apply list data', response?.payload?.data?.leave_type);
+   setleaveArr(response?.payload?.data?.leave_type);
+   const leaveTypes = response?.payload?.data?.leave_type.map((item?: any) => {
+    return {
+     label: item?.leave_type,
+     value: item?.id
+    };
+   });
+   console.warn('picker 123 jg ', leaveTypes);
+   setLeavesType(leaveTypes);
+   return leaveTypes;
   });
-  console.warn('picker 123 jg ', leaveTypes);
-  setLeavesType(leaveTypes);
-  return leaveTypes;
  };
  useEffect(() => {
-  getDropDownData();
- }, [leavTypes == '']);
+  getUserLeaveTypes();
+ }, []);
  const selectOneFile = async () => {
   //Opening Document Picker for selection of one file
   try {
@@ -120,7 +132,7 @@ export default function CasualLeave(props: any) {
     showToast('Document Selection Cancel');
    } else {
     //For Unknown Error
-    showToast('Unknown Error: ' + JSON.stringify(err));
+    showToast('Unknown Error ' + JSON.stringify(err));
     throw err;
    }
   }
@@ -146,7 +158,10 @@ export default function CasualLeave(props: any) {
  console.warn('leaveData', leaveData);
  const confirmStartTime = (time: any) => {
   const currentDate = moment().format('YYYY-MM-DD');
-  if (startDate > currentDate) {
+
+  if (leaveData?.leave_balance < 0) {
+   showToast('Your leave balance is occupied');
+  } else if (startDate > currentDate) {
    confirmFutureTime(time);
   } else {
    confirmOtherTime(time);
@@ -226,19 +241,23 @@ export default function CasualLeave(props: any) {
  };
 
  const handleConfirm = (date: any) => {
-  console.warn('A date has been picked: ', date);
-  //   let myDate = moment(date).format('YYYY-MM-DD');
-  const utcDate = moment.utc(date);
-  //   Get the local offset in minutes
-  const localOffset = moment().utcOffset();
-  //    Apply the local offset to the UTC date to get the local date
-  const localDate = utcDate.utcOffset(localOffset);
-  //    Format the local date as per your requirement (e.g., 'YYYY-MM-DD')`
-  const formattedLocalDate = localDate.format('YYYY-MM-DD');
-  //    Now `formattedLocalDate` contains the date converted to the local time zone
-  console.log('Local Date:', formattedLocalDate);
-  setstartDate(formattedLocalDate);
-  hideDatePicker();
+  if (leaveData?.leave_balance > 0) {
+   showToast('Your leave balance is occupied');
+  } else {
+   console.warn('A date has been picked: ', date);
+   //   let myDate = moment(date).format('YYYY-MM-DD');
+   const utcDate = moment.utc(date);
+   //   Get the local offset in minutes
+   const localOffset = moment().utcOffset();
+   //    Apply the local offset to the UTC date to get the local date
+   const localDate = utcDate.utcOffset(localOffset);
+   //    Format the local date as per your requirement (e.g., 'YYYY-MM-0DD')`
+   const formattedLocalDate = localDate.format('YYYY-MM-DD');
+   //    Now `formattedLocalDate` contains the date converted to the local time zone
+   console.log('Local Date:', formattedLocalDate);
+   setstartDate(formattedLocalDate);
+   hideDatePicker();
+  }
  };
 
  const showEndDatePicker = () => {
@@ -285,7 +304,7 @@ export default function CasualLeave(props: any) {
     console.warn('res applyLeave api', response?.payload?.data);
     if (response.payload?.data.status == true) {
      showToast(response?.payload?.data?.message);
-     navigation?.goBack();
+     navigation?.navigate('LeaveReasonDetail');
      //   saveData(response.payload?.data);
     } else if (response.payload?.data.status == false) {
      showToast(
@@ -305,19 +324,22 @@ export default function CasualLeave(props: any) {
  };
  return (
   <SafeAreaView style={Styles.container}>
-   <TopHeader heading={leaveData?.leave_type} />
+   <TopHeader
+    backPress={() => navigation?.navigate('LeaveReasonDetail')}
+    heading={leaveData?.leave_type}
+   />
    {loading == true ? <Loader /> : null}
    <View style={Styles.container}>
     {/* <Text style={Styles.headingText}>{leaveType}</Text> */}
     <View style={Styles.mainView}>
      <ScrollView showsVerticalScrollIndicator={false}>
       <View style={Styles.dateMainView}>
-       <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
+       {/* <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
          {leaveData?.leave_type}
         </Text>
-       </TouchableOpacity>
-       {/* <Dropdown
+       </TouchableOpacity> */}
+       <Dropdown
         showsVerticalScrollIndicator={false}
         style={[Styles.dropdown, { marginTop: 1, marginLeft: '1%' }]}
         placeholderStyle={[Styles.placeholderStyle, { fontSize: 14 }]}
@@ -328,45 +350,47 @@ export default function CasualLeave(props: any) {
         maxHeight={300}
         labelField="label"
         valueField="value"
-        placeholder={!isFocus ? 'Casual Leave' : '...'}
+        placeholder={!leaveFocus ? 'Casual Leave' : '...'}
         value={leaveValue}
-        onFocus={() => setIshalfFocus(true)}
-        onBlur={() => setIshalfFocus(false)}
+        onFocus={() => setleaveFocus(true)}
+        onBlur={() => setleaveFocus(false)}
         onChange={(item) => {
          SetuserLeaveType(item?.label);
          console.warn('kl', item);
          setleaveId(item.value);
-         const filteredData = props?.route?.params?.data?.filter(
+         const filteredData = leaveArr?.filter(
           (el: { id: number; label: string }) => el?.id == item?.value
          );
          console.warn('filtered data', filteredData);
-         item?.label == 'Maternity Leave'
-          ? navigation?.navigate('MaternityLeave', {
-             item: filteredData[0]
-            })
-          : item?.label == 'Emergency Leave'
-          ? navigation?.navigate('EmergencyLeave', {
-             item: filteredData[0]
-            })
-          : item?.label == 'Casual Leave'
-          ? navigation?.navigate('CasualLeave', {
-             item: filteredData[0]
-            })
-          : item?.label == 'Planned Leave'
-          ? navigation.navigate('PlannedLeave', {
-             item: filteredData[0]
-            })
-          : item?.label == 'Sick Leave'
-          ? navigation?.navigate('SickLeave', {
-             item: filteredData[0]
-            })
-          : item?.label == 'Short Day Leave'
-          ? navigation?.navigate('ShortDayLeave', {
-             item: filteredData[0]
-            })
-          : null;
+         if (item?.label == 'Maternity Leave') {
+          navigation?.navigate('MaternityLeave', {
+           item: filteredData[0]
+          });
+         } else if (item?.label == 'Emergency Leave') {
+          navigation?.navigate('EmergencyLeave', {
+           item: filteredData[0]
+          });
+         } else if (item?.label == 'Casual Leave') {
+          navigation?.navigate('CasualLeave', {
+           item: filteredData[0]
+          });
+         } else if (item?.label == 'Planned Leave') {
+          navigation?.navigate('PlannedLeave', {
+           item: filteredData[0]
+          });
+         } else if (item?.label == 'Sick Leave') {
+          navigation?.navigate('SickLeave', {
+           item: filteredData[0]
+          });
+         } else if (item?.label == 'Short Day Leave') {
+          navigation?.navigate('ShortDayLeave', {
+           item: filteredData[0]
+          });
+         } else {
+          console.warn('123');
+         }
         }}
-       /> */}
+       />
        {leaveData?.leave_type == 'Casual Leave' ? (
         <View>
          <TouchableOpacity disabled={true} style={Styles.startDateBtn}>

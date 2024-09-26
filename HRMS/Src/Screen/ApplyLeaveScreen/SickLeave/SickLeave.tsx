@@ -25,6 +25,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import DocumentPicker from 'react-native-document-picker';
 import Loader from '../../../Component/Loader';
 import FontFamily from '../../../Constants/FontFamily';
+import { getApplyLeaveList } from '../../../Modules/getApplyLeaveList';
 export default function SickLeave(props: any) {
  const userData = useAppSelector((state) => state.dataStore.user);
  const [reason, setReason] = useState('');
@@ -60,7 +61,6 @@ export default function SickLeave(props: any) {
  const [timeValue, settimeValue] = useState<any>('');
  const [typeValue, settypeValue] = useState('');
  const [halfValue, sethalfValue] = useState<any>(null);
-
  const [dayDifference, setdayDifference] = useState<any>('');
 
  useEffect(() => {
@@ -84,20 +84,28 @@ export default function SickLeave(props: any) {
  const [leaveId, setleaveId] = useState(leaveData?.id);
  const [leaveValue, setleaveValue] = useState<any>(null);
  const [userLeaveType, SetuserLeaveType] = useState(leaveData?.leave_type);
- const getDropDownData = () => {
-  const leaveTypes = props?.route?.params?.data?.map((item?: any) => {
-   return {
-    label: item?.leave_type,
-    value: item?.id
-   };
+ const [leaveFocus, setLeaveFocus] = useState(false);
+ const [leaveArr, setleaveArr] = useState([]);
+
+ const getUserLeaveTypes = () => {
+  //@ts-ignore
+  dispatch<any>(getApplyLeaveList()).then((response: any) => {
+   console.warn('apply list data', response?.payload?.data?.leave_type);
+   setleaveArr(response?.payload?.data?.leave_type);
+   const leaveTypes = response?.payload?.data?.leave_type.map((item?: any) => {
+    return {
+     label: item?.leave_type,
+     value: item?.id
+    };
+   });
+   console.warn('picker 123 jg ', leaveTypes);
+   setLeavesType(leaveTypes);
+   return leaveTypes;
   });
-  console.warn('picker 123 jg ', leaveTypes);
-  setLeavesType(leaveTypes);
-  return leaveTypes;
  };
  useEffect(() => {
-  getDropDownData();
- }, [leavTypes == '']);
+  getUserLeaveTypes();
+ }, []);
  const selectOneFile = async () => {
   //Opening Document Picker for selection of one file
   try {
@@ -359,7 +367,7 @@ export default function SickLeave(props: any) {
     console.warn('res applyLeave api', response?.payload?.data);
     if (response.payload?.data.status == true) {
      showToast(response?.payload?.data?.message);
-     navigation.goBack();
+     navigation?.navigate('LeaveReasonDetail');
      //   saveData(response.payload?.data);
     } else if (response.payload?.data.status == false) {
      showToast(
@@ -386,12 +394,12 @@ export default function SickLeave(props: any) {
     <View style={Styles.mainView}>
      <ScrollView showsVerticalScrollIndicator={false}>
       <View style={Styles.dateMainView}>
-       <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
+       {/* <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
          {leaveData?.leave_type}
         </Text>
-       </TouchableOpacity>
-       {/* <Dropdown
+       </TouchableOpacity> */}
+       <Dropdown
         showsVerticalScrollIndicator={false}
         style={[Styles.dropdown, { marginTop: 1, marginLeft: '1%' }]}
         placeholderStyle={[Styles.placeholderStyle, { fontSize: 14 }]}
@@ -402,15 +410,15 @@ export default function SickLeave(props: any) {
         maxHeight={300}
         labelField="label"
         valueField="value"
-        placeholder={!isFocus ? 'Planned Leave' : '...'}
+        placeholder={!leaveFocus ? 'Sick Leave' : '...'}
         value={leaveValue}
-        onFocus={() => setIshalfFocus(true)}
-        onBlur={() => setIshalfFocus(false)}
+        onFocus={() => setLeaveFocus(true)}
+        onBlur={() => setLeaveFocus(false)}
         onChange={(item) => {
          SetuserLeaveType(item?.label);
          console.warn('kl', item);
          setleaveId(item.value);
-         const filteredData = props?.route?.params?.data?.filter(
+         const filteredData = leaveArr?.filter(
           (el: { id: number; label: string }) => el?.id == item?.value
          );
          console.warn('filtered data', filteredData);
@@ -440,7 +448,7 @@ export default function SickLeave(props: any) {
             })
           : null;
         }}
-       /> */}
+       />
        <Dropdown
         style={[Styles.dropdown]}
         placeholderStyle={Styles.placeholderStyle}

@@ -29,7 +29,9 @@ export default function TopHeader(props: any) {
        size={25}
        color={Colors.black}
        style={{ left: 12 }}
-       onPress={() => navigation.goBack()}
+       onPress={() => {
+        navigation.goBack(), props?.backPress;
+       }}
       />
      </View>
     )}
