@@ -18,7 +18,6 @@ import Styles from './Styles';
 import moment from 'moment';
 import { showToast } from '../../Component/ShowMessages';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
-import { applyUserLeave } from '../../Modules/applyUserLeave';
 import { useDispatch, useSelector } from 'react-redux';
 import { useAppSelector } from '../../store';
 import { Dropdown } from 'react-native-element-dropdown';
@@ -27,19 +26,32 @@ import DocumentPicker from 'react-native-document-picker';
 import Loader from '../../Component/Loader';
 import FontFamily from '../../Constants/FontFamily';
 import { getApplyLeaveList } from '../../Modules/getApplyLeaveList';
+import Icon from 'react-native-vector-icons/FontAwesome5';
+import SelectDropdown from 'react-native-select-dropdown';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 export default function EditLeave(props: any) {
- const userData = useAppSelector((state) => state.dataStore.user);
- const [reason, setReason] = useState('');
- const [startTime, setStartTime] = useState('');
- const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
- const [isEndDatePicker, setisEndDatePicker] = useState(false);
- const [endTime, setEndTime] = useState('');
  console.warn(props?.route?.params?.item);
  const leaveData = props?.route?.params?.item;
+ const userData = useAppSelector((state) => state.dataStore.user);
+ const [reason, setReason] = useState(
+  leaveData?.reason ? leaveData?.reason : ''
+ );
+ const [startTime, setStartTime] = useState(
+  leaveData?.from_time ? leaveData?.from_time : ''
+ );
+ const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
+ const [isEndDatePicker, setisEndDatePicker] = useState(false);
+ const [endTime, setEndTime] = useState(
+  leaveData?.to_time ? leaveData?.to_time : ''
+ );
  const [isStartTimeOpen, setStartTimeOpen] = useState(false);
  const [isEndTimeOpen, setEndTimeOpen] = useState(false);
- const [startDate, setstartDate] = useState('');
- const [endDate, SetEndDate] = useState('');
+ const [startDate, setstartDate] = useState(
+  leaveData?.date_from ? leaveData?.date_from : ''
+ );
+ const [endDate, SetEndDate] = useState(
+  leaveData?.date_to ? leaveData?.date_to : ''
+ );
  const dispatch = useDispatch();
  const { loading } = useSelector((state: any) => state.applyUserLeave);
  const showStartTimePicker = () => {
@@ -50,42 +62,24 @@ export default function EditLeave(props: any) {
  };
 
  const data = [
-  { label: 'Days', value: 1 },
-  { label: 'Hours', value: 2 }
+  { title: 'Days', value: 1 },
+  { title: 'Hours', value: 2 }
  ];
  const halfData = [
-  { label: '1st Half', value: 1 },
-  { label: '2nd Half', value: 2 },
-  { label: 'Full Day', value: 3 }
+  { title: '1st Half', value: 1 },
+  { title: '2nd Half', value: 2 },
+  { title: 'Full Day', value: 3 }
  ];
  const [value, setValue] = useState<any>(null);
  const [timeValue, settimeValue] = useState<any>('');
  const [typeValue, settypeValue] = useState('');
  const [halfValue, sethalfValue] = useState<any>(null);
- const [dayDifference, setdayDifference] = useState<any>('');
+ const [dayDifference, setdayDifference] = useState<any>(
+  leaveData?.time_hours ? leaveData?.time_hours : ''
+ );
 
- useEffect(() => {
-  switch (halfValue) {
-   case 1:
-   case 2:
-    setdayDifference('0.5');
-    break;
-   case 3:
-    setdayDifference('1');
-    break;
-   default:
-    setdayDifference('');
-  }
- }, [halfValue]);
-
- const [isFocus, setIsFocus] = useState(false);
- const [ishalfFocus, setIshalfFocus] = useState(false);
  const navigation = useNavigation<any>();
  const [leavTypes, setLeavesType] = useState<any>([]);
- const [leaveId, setleaveId] = useState(leaveData?.id);
- const [leaveValue, setleaveValue] = useState<any>(null);
- const [userLeaveType, SetuserLeaveType] = useState(leaveData?.leave_type);
- const [leaveFocus, setleaveFocus] = useState(false);
  const [leaveArr, setleaveArr] = useState([]);
  const getUserLeaveTypes = () => {
   //@ts-ignore
@@ -94,9 +88,13 @@ export default function EditLeave(props: any) {
    setleaveArr(response?.payload?.data?.leave_type);
    const leaveTypes = response?.payload?.data?.leave_type.map((item?: any) => {
     return {
-     label: item?.leave_type,
+     title: item?.leave_type,
      value: item?.id
     };
+    // return {
+    //  label: item?.leave_type,
+    //  value: item?.id
+    // };
    });
    console.warn('picker 123 jg ', leaveTypes);
    setLeavesType(leaveTypes);
@@ -136,7 +134,7 @@ export default function EditLeave(props: any) {
    const onBackPress = () => {
     navigation.goBack();
     // Return true to stop default back navigation
-    // Return false to keep default back navigation
+    // Return false to keep default back navigations
     return true;
    };
 
@@ -149,7 +147,7 @@ export default function EditLeave(props: any) {
    };
   }, [])
  );
- console.warn('leaveData', leaveData);
+ console.warn('leaveData 123', leaveData);
  const confirmStartTime = (time: any) => {
   const curentDate = moment().format('YYYY-MM-DD');
 
@@ -206,35 +204,6 @@ export default function EditLeave(props: any) {
 
   if (startTime === '') {
    showToast('Select Start Time');
-  } else if (
-   leaveData?.leave_type == 'Emergency Leave' &&
-   timeValue == 'Hours'
-  ) {
-   const start = moment(startTime, 'HH:mm');
-   const end = moment(time, 'HH:mm');
-   console.warn('time 12333', start, end);
-   // Calculate the difference
-   const duration = moment.duration(end.diff(start));
-
-   // Extract hours and minutes from the duration object
-   let hours = duration.hours();
-   let minutes = duration.minutes();
-
-   // Handle negative durations (when end time is before start time)
-   if (hours < 0) {
-    hours = 24 + hours;
-   }
-   // Format the result as a string with leading zeros for single-digit minutes
-   const formattedDuration = `${Math.abs(hours)}:${minutes
-    .toString()
-    .padStart(2, '0')}`;
-   console.warn('123 hlo', formattedDuration);
-
-   setdayDifference(formattedDuration);
-   setEndTime(moment(time).format('HH:mm:ss')); // Ensure you use 24-hour format here
-
-   console.warn(`Duration: ${formattedDuration}`);
-   hideEndTimePicker();
   } else {
    setEndTime(moment(time).format('HH:mm:ss'));
    // calculate total duration
@@ -403,103 +372,180 @@ export default function EditLeave(props: any) {
     {/* <Text style={Styles.headingText}>{leaveType}</Text> */}
     <View style={Styles.mainView}>
      <ScrollView showsVerticalScrollIndicator={false}>
+      <View style={Styles.profileView}>
+       {leaveData?.photo == '' || leaveData?.photo == null ? (
+        <Icon name="user" size={65} color={Colors.black} />
+       ) : (
+        <Image
+         style={Styles.userView}
+         //@ts-ignore
+         source={{ uri: leaveData?.photo }}
+        />
+       )}
+      </View>
       <View style={Styles.dateMainView}>
-       {/* <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
-        <Text allowFontScaling={false} style={Styles.dateText}>
-         {leaveData?.leave_type}
-        </Text>
-       </TouchableOpacity> */}
-       <Dropdown
-        showsVerticalScrollIndicator={false}
-        style={[Styles.dropdown, { marginTop: 1, marginLeft: '1%' }]}
-        placeholderStyle={[Styles.placeholderStyle, { fontSize: 14 }]}
-        selectedTextStyle={Styles.selectedTextStyle}
-        inputSearchStyle={Styles.inputSearchStyle}
-        iconStyle={Styles.iconStyle}
+       <SelectDropdown
         data={leavTypes}
-        maxHeight={300}
-        labelField="label"
-        valueField="value"
-        placeholder={!leaveFocus ? 'Emergency Leave' : '...'}
-        value={leaveValue}
-        onFocus={() => setleaveFocus(true)}
-        onBlur={() => setleaveFocus(false)}
-        onChange={(item) => {
-         SetuserLeaveType(item?.label);
-         console.warn('kl', item);
-         setleaveId(item.value);
+        onSelect={(selectedItem: any, index: any) => {
+         console.log(selectedItem, index);
          const filteredData = leaveArr?.filter(
-          (el: { id: number; label: string }) => el?.id == item?.value
+          (el: { id: number; label: string }) => el?.id == selectedItem?.value
          );
          console.warn('filtered data', filteredData);
-         item?.label == 'Maternity Leave'
+         selectedItem?.title == 'Maternity Leave'
           ? navigation?.navigate('MaternityLeave', {
              item: filteredData[0]
             })
-          : item?.label == 'Emergency Leave'
+          : selectedItem?.title == 'Emergency Leave'
           ? navigation?.navigate('EmergencyLeave', {
              item: filteredData[0]
             })
-          : item?.label == 'Casual Leave'
+          : selectedItem?.title == 'Casual Leave'
           ? navigation?.navigate('CasualLeave', {
              item: filteredData[0]
             })
-          : item?.label == 'Planned Leave'
+          : selectedItem?.title == 'Planned Leave'
           ? navigation.navigate('PlannedLeave', {
              item: filteredData[0]
             })
-          : item?.label == 'Sick Leave'
+          : selectedItem?.title == 'Sick Leave'
           ? navigation?.navigate('SickLeave', {
              item: filteredData[0]
             })
-          : item?.label == 'Short Day Leave'
+          : selectedItem?.title == 'Short Day Leave'
           ? navigation?.navigate('ShortDayLeave', {
              item: filteredData[0]
             })
           : null;
         }}
-       />
-       <Dropdown
-        style={[Styles.dropdown]}
-        placeholderStyle={Styles.placeholderStyle}
-        selectedTextStyle={Styles.selectedTextStyle}
-        inputSearchStyle={Styles.inputSearchStyle}
-        iconStyle={Styles.iconStyle}
-        data={data}
-        maxHeight={300}
-        labelField="label"
-        valueField="value"
-        placeholder={!isFocus ? 'Select' : '...'}
-        value={value}
-        onFocus={() => setIsFocus(true)}
-        onBlur={() => setIsFocus(false)}
-        onChange={(item) => {
-         setValue(item.value);
-         settimeValue(item?.label);
-         setIsFocus(false);
+        defaultValue={leaveData?.leaveType}
+        renderButton={(selectedItem: { title: any }, isOpened: any) => {
+         return (
+          <View
+           style={[
+            Styles.dropdown,
+            {
+             width: moderateScale(143),
+             height: moderateScale(45),
+             justifyContent: 'center',
+             alignItems: 'center'
+            }
+           ]}>
+           <Text style={Styles.dropdownButtonTxtStyle}>
+            {(selectedItem && selectedItem.title) || leaveData?.leaveType}
+           </Text>
+           <MaterialCommunityIcons
+            name={isOpened ? 'chevron-up' : 'chevron-down'}
+            style={Styles.dropdownButtonArrowStyle}
+           />
+          </View>
+         );
         }}
+        renderItem={(item, index, isSelected) => {
+         return (
+          <View
+           style={{
+            ...Styles.dropdownItemStyle,
+            ...(isSelected && { backgroundColor: Colors.gray })
+           }}>
+           <Text style={Styles.dropdownItemTxtStyle}>{item.title}</Text>
+          </View>
+         );
+        }}
+        showsVerticalScrollIndicator={false}
+        dropdownStyle={Styles.dropdownMenuStyle}
+       />
+       <SelectDropdown
+        data={data}
+        onSelect={(selectedItem: any, index: any) => {
+         console.log(selectedItem, index);
+         setValue(selectedItem.value);
+         settimeValue(selectedItem?.title);
+        }}
+        // defaultValue={leaveData?.leaveType}
+        renderButton={(selectedItem: { title: any }, isOpened: any) => {
+         return (
+          <View
+           style={[
+            Styles.dropdown,
+            {
+             width: moderateScale(143),
+             height: moderateScale(45),
+             justifyContent: 'center',
+             alignItems: 'center'
+            }
+           ]}>
+           <Text style={Styles.dropdownButtonTxtStyle}>
+            {(selectedItem && selectedItem.title) || 'Select'}
+           </Text>
+           <MaterialCommunityIcons
+            name={isOpened ? 'chevron-up' : 'chevron-down'}
+            style={Styles.dropdownButtonArrowStyle}
+           />
+          </View>
+         );
+        }}
+        renderItem={(item, index, isSelected) => {
+         return (
+          <View
+           style={{
+            ...Styles.dropdownItemStyle,
+            ...(isSelected && { backgroundColor: Colors.gray })
+           }}>
+           <Text style={Styles.dropdownItemTxtStyle}>{item.title}</Text>
+          </View>
+         );
+        }}
+        showsVerticalScrollIndicator={false}
+        dropdownStyle={Styles.dropdownMenuStyle}
        />
       </View>
       {timeValue == 'Days' ? (
-       <Dropdown
-        style={[Styles.dropdown, { marginTop: '5%', marginLeft: '4%' }]}
-        placeholderStyle={[Styles.placeholderStyle, { fontSize: 14 }]}
-        selectedTextStyle={Styles.selectedTextStyle}
-        inputSearchStyle={Styles.inputSearchStyle}
-        iconStyle={Styles.iconStyle}
+       <SelectDropdown
         data={halfData}
-        maxHeight={300}
-        labelField="label"
-        valueField="value"
-        placeholder={!ishalfFocus ? 'Absent For' : '...'}
-        value={halfValue}
-        onFocus={() => setIshalfFocus(true)}
-        onBlur={() => setIshalfFocus(false)}
-        onChange={(item) => {
-         sethalfValue(item.value);
-         settypeValue(item?.label);
-         setIshalfFocus(false);
+        onSelect={(selectedItem: any, index: any) => {
+         console.log(selectedItem, index);
+         sethalfValue(selectedItem.value);
+         settypeValue(selectedItem?.title);
         }}
+        // defaultValue={leaveData?.leaveType}
+        renderButton={(selectedItem: { title: any }, isOpened: any) => {
+         return (
+          <View
+           style={[
+            Styles.dropdown,
+            {
+             width: moderateScale(143),
+             height: moderateScale(45),
+             justifyContent: 'center',
+             alignItems: 'center',
+             marginLeft: '3%',
+             top: 7
+            }
+           ]}>
+           <Text style={Styles.dropdownButtonTxtStyle}>
+            {(selectedItem && selectedItem.title) || 'Select'}
+           </Text>
+           <MaterialCommunityIcons
+            name={isOpened ? 'chevron-up' : 'chevron-down'}
+            style={Styles.dropdownButtonArrowStyle}
+           />
+          </View>
+         );
+        }}
+        renderItem={(item, index, isSelected) => {
+         return (
+          <View
+           style={{
+            ...Styles.dropdownItemStyle,
+            ...(isSelected && { backgroundColor: Colors.gray })
+           }}>
+           <Text style={Styles.dropdownItemTxtStyle}>{item.title}</Text>
+          </View>
+         );
+        }}
+        showsVerticalScrollIndicator={false}
+        dropdownStyle={Styles.dropdownMenuStyle}
        />
       ) : null}
 
@@ -526,7 +572,7 @@ export default function EditLeave(props: any) {
         onConfirm={handleConfirmEndDate}
         onCancel={hideEndDatePicker}
        />
-       {timeValue == 'Hours' ? (
+       {leaveData?.leave_type == 'Casual Leave' ? (
         <TouchableOpacity
          disabled={true}
          onPress={() => showEndDatePicker()}
@@ -536,13 +582,57 @@ export default function EditLeave(props: any) {
          </Text>
          <Image style={Styles.dateIcon} source={DATE_ICON} />
         </TouchableOpacity>
-       ) : typeValue == '1st Half' || typeValue == '2nd Half' ? (
+       ) : leaveData?.leave_type == 'Emergency Leave' &&
+         timeValue == 'Hours' ? (
         <TouchableOpacity
          disabled={true}
          onPress={() => showEndDatePicker()}
          style={Styles.startDateBtn}>
          <Text allowFontScaling={false} style={Styles.dateText}>
           {startDate == '' ? 'Date To' : startDate}
+         </Text>
+         <Image style={Styles.dateIcon} source={DATE_ICON} />
+        </TouchableOpacity>
+       ) : typeValue == '1st Half' ||
+         (typeValue == '2nd Half' &&
+          leaveData?.leave_type == 'Emergency Leave') ? (
+        <TouchableOpacity
+         disabled={true}
+         onPress={() => showEndDatePicker()}
+         style={Styles.startDateBtn}>
+         <Text allowFontScaling={false} style={Styles.dateText}>
+          {startDate == '' ? 'Date To' : startDate}
+         </Text>
+         <Image style={Styles.dateIcon} source={DATE_ICON} />
+        </TouchableOpacity>
+       ) : typeValue == '1st Half' ||
+         (typeValue == '2nd Half' && leaveData?.leave_type == 'Sick Leave') ||
+         (leaveData?.leaveType == 'Sick Leave' && timeValue == 'Hours') ? (
+        <TouchableOpacity
+         disabled={true}
+         onPress={() => showEndDatePicker()}
+         style={Styles.startDateBtn}>
+         <Text allowFontScaling={false} style={Styles.dateText}>
+          {startDate == '' ? 'Date To' : startDate}
+         </Text>
+         <Image style={Styles.dateIcon} source={DATE_ICON} />
+        </TouchableOpacity>
+       ) : leaveData?.leaveType == 'Short Day Leave' ? (
+        <TouchableOpacity
+         disabled={true}
+         onPress={() => showEndDatePicker()}
+         style={Styles.startDateBtn}>
+         <Text allowFontScaling={false} style={Styles.dateText}>
+          {startDate == '' ? 'Date To' : startDate}
+         </Text>
+         <Image style={Styles.dateIcon} source={DATE_ICON} />
+        </TouchableOpacity>
+       ) : leaveData?.leaveType == 'Emergency Leave' ? (
+        <TouchableOpacity
+         onPress={() => showEndDatePicker()}
+         style={Styles.startDateBtn}>
+         <Text allowFontScaling={false} style={Styles.dateText}>
+          {endDate == '' ? 'Date To' : endDate}
          </Text>
          <Image style={Styles.dateIcon} source={DATE_ICON} />
         </TouchableOpacity>
@@ -559,7 +649,7 @@ export default function EditLeave(props: any) {
       </View>
 
       <View>
-       <View style={Styles.dateMainView}>
+       <View style={[Styles.dateMainView, { bottom: 7 }]}>
         <DateTimePickerModal
          isVisible={isStartTimeOpen}
          mode="time"
@@ -568,7 +658,7 @@ export default function EditLeave(props: any) {
          onConfirm={confirmStartTime}
          onCancel={hideStartTimePicker}
         />
-        {timeValue == 'Hours' && (
+        {timeValue == 'Hours' || leaveData?.leaveType == 'Short Day Leave' ? (
          <TouchableOpacity
           onPress={() => showStartTimePicker()}
           style={Styles.startDateBtn}>
@@ -577,7 +667,7 @@ export default function EditLeave(props: any) {
           </Text>
           <Image style={Styles.dateIcon} source={CLOCK} />
          </TouchableOpacity>
-        )}
+        ) : null}
         <DateTimePickerModal
          locale={'en_GB'}
          is24Hour={true}
@@ -586,9 +676,9 @@ export default function EditLeave(props: any) {
          onConfirm={confirmEndTime}
          onCancel={hideEndTimePicker}
         />
-        {timeValue == 'Hours' && (
+        {timeValue == 'Hours' || leaveData?.leaveType == 'Short Day Leave' ? (
          <TouchableOpacity
-          disabled={leaveData?.leave_type == 'Short Day Leave' ? true : false}
+          disabled={leaveData?.leaveType == 'Short Day Leave' ? true : false}
           onPress={() => showEndTimePicker()}
           style={Styles.startDateBtn}>
           <Text allowFontScaling={false} style={Styles.dateText}>
@@ -596,15 +686,32 @@ export default function EditLeave(props: any) {
           </Text>
           <Image style={Styles.dateIcon} source={CLOCK} />
          </TouchableOpacity>
-        )}
+        ) : null}
        </View>
-       <View style={[Styles.dateMainView, { marginTop: '-1%' }]}>
+       <View
+        style={[
+         Styles.dateMainView,
+         {
+          marginTop: leaveData?.leaveType == 'Short Day Leave' ? '2%' : '-1%'
+         }
+        ]}>
         <View
          style={[
           Styles.totalBtn,
           { marginTop: timeValue == 'Hours' ? '7%' : 0 }
          ]}>
-         {typeValue == '1st Half' || typeValue == '2nd Half' ? (
+         {leaveData?.leaveType == 'Casual Leave' ? (
+          <Text
+           allowFontScaling={false}
+           style={[
+            Styles.totalText,
+            { fontSize: 14, right: moderateScale(12) }
+           ]}>
+           {'1 Day'}
+          </Text>
+         ) : typeValue == '1st Half' ||
+           (typeValue == '2nd Half' &&
+            leaveData?.leaveType == 'Emergency leave') ? (
           <Text
            allowFontScaling={false}
            style={[
@@ -613,7 +720,18 @@ export default function EditLeave(props: any) {
            ]}>
            {'0.5 Day'}
           </Text>
-         ) : timeValue == 'Hours' ? (
+         ) : leaveData?.leaveType == 'Short Day Leave' ? (
+          <Text
+           allowFontScaling={false}
+           style={[
+            Styles.totalText,
+            { fontSize: 14, right: moderateScale(12) }
+           ]}>
+           {dayDifference + ' ' + 'Hrs'}
+          </Text>
+         ) : (leaveData?.leaveType == 'Emergency Leave' &&
+            timeValue == 'Hours') ||
+           (leaveData?.leave_type == 'Sick Leave' && timeValue == 'Hours') ? (
           <Text
            allowFontScaling={false}
            style={[
@@ -637,16 +755,8 @@ export default function EditLeave(props: any) {
          onPress={() => selectOneFile()}
          style={[
           Styles.totalBtn,
-          {
-           marginTop: timeValue == 'Hours' ? '7%' : 0,
-           flexDirection: 'row',
-           justifyContent: 'space-around'
-          }
+          { marginTop: timeValue == 'Hours' ? '7%' : 0 }
          ]}>
-         <Image
-          style={{ width: moderateScale(25), height: moderateScale(25) }}
-          source={FILE_ICON}
-         />
          <Text
           allowFontScaling={false}
           style={[
@@ -663,6 +773,7 @@ export default function EditLeave(props: any) {
        <TextInput
         allowFontScaling={false}
         placeholder="Reason"
+        value={reason}
         placeholderTextColor={Colors.black}
         multiline={true}
         style={Styles.reasonInput}
@@ -684,7 +795,7 @@ export default function EditLeave(props: any) {
       <View style={[Styles.btnMainView]}>
        <TouchableOpacity style={[Styles.applyBtn]}>
         <Text allowFontScaling={false} style={[Styles.applyText]}>
-         Apply
+         Save
         </Text>
        </TouchableOpacity>
       </View>

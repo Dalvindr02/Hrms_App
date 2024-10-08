@@ -471,6 +471,7 @@ export default function CasualLeave(props: any) {
         onConfirm={handleConfirm}
         onCancel={hideDatePicker}
        />
+
        <TouchableOpacity
         onPress={() => showDatePicker()}
         style={Styles.startDateBtn}>

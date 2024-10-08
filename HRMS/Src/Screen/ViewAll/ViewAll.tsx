@@ -14,6 +14,7 @@ import { APP_LOGO, CAKE, HOLIDAY, PARTY } from '../../Constants/Icons';
 import moment from 'moment';
 import FontFamily from '../../Constants/FontFamily';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
+
 export default function ViewAll(props: any) {
  console.warn('params 123', props?.route?.params?.data);
  const Events = props?.route?.params?.data;

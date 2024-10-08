@@ -161,6 +161,7 @@ export default function MaternityLeave(props: any) {
   const formattedLocalDate = localDate.format('YYYY-MM-DD');
   //    Now `formattedLocalDate` contains the date converted to the local time zone
   console.log('Local Date:', formattedLocalDate);
+
   setstartDate(formattedLocalDate);
   hideDatePicker();
  };

@@ -25,7 +25,6 @@ import { setAdjustNothing } from 'rn-android-keyboard-adjust';
 import PopUp from './PopUp';
 import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 import Icon from 'react-native-vector-icons/FontAwesome5';
-import Loader from '../../../Component/Loader';
 import FontFamily from '../../../Constants/FontFamily';
 export default function ViewLeave(props: any) {
  const [leaveArr, setLeaveArr] = useState<any>('');
@@ -226,6 +225,7 @@ export default function ViewLeave(props: any) {
          End Time
         </Text>
        </View>
+
        <View style={Styles.dateMainView}>
         <View style={Styles.startDateBtn}>
          <Text allowFontScaling={false} style={Styles.dateText}>
@@ -239,6 +239,7 @@ export default function ViewLeave(props: any) {
          </Text>
         </View>
        </View>
+
        <View style={[Styles.textView, { top: 20, marginTop: '1%' }]}>
         <Text allowFontScaling={false} style={[Styles.dateText]}>
          Total Time

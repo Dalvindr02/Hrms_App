@@ -10,7 +10,6 @@ import {
 } from 'react-native';
 import TopHeader from '../../Component/TopHeader/TopHeader';
 import { moderateScale } from 'react-native-size-matters';
-import { USER } from '../../Constants/Icons';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Colors from '../../Constants/Colors';
 import Styles from './Styles';
@@ -168,7 +167,7 @@ export default function VerifyLeaveList() {
           : item?.verified_status == 1
           ? 'Verified'
           : item?.verified_status == 2
-          ? 'Unverifed'
+          ? 'Unverified'
           : item?.verified_status == 4
           ? 'Cancelled'
           : null}

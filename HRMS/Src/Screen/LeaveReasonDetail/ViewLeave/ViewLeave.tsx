@@ -28,9 +28,7 @@ import Icon from 'react-native-vector-icons/FontAwesome5';
 import { getLeaveList } from '../../../Modules/getLeaveList';
 import DocumentPicker from 'react-native-document-picker';
 import { EDIT_ICON } from '../../../Constants/Icons';
-import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 export default function ViewLeave(props: any) {
- const [toggleValue, setToggleValue] = useState(0);
  const leaveData = props?.route?.params?.item;
  console.warn(leaveData);
  const [modalVisible, setModalVisible] = useState(false);
@@ -260,7 +258,6 @@ export default function ViewLeave(props: any) {
        <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
          {Number(leaveData?.days).toFixed(0)}
-         {''}
          {leaveData?.days > 1 ? ' Days' : ' Day'}
         </Text>
         {/* <SimpleLineIcons name="arrow-down" size={18} color={Colors.black} /> */}

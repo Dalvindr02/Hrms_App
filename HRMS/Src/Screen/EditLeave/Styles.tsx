@@ -126,7 +126,7 @@ export default StyleSheet.create({
  },
  reasonInput: {
   width: moderateScale(300),
-  height: moderateScale(100),
+  height: moderateScale(70),
   fontFamily: FontFamily.poppinRegular,
   textAlignVertical: 'top',
   padding: 1,
@@ -180,6 +180,26 @@ export default StyleSheet.create({
   borderRadius: 25,
   marginTop: '7%'
  },
+ profileView: {
+  width: moderateScale(130),
+  height: moderateScale(130),
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: Colors.white,
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 1 },
+  shadowOpacity: 0.2,
+  shadowRadius: 2,
+  elevation: 1,
+  alignSelf: 'center',
+  marginTop: '6%',
+  borderRadius: 100
+ },
+ userView: {
+  width: moderateScale(130),
+  height: moderateScale(130),
+  borderRadius: 70
+ },
  applyText: {
   color: Colors.white,
   fontFamily: FontFamily.poppinRegular,
@@ -207,12 +227,13 @@ export default StyleSheet.create({
   width: '100%'
  },
  dropdown: {
-  height: moderateScale(42),
+  //   height: moderateScale(42),
   width: moderateScale(138),
   borderColor: Colors.gray,
   borderWidth: 0.5,
   borderRadius: 8,
-  paddingHorizontal: 8
+  paddingHorizontal: 8,
+  flexDirection: 'row'
  },
  icon: {
   marginRight: 5
@@ -245,5 +266,51 @@ export default StyleSheet.create({
   height: 40,
   fontSize: 16,
   color: Colors.black
+ },
+ dropdownButtonStyle: {
+  width: 200,
+  height: 50,
+  backgroundColor: '#E9ECEF',
+  borderRadius: 12,
+  flexDirection: 'row',
+  justifyContent: 'center',
+  alignItems: 'center',
+  paddingHorizontal: 12
+ },
+ dropdownButtonTxtStyle: {
+  flex: 1,
+  fontSize: 13,
+  fontFamily: FontFamily.firaRegular,
+  color: Colors.black
+ },
+ dropdownButtonArrowStyle: {
+  fontSize: 28
+ },
+ dropdownButtonIconStyle: {
+  fontSize: 28,
+  marginRight: 8
+ },
+ dropdownMenuStyle: {
+  backgroundColor: Colors.white,
+  borderRadius: 8
+ },
+ dropdownItemStyle: {
+  width: '100%',
+  flexDirection: 'row',
+  backgroundColor: Colors.white,
+  paddingHorizontal: 12,
+  justifyContent: 'center',
+  alignItems: 'center',
+  paddingVertical: 8
+ },
+ dropdownItemTxtStyle: {
+  flex: 1,
+  fontSize: 16,
+  fontFamily: FontFamily.firaRegular,
+  color: Colors.black
+ },
+ dropdownItemIconStyle: {
+  fontSize: 28,
+  marginRight: 8
  }
 });
