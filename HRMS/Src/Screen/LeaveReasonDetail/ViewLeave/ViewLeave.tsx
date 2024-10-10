@@ -383,7 +383,7 @@ export default function ViewLeave(props: any) {
        loading={reviseLoading}
       />
       <View style={Styles.btnMainView}>
-       {leaveData?.verified_status == 4 && leaveData?.status == 4 ? (
+       {/* {leaveData?.verified_status == 4 && leaveData?.status == 4 ? (
         <View style={Styles.btnMainView}>
          <TouchableOpacity
           onPress={() => submitLeave()}
@@ -396,7 +396,7 @@ export default function ViewLeave(props: any) {
           </Text>
          </TouchableOpacity>
         </View>
-       ) : null}
+       ) : null} */}
        {leaveData?.verified_status == 4 ||
        leaveData?.status == 4 ? null : currentDate >
          moment(leaveData?.date_to).format(

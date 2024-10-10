@@ -16,6 +16,7 @@ import unVerifyUserLeaveReducer from '../Modules/unVerifyUserLeave';
 import cancelUserLeaveReducer from '../Modules/cancelUserLeave';
 import reviseUserLeaveReducer from '../Modules/reviseUserLeave';
 import submitUserLeaveReducer from '../Modules/submitUserLeave';
+import editUserLeaveReducer from '../Modules/editUserLeave';
 const rootReducer = combineReducers({
  dataStore: dataStoreReducer,
  userLogin: userLoginReducer,
@@ -33,6 +34,7 @@ const rootReducer = combineReducers({
  cancelUserLeave: cancelUserLeaveReducer,
  reviseUserLeave: reviseUserLeaveReducer,
  submitUserLeave: submitUserLeaveReducer,
- unVerifyUserLeave: unVerifyUserLeaveReducer
+ unVerifyUserLeave: unVerifyUserLeaveReducer,
+ editUserLeave: editUserLeaveReducer
 });
 export default rootReducer;

@@ -80,6 +80,10 @@ export default StyleSheet.create({
   width: moderateScale(25),
   height: moderateScale(25)
  },
+ workIcon: {
+  width: moderateScale(30),
+  height: moderateScale(30)
+ },
  leaveText: {
   color: Colors.white,
   fontSize: 11,

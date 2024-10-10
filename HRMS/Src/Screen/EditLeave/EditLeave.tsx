@@ -29,6 +29,7 @@ import { getApplyLeaveList } from '../../Modules/getApplyLeaveList';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import SelectDropdown from 'react-native-select-dropdown';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import { editUserLeave } from '../../Modules/editUserLeave';
 export default function EditLeave(props: any) {
  console.warn(props?.route?.params?.item);
  const leaveData = props?.route?.params?.item;
@@ -318,55 +319,47 @@ export default function EditLeave(props: any) {
   hideEndDatePicker();
  };
 
- //  const applyLeave = () => {
- //   let data: any = {
- //    leaveBalance: leaveData?.leave_balance,
- //    userId: userData?.data?.id,
- //    leaveType: leaveData?.id,
- //    dateFrom: startDate,
- //    dateTo:
- //     leaveData?.leave_type == 'Emergency Leave' && typeValue == '1st Half'
- //      ? startDate
- //      : leaveData?.leave_type == 'Emergency Leave' && typeValue == '2nd Half'
- //      ? startDate
- //      : endDate,
- //    reason: reason,
- //    timeFrom: startTime,
- //    timeTo: endTime,
- //    days: leaveData?.leave_type == 'Casual Leave' ? '1' : dayDifference,
- //    timeHours: '',
- //    time: typeValue,
- //    paidUnpaid: leaveData?.paid_unpaid,
- //    createdAT: moment().format('hh:mm ')
- //   };
- //   dispatch<any>(applyUserLeave(data)).then(
- //    (response: {
- //     payload: { data: { status: boolean; message: string }; message: string };
- //    }) => {
- //     console.warn('res applyLeave api', response?.payload?.data);
- //     if (response.payload?.data.status == true) {
- //      showToast(response?.payload?.data?.message);
- //      navigation.goBack();
- //      //   saveData(response.payload?.data);
- //     } else if (response.payload?.data.status == false) {
- //      showToast(
- //       response?.payload?.data?.message
- //        ? response?.payload?.data?.message
- //        : 'Network error ,please try again later'
- //      );
- //     } else {
- //      showToast(
- //       response?.payload?.data?.message
- //        ? response?.payload?.data?.message
- //        : 'Network error ,please try again later'
- //      );
- //     }
- //    }
- //   );
- //  };
+ const editApplyLeave = () => {
+  let data: any = {
+   days: dayDifference,
+   dateFrom: startDate,
+   dateTo: endDate,
+   leaveType: leaveData?.id,
+   reason: reason,
+   timeFrom: startTime,
+   timeTo: endTime,
+   paidUnpaid: leaveData?.paid_unpaid,
+   createdAT: moment().format('hh:mm '),
+   empId: leaveData?.emp_id
+  };
+  dispatch<any>(editUserLeave(data)).then(
+   (response: {
+    payload: { data: { status: boolean; message: string }; message: string };
+   }) => {
+    console.warn('res applyLeave api', response?.payload?.data);
+    //  if (response.payload?.data.status == true) {
+    //   showToast(response?.payload?.data?.message);
+    //   navigation.goBack();
+    //   //   saveData(response.payload?.data);
+    //  } else if (response.payload?.data.status == false) {
+    //   showToast(
+    //    response?.payload?.data?.message
+    //     ? response?.payload?.data?.message
+    //     : 'Network error ,please try again later'
+    //   );
+    //  } else {
+    //   showToast(
+    //    response?.payload?.data?.message
+    //     ? response?.payload?.data?.message
+    //     : 'Network error ,please try again later'
+    //   );
+    //  }
+   }
+  );
+ };
  return (
   <SafeAreaView style={Styles.container}>
-   <TopHeader heading={leaveData?.leave_type} />
+   <TopHeader heading={'Edit Leave'} />
    {loading == true ? <Loader /> : null}
    <View style={Styles.container}>
     {/* <Text style={Styles.headingText}>{leaveType}</Text> */}
@@ -780,7 +773,7 @@ export default function EditLeave(props: any) {
         onChangeText={(text: any) => setReason(text)}
        />
       </View>
-      <Text
+      {/* <Text
        allowFontScaling={false}
        style={{
         color: Colors.black,
@@ -791,9 +784,11 @@ export default function EditLeave(props: any) {
        }}>
        Remaining Balance:
        {leaveData?.leave_balance ? leaveData?.leave_balance : '0'}
-      </Text>
+      </Text> */}
       <View style={[Styles.btnMainView]}>
-       <TouchableOpacity style={[Styles.applyBtn]}>
+       <TouchableOpacity
+        onPress={() => editApplyLeave()}
+        style={[Styles.applyBtn]}>
         <Text allowFontScaling={false} style={[Styles.applyText]}>
          Save
         </Text>

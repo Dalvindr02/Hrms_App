@@ -10,7 +10,7 @@ import {
 import TopHeader from '../../Component/TopHeader/TopHeader';
 import Colors from '../../Constants/Colors';
 import Styles from './Styles';
-import { APP_LOGO, CAKE, HOLIDAY, PARTY } from '../../Constants/Icons';
+import { APP_LOGO, CAKE, HOLIDAY, PARTY, WORK } from '../../Constants/Icons';
 import moment from 'moment';
 import FontFamily from '../../Constants/FontFamily';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
@@ -63,6 +63,8 @@ export default function ViewAll(props: any) {
      <Image style={Styles.eventIcon} source={PARTY} />
     ) : item?.type == 'Holiday' ? (
      <Image style={Styles.eventIcon} source={HOLIDAY} />
+    ) : item?.type == 'Work Anniversary' ? (
+     <Image style={Styles.workIcon} source={WORK} />
     ) : null}
    </View>
   );

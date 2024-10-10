@@ -20,7 +20,8 @@ import {
  CAKE,
  CHECK_IN,
  HOLIDAY,
- PARTY
+ PARTY,
+ WORK
 } from '../../Constants/Icons';
 import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 import Feather from 'react-native-vector-icons/Feather';
@@ -124,6 +125,8 @@ export default function Home() {
      <Image style={Styles.eventIcon} source={PARTY} />
     ) : item?.type == 'Holiday' ? (
      <Image style={Styles.eventIcon} source={HOLIDAY} />
+    ) : item?.type == 'Work Anniversary' ? (
+     <Image style={Styles.workIcon} source={WORK} />
     ) : null}
    </View>
   );

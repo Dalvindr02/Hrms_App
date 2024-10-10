@@ -73,7 +73,10 @@ export default function LeaveReasonDetail() {
  const leaveDetaiView = ({ item, index }) => {
   return (
    <View>
-    <View style={Styles.listContainer}>
+    <TouchableOpacity
+     activeOpacity={0.6}
+     onPress={() => navigation.navigate('ViewLeave', { item: item })}
+     style={Styles.listContainer}>
      {item?.photo == '' || item?.photo == null ? (
       <FontAwesome5
        name="user-alt"
@@ -189,7 +192,8 @@ export default function LeaveReasonDetail() {
              ? Colors.red
              : item?.verified_status == 4
              ? Colors.red
-             : Colors.black
+             : Colors.black,
+           right: item?.verified_status == 2 ? moderateScale(5) : 0
           }
          ]}
         />
@@ -215,7 +219,7 @@ export default function LeaveReasonDetail() {
           : item?.verified_status == 1
           ? 'Verified'
           : item?.verified_status == 2
-          ? 'Unverifed'
+          ? 'Unverified'
           : item?.verified_status == 4
           ? 'Canceled'
           : null}
@@ -227,9 +231,9 @@ export default function LeaveReasonDetail() {
       name="chevron-thin-right"
       size={22}
       color={Colors.pencilColor}
-      onPress={() => navigation.navigate('ViewLeave', { item: item })}
+      // onPress={() => navigation.navigate('ViewLeave', { item: item })}
      />
-    </View>
+    </TouchableOpacity>
     <View style={Styles.itemFooter} />
    </View>
   );
