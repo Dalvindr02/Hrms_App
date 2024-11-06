@@ -97,7 +97,7 @@ export default function EditLeave(props: any) {
     //  value: item?.id
     // };
    });
-   console.warn('picker 123 jg ', leaveTypes);
+   console.warn('picker 123 jg', leaveTypes);
    setLeavesType(leaveTypes);
    return leaveTypes;
   });

@@ -2,7 +2,10 @@ import { StyleSheet } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../../Constants/Colors';
 import FontFamily from '../../Constants/FontFamily';
-import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
+import {
+ responsiveScreenHeight,
+ responsiveScreenWidth
+} from 'react-native-responsive-dimensions';
 
 export default StyleSheet.create({
  container: {
@@ -126,5 +129,13 @@ export default StyleSheet.create({
   justifyContent: 'space-evenly',
   alignItems: 'center',
   marginLeft: '1%'
+ },
+ profileContainer: {
+  width: responsiveScreenWidth(92),
+  backgroundColor: Colors.white,
+  alignSelf: 'center',
+  borderRadius: 12,
+  height: responsiveScreenHeight(66),
+  marginTop: '3%'
  }
 });

@@ -31,13 +31,6 @@ export default function VerifyLeaveList() {
  );
 
  const [leaveArr, setLeaveArr] = useState([]);
- const statusColorMap = {
-  0: Colors.lightDarkOrange,
-  1: Colors.green,
-  2: Colors.pureRed,
-  3: Colors.darkOrange,
-  4: Colors.redCard
- };
 
  const getUserLeaves = () => {
   dispatch<any>(getVerifyLeaveList()).then((response: any) => {

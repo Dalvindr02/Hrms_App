@@ -29,7 +29,6 @@ import {
 import { useAppSelector } from '../../store';
 
 const Profile = () => {
- const [secure, setSecure] = useState(true);
  const navigation = useNavigation<any>();
  const userData = useAppSelector((state) => state.dataStore.user);
 
@@ -41,8 +40,8 @@ const Profile = () => {
   React.useCallback(() => {
    const onBackPress = () => {
     navigation.goBack();
-    // Return true to stop default back navigaton
-    // Return false to keep default back navigaton
+    // Return true to stop default back navigation
+    // Return false to keep default back navigation
     return true;
    };
 
@@ -59,15 +58,7 @@ const Profile = () => {
   <SafeAreaView style={Styles.container}>
    <TopHeader heading={'Profile'} />
 
-   <View
-    style={{
-     width: responsiveScreenWidth(92),
-     backgroundColor: Colors.white,
-     alignSelf: 'center',
-     borderRadius: 12,
-     height: responsiveScreenHeight(66),
-     marginTop: '3%'
-    }}>
+   <View style={Styles.profileContainer}>
     <ScrollView showsVerticalScrollIndicator={false}>
      <View style={Styles.profileView}>
       {userData?.userInfo?.photo == '' || userData?.userInfo?.photo == null ? (

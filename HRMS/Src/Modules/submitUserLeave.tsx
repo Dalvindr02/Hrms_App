@@ -1,5 +1,4 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import axios, { AxiosResponse } from 'axios';
 import { BASE_URL } from '../Constants/ApiUrl';
 import { ApiResponse, create } from 'apisauce';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -25,7 +24,6 @@ export const submitUserLeave = createAsyncThunk(
   //   let data = new FormData();
   //   data.append('email', email);
   //   data.append('password', password);
-  //   console.warn('all data', data);
 
   try {
    const response: ApiResponse<any> = await api.post(

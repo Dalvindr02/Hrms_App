@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { BASE_URL } from '../Constants/ApiUrl';
+import api from '../Constants/Services';
 import { ApiResponse, create } from 'apisauce';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 // Define the async thunk for fetching user data
@@ -27,13 +28,13 @@ export const userLogin = createAsyncThunk(
  'userLogin',
  async ({ email, password }: credential) => {
   console.warn('login api params', { email, password });
-  const api = create({
-   baseURL: '', // Specify your API base URL
-   headers: {
-    Accept: 'application/json',
-    'Content-Type': 'multipart/form-data'
-   }
-  });
+  // const api = create({
+  //  baseURL: '', // Specify your API base URL
+  //  headers: {
+  // Accept: 'application/json',
+  // 'Content-Type': 'multipart/form-data'
+  //  }
+  // });
 
   let data = new FormData();
   data.append('email', email);
@@ -64,6 +65,7 @@ export const userLogin = createAsyncThunk(
  }
 );
 // Define the user slice
+
 export const userLoginReducer = createSlice({
  name: 'getUserProfile',
  initialState: { data: [], loading: false, error: null } as any,

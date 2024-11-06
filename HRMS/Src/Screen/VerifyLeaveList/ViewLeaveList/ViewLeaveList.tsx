@@ -39,7 +39,6 @@ export default function ViewLeave(props: any) {
  );
 
  const [reason, setReason] = useState('');
- console.warn(leaveId);
  const navigation = useNavigation();
  const dispatch = useDispatch();
  useFocusEffect(

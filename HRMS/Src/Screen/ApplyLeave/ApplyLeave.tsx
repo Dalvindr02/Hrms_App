@@ -90,7 +90,8 @@ export default function ApplyLeave() {
         Available
        </Text>
        <Text allowFontScaling={false} style={Styles.dText}>
-        {item?.leave_balance} D
+        {item?.leave_balance ? item?.leave_balance : '0'} D
+        {/* {item?.paid_leave_year} D */}
        </Text>
       </ProgressCircle>
      </View>

@@ -29,6 +29,7 @@ import { saveLoginData } from '../../Modules/dataStore';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Loader from '../../Component/Loader';
+import { handleResponse } from '../../Constants/ApiResponse';
 
 const Login = () => {
  const navigation = useNavigation<any>();
@@ -80,30 +81,28 @@ const Login = () => {
    // Display an error message or handle invalid input as needed
   }
  };
- const loginFunction = () => {
-  let data = {
-   email: mail,
-   password: password
-  };
-  dispatch<any>(userLogin(data)).then(
-   (response: { payload: { data: { status: boolean }; message: string } }) => {
-    console.warn('res login api', response?.payload?.data?.status);
-    if (response.payload?.data.status == true) {
-     showToast('Login successfully');
-     navigation.navigate('DrawerNavigator');
-     saveData(response.payload?.data);
-    } else if (response.payload?.data.status == false) {
-     showToast('Invalid Credentials');
-    } else {
-     showToast(
-      response?.payload?.message
-       ? response?.payload?.message
-       : 'Network error ,please try again later'
-     );
-    }
-   }
-  );
+
+ const loginFunction = async () => {
+  const data = { email: mail, password: password };
+
+  try {
+   const response = await dispatch<any>(userLogin(data));
+   const { status, message } = response.payload?.data || {};
+
+   // Call handleResponse and pass necessary arguments
+   handleResponse(
+    status, // API response status (true/false)
+    message, // API response message
+    response.payload?.data, // API response data
+    navigation, // Navigation object for screen navigation
+    'DrawerNavigator', // Target screen to navigate to upon success
+    saveData // Function to save user data
+   );
+  } catch (error) {
+   showToast('Network error, please try again later');
+  }
  };
+
  const saveData = async (data: any) => {
   console.warn('data 123', data?.data?.id);
   dispatch(saveLoginData(data));
@@ -220,3 +219,6 @@ const Login = () => {
  }
 };
 export default Login;
+function handleLoginResponse(status: any, message: any, data: any) {
+ throw new Error('Function not implemented.');
+}
