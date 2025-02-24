@@ -27,6 +27,7 @@ import DocumentPicker from 'react-native-document-picker';
 import Loader from '../../../Component/Loader';
 import FontFamily from '../../../Constants/FontFamily';
 import { getApplyLeaveList } from '../../../Modules/getApplyLeaveList';
+import getLeaveList from '../../../Modules/getLeaveList';
 export default function EmergencyLeave(props: any) {
  const userData = useAppSelector((state) => state.dataStore.user);
  const [reason, setReason] = useState('');
@@ -351,7 +352,10 @@ export default function EmergencyLeave(props: any) {
   SetEndDate(endDateMoment.format('YYYY-MM-DD')); // You can directly set the formatted date
   hideEndDatePicker();
  };
-
+ const getUserLeaves = () => {
+  //@ts-ignore
+  dispatch<any>(getLeaveList()).then((response: any) => {});
+ };
  const applyLeave = () => {
   let data: any = {
    leaveBalance: leaveData?.leave_balance,
@@ -379,6 +383,7 @@ export default function EmergencyLeave(props: any) {
    }) => {
     console.warn('res applyLeave api', response?.payload?.data);
     if (response.payload?.data.status == true) {
+     getUserLeaves();
      showToast(response?.payload?.data?.message);
      navigation?.navigate('LeaveReasonDetail');
      //   saveData(response.payload?.data);

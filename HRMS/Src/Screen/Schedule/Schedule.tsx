@@ -29,7 +29,7 @@ const Schedule = () => {
    month: currentMonth ? currentMonth : currentDate
   };
   dispatch<any>(getAvailability(data)).then((response: any) => {
-   console.table('leave list 123', response?.payload?.data);
+   console.log('leave list 123', response?.payload?.data);
    const listArr: any = {};
    response?.payload?.data.forEach(
     (event: {

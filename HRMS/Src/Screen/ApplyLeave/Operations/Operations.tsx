@@ -25,6 +25,7 @@ export default function Opertaions() {
  const navigation = useNavigation<any>();
  const dispatch = useDispatch();
  const [modalVisible, setModalVisible] = useState(false);
+ const [overTime, setOverTime] = useState(false);
  const [data, setData] = useState<any>('');
 
  const cardData = [
@@ -40,35 +41,35 @@ export default function Opertaions() {
    title: 'Overtime',
    description: 'Apply and view status of your OT.',
    icon: OVERTIME,
-   screen: ''
+   screen: 'OverTime'
   },
   {
    id: 3,
    title: 'Comp.off',
    description: 'Apply and view status of your comp off.',
    icon: COMP_OFF,
-   screen: ''
+   screen: 'CompOff'
   },
   {
    id: 4,
    title: 'Expense',
    description: 'Add and view status of your Expenses.',
    icon: EXPENSE,
-   screen: ''
+   screen: 'Expense'
   },
   {
    id: 5,
    title: 'Assets',
    description: 'Request and view status of your Asset request.',
    icon: ASSETS,
-   screen: ''
+   screen: 'Assets'
   },
   {
    id: 6,
    title: 'Shift',
    description: 'Update and view status of your Shift.',
    icon: SHIFT,
-   screen: ''
+   screen: 'Shift'
   }
  ];
  useFocusEffect(
@@ -137,6 +138,7 @@ export default function Opertaions() {
       showsVerticalScrollIndicator={false}
      />
      <View style={{ height: '24%' }} />
+
      <PopUp
       logo={{ uri: data?.icon }}
       mainHeading={data?.title}

@@ -41,6 +41,14 @@ import ShortDayLeave from '../Screen/ApplyLeaveScreen/ShortDayleave/ShortDayLeav
 import EmergencyLeave from '../Screen/ApplyLeaveScreen/EmergencyLeave/EmergencyLeave';
 import EarnedLeave from '../Screen/ApplyLeaveScreen/EarnedLeave/EarnedLeave';
 import EditLeave from '../Screen/EditLeave/EditLeave';
+import OverTime from '../Screen/OverTime/OverTime';
+import CompOff from '../Screen/CompOff/CompOff';
+import Expense from '../Screen/Expense/Expense';
+import Shift from '../Screen/Shift/Shift';
+import Assets from '../Screen/Assets/Assets';
+import ShowOverTime from '../Screen/OverTime/ShowOverTime';
+import ShowExpense from '../Screen/Expense/ShowExpense';
+import ShowCompOff from '../Screen/CompOff/ShowCompOff';
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
 
@@ -205,6 +213,14 @@ const leaveTab = () => {
    <Stack.Screen name="LeaveReasonDetail" component={LeaveReasonDetail} />
    <Stack.Screen name="VerifyLeaveList" component={VerifyLeaveList} />
    <Stack.Screen name="ViewLeaveList" component={ViewLeaveList} />
+   <Stack.Screen name="OverTime" component={OverTime} />
+   <Stack.Screen name="ShowOverTime" component={ShowOverTime} />
+   <Stack.Screen name="CompOff" component={CompOff} />
+   <Stack.Screen name="Expense" component={Expense} />
+   <Stack.Screen name="ShowExpense" component={ShowExpense} />
+   <Stack.Screen name="ShowCompOff" component={ShowCompOff} />
+   <Stack.Screen name="Shift" component={Shift} />
+   <Stack.Screen name="Assets" component={Assets} />
   </Stack.Navigator>
  );
 };

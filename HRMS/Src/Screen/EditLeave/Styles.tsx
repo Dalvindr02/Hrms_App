@@ -227,7 +227,6 @@ export default StyleSheet.create({
   width: '100%'
  },
  dropdown: {
-  //   height: moderateScale(42),
   width: moderateScale(138),
   borderColor: Colors.gray,
   borderWidth: 0.5,

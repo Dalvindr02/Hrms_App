@@ -16,7 +16,7 @@ export default function TopHeader(props: any) {
      <Image style={Styles.menuIcon} source={MENU} />
     </TouchableOpacity>
     {props.isBack == false ? null : (
-     <View
+     <TouchableOpacity
       style={{
        marginTop: '5%',
        marginLeft: '3%',
@@ -33,7 +33,7 @@ export default function TopHeader(props: any) {
         navigation.goBack(), props?.backPress;
        }}
       />
-     </View>
+     </TouchableOpacity>
     )}
     <Text
      allowFontScaling={false}
