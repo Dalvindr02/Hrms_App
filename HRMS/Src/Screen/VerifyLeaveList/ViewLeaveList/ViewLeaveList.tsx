@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
  BackHandler,
  DeviceEventEmitter,
+ FlatList,
  Image,
  SafeAreaView,
  ScrollView,
@@ -23,9 +24,16 @@ import { unVerifyUserLeave } from '../../../Modules/unVerifyUserLeave';
 import { showToast } from '../../../Component/ShowMessages';
 import { setAdjustNothing } from 'rn-android-keyboard-adjust';
 import PopUp from './PopUp';
-import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
+import {
+ responsiveScreenHeight,
+ responsiveScreenWidth
+} from 'react-native-responsive-dimensions';
 import Icon from 'react-native-vector-icons/FontAwesome5';
 import FontFamily from '../../../Constants/FontFamily';
+import { USER } from '../../../Constants/Icons';
+import ActionButton from './ActionButtons';
+import { useAppSelector } from '../../../store';
+import { ADMIN, MANAGER } from '../../../Constants/ApiUrl';
 export default function ViewLeave(props: any) {
  const [leaveArr, setLeaveArr] = useState<any>('');
  const leaveId = props?.route?.params?.item;
@@ -33,11 +41,23 @@ export default function ViewLeave(props: any) {
  const [modalHide, setmodalHide] = useState(false);
  const { loading } = useSelector((state: any) => state.verifyUserLeave);
  const { loadingData } = useSelector((state: any) => state.getUserVerifyLeave);
-
+ const userData = useAppSelector((state) => state.dataStore.user);
+ const [dropdownVisible, setDropdownVisible] = useState(false);
  const { unVerifyLoading } = useSelector(
   (state: any) => state.unVerifyUserLeave
  );
-
+ const users = [
+  {
+   id: '1',
+   name: 'John Doe',
+   imageUrl: 'https://randomuser.me/api/portraits/men/9.jpg'
+  },
+  {
+   id: '2',
+   name: 'Jane Smith',
+   imageUrl: 'https://randomuser.me/api/portraits/men/2.jpg'
+  }
+ ];
  const [reason, setReason] = useState('');
  const navigation = useNavigation();
  const dispatch = useDispatch();
@@ -151,6 +171,18 @@ export default function ViewLeave(props: any) {
    }
   );
  };
+
+ const renderItem = ({ item }: any) => {
+  return (
+   <TouchableOpacity style={Styles.userContainer}>
+    {/* User Image */}
+    <Text style={Styles.userName}>{item.name}</Text>
+    <Image source={{ uri: item.imageUrl }} style={Styles.userImage} />
+    {/* User Name */}
+   </TouchableOpacity>
+  );
+ };
+
  return (
   <SafeAreaView style={Styles.container}>
    <TopHeader heading={'Verify Leave'} />
@@ -172,10 +204,33 @@ export default function ViewLeave(props: any) {
        )}
       </View>
       <View style={[Styles.textView, { top: 20, marginTop: '1%' }]}>
-       <Text allowFontScaling={false} style={[Styles.dateText]}>
-        Leave Type
-       </Text>
-       <Text allowFontScaling={false} style={[Styles.dateText]}>
+       <View style={Styles.leaveTypeView}>
+        <Text allowFontScaling={false} style={[Styles.dateText, { right: 4 }]}>
+         Leave Type
+        </Text>
+        <View
+         style={[
+          Styles.paidView,
+          {
+           backgroundColor:
+            leaveArr[0]?.paid_unpaid == 'Paid'
+             ? Colors.green
+             : Colors.darkYellow
+          }
+         ]}>
+         <Text
+          allowFontScaling={false}
+          style={[
+           Styles.dateText,
+           { color: Colors.white, fontFamily: FontFamily.firaMedium }
+          ]}>
+          {leaveArr[0]?.paid_unpaid}
+         </Text>
+        </View>
+       </View>
+       <Text
+        allowFontScaling={false}
+        style={[Styles.dateText, { top: responsiveScreenHeight(1.5) }]}>
         Total Days
        </Text>
       </View>
@@ -184,13 +239,11 @@ export default function ViewLeave(props: any) {
         <Text allowFontScaling={false} style={Styles.dateText}>
          {leaveArr[0]?.leave_type}
         </Text>
-        {/* <SimpleLineIcons name="arrow-down" size={18} color={Colors.black} /> */}
        </TouchableOpacity>
        <TouchableOpacity disabled={true} style={Styles.startDateBtn}>
         <Text allowFontScaling={false} style={Styles.dateText}>
          {leaveArr[0]?.days} Days
         </Text>
-        {/* <SimpleLineIcons name="arrow-down" size={18} color={Colors.black} /> */}
        </TouchableOpacity>
       </View>
       <View style={Styles.textView}>
@@ -280,30 +333,55 @@ export default function ViewLeave(props: any) {
        reason={reason}
        loading={unVerifyLoading}
       />
-      <Text
-       allowFontScaling={false}
-       style={{
-        bottom: 10,
-        color: Colors.black,
-        fontFamily: FontFamily.firaRegular,
-        fontSize: 15,
-        marginLeft: '6%',
-        marginTop: '-3%'
-       }}>
+      <Text allowFontScaling={false} style={Styles.reasonHeading}>
        Reason
       </Text>
       <View style={[Styles.reasonView, { marginTop: '-1%' }]}>
-       <TextInput
-        value={leaveArr[0]?.reason}
-        allowFontScaling={false}
-        editable={false}
-        placeholder="Reason"
-        placeholderTextColor={Colors.black}
-        multiline={true}
-        style={Styles.reasonInput}
+       <Text style={[Styles.reasonInput, { height: leaveArr[0]?.reason }]}>
+        {leaveArr[0]?.reason}
+       </Text>
+      </View>
+      <Text allowFontScaling={false} style={Styles.informHeading}>
+       To Inform
+      </Text>
+      <View style={[Styles.reasonView, { marginTop: '-1%' }]}>
+       <FlatList
+        data={users}
+        renderItem={renderItem}
+        keyExtractor={(item) => item.id}
+        horizontal={true} // Makes the list horizontal
+        showsHorizontalScrollIndicator={false} // Hides the scroll indicator
        />
       </View>
-
+      <View style={Styles.verifyView}>
+       <View>
+        <Text allowFontScaling={false} style={Styles.verifyHeadingText}>
+         Verified By
+        </Text>
+        <View
+         style={[Styles.userContainer, { width: responsiveScreenWidth(40) }]}>
+         <Image style={Styles.userImage} source={USER} />
+         <Text allowFontScaling={false} style={Styles.userName}>
+          User Name
+         </Text>
+        </View>
+       </View>
+       <View>
+        <Text allowFontScaling={false} style={Styles.verifyHeadingText}>
+         Approved By
+        </Text>
+        <View
+         style={[
+          Styles.userContainer,
+          { width: responsiveScreenWidth(40), marginTop: '5%' }
+         ]}>
+         <Image style={Styles.userImage} source={USER} />
+         <Text allowFontScaling={false} style={Styles.userName}>
+          User Name
+         </Text>
+        </View>
+       </View>
+      </View>
       {leaveArr[0]?.verified_status == 1 ? (
        <TouchableOpacity
         disabled={true}
@@ -359,25 +437,44 @@ export default function ViewLeave(props: any) {
         </Text>
        </TouchableOpacity>
       ) : (
-       <View style={Styles.bottomView}>
-        <TouchableOpacity
-         onPress={() => setmodalHide(true)}
-         style={Styles.unVerifyBtn}>
-         <Text allowFontScaling={false} style={Styles.unVerifyText}>
-          Unverify
-         </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-         onPress={() => setModalVisible(true)}
-         style={Styles.verifyBtn}>
-         <Text allowFontScaling={false} style={Styles.verifyText}>
-          Verify
-         </Text>
-        </TouchableOpacity>
+       <View>
+        {userData?.user_role == MANAGER ? (
+         <View style={Styles.bottomView}>
+          <TouchableOpacity
+           onPress={() => setmodalHide(true)}
+           style={Styles.unVerifyBtn}>
+           <Text allowFontScaling={false} style={Styles.unVerifyText}>
+            Unverify
+           </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+           onPress={() => setModalVisible(true)}
+           style={Styles.verifyBtn}>
+           <Text allowFontScaling={false} style={Styles.verifyText}>
+            Verify
+           </Text>
+          </TouchableOpacity>
+         </View>
+        ) : userData?.user_role == ADMIN ? (
+         <View style={{ marginTop: '10%' }}>
+          <ActionButton
+           onPressAction={() => setDropdownVisible(!dropdownVisible)}
+           iconPress={dropdownVisible}
+           dropdownVisible={dropdownVisible}
+          />
+         </View>
+        ) : null}
        </View>
       )}
 
-      <View style={{ height: moderateScale(30) }} />
+      <View
+       style={{
+        height:
+         userData?.user_role == ADMIN
+          ? responsiveScreenHeight(5)
+          : moderateScale(30)
+       }}
+      />
      </ScrollView>
     </View>
    </View>

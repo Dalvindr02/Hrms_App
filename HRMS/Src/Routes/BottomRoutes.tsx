@@ -49,6 +49,9 @@ import Assets from '../Screen/Assets/Assets';
 import ShowOverTime from '../Screen/OverTime/ShowOverTime';
 import ShowExpense from '../Screen/Expense/ShowExpense';
 import ShowCompOff from '../Screen/CompOff/ShowCompOff';
+import TotalLeaveList from '../Screen/TotalLeaveList/TotalLeaveList';
+import Pipeline from '../Screen/Pipeline/Pipeline';
+import ViewUserDetail from '../Screen/Pipeline/ViewUserDetail/ViewUserDetail';
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
 
@@ -212,6 +215,7 @@ const leaveTab = () => {
    <Stack.Screen name="EditLeave" component={EditLeave} />
    <Stack.Screen name="LeaveReasonDetail" component={LeaveReasonDetail} />
    <Stack.Screen name="VerifyLeaveList" component={VerifyLeaveList} />
+   <Stack.Screen name="TotalLeaveList" component={TotalLeaveList} />
    <Stack.Screen name="ViewLeaveList" component={ViewLeaveList} />
    <Stack.Screen name="OverTime" component={OverTime} />
    <Stack.Screen name="ShowOverTime" component={ShowOverTime} />
@@ -268,6 +272,8 @@ const homeTab = () => {
    <Stack.Screen name="VerifyLeaveList" component={VerifyLeaveList} />
    <Stack.Screen name="ViewLeaveList" component={ViewLeaveList} />
    <Stack.Screen name="ViewAll" component={ViewAll} />
+   <Stack.Screen name="Pipeline" component={Pipeline} />
+   <Stack.Screen name="ViewUserDetail" component={ViewUserDetail} />
   </Stack.Navigator>
  );
 };

@@ -31,6 +31,19 @@ export const PROFILE_TAB = require('../Images/profileTab.png');
 export const FILE_ICON = require('../Images/file.png');
 export const EDIT_ICON = require('../Images/edit.png');
 export const WORK = require('../Images/workAnniversary.jpeg');
+export const HOME_ICON = require('../Images/homeIcon.png');
+export const PIPELINE = require('../Images/pipeline.png');
+export const ATTENDANCE = require('../Images/attendance.png');
+export const LEAVE_ICON = require('../Images/leaveIcon.png');
+export const EDUCATION = require('../Images/education.png');
+export const SKILL = require('../Images/skill-Icon.png');
+export const DIRECTREPORTING = require('../Images/directReporting.png');
+export const REACHOUT = require('../Images/reachOut.png');
+export const FINANCIAL = require('../Images/financial.png');
+export const SEPERATION = require('../Images/separation.png');
+export const INTERVIEW = require('../Images/interview.png');
+export const WORKSTATION = require('../Images/workstation.png');
+export const WORKINFO = require('../Images/workInfo.png');
 
 export const COMP_OFF =
  'https://maxxhrms.maxxmannsupport.com/new_dashboard/img/operation/Comp-off.png';

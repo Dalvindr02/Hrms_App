@@ -1,0 +1,21 @@
+{
+ "version": "0.2.0",
+ "configurations": [
+  {
+   "name": "Debug Android",
+   "request": "launch",
+   "type": "reactnative",
+   "platform": "android",
+   "target": "simulator",
+   "skipFiles": ["<node_internals>/**"]
+  },
+  {
+   "name": "Debug iOS",
+   "request": "launch",
+   "type": "reactnative",
+   "platform": "ios",
+   "target": "simulator",
+   "skipFiles": ["<node_internals>/**"]
+  }
+ ]
+}

@@ -6,6 +6,7 @@ import {
  Image,
  SafeAreaView,
  Text,
+ TouchableOpacity,
  View
 } from 'react-native';
 import TopHeader from '../../Component/TopHeader/TopHeader';
@@ -46,8 +47,8 @@ export default function VerifyLeaveList() {
   React.useCallback(() => {
    const onBackPress = () => {
     navigation.goBack();
-    // Return true to stop default back navigaton
-    // Return false to keep default back navigaton
+    // Return true to stop default back navigation
+    // Return false to keep default back navigation
     return true;
    };
 
@@ -74,7 +75,9 @@ export default function VerifyLeaveList() {
  //@ts-ignore
  const leaveDetaiView = ({ item, index }) => {
   return (
-   <View>
+   <TouchableOpacity
+    activeOpacity={0.5}
+    onPress={() => navigation.navigate('ViewLeaveList', { item: item?.id })}>
     <View style={Styles.listContainer}>
      {item?.emp_pic == '' || item?.emp_pic == null ? (
       <FontAwesome5
@@ -169,14 +172,14 @@ export default function VerifyLeaveList() {
       </View>
      </View>
      <Entypo
+      disabled={true}
       name="chevron-thin-right"
       size={22}
       color={Colors.pencilColor}
-      onPress={() => navigation.navigate('ViewLeaveList', { item: item?.id })}
      />
     </View>
     <View style={Styles.itemFooter} />
-   </View>
+   </TouchableOpacity>
   );
  };
 

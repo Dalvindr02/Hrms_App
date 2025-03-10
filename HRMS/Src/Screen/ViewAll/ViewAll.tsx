@@ -56,7 +56,6 @@ export default function ViewAll(props: any) {
       {moment(item?.date).format('DD-MM-YYYY')}
      </Text>
     </View>
-
     {item?.type == 'BirthDay' ? (
      <Image style={Styles.eventIcon} source={CAKE} />
     ) : item?.type == 'Event' ? (

@@ -83,7 +83,6 @@ export default function CompOff() {
 
    // Format the duration string
    const durationString = `${days}d ${hours}h ${minutes}m`;
-
    setDuration(durationString);
   }
  };
@@ -98,7 +97,6 @@ export default function CompOff() {
    ]}
    activeOpacity={0.5}
    style={styles.card}>
-   {/* Avatar and Created By */}
    <View style={styles.headerRow}>
     <View style={styles.avatarWrapper}>
      <Image source={{ uri: item.avatar }} style={styles.avatar} />
@@ -108,7 +106,7 @@ export default function CompOff() {
       allowFontScaling={false}
       style={[styles.label, { top: responsiveScreenHeight(1) }]}>
       <Text allowFontScaling={false} style={[styles.createdBy]}>
-       Created By:{' '}
+       Created By:
       </Text>
       {item.createdBy}
      </Text>

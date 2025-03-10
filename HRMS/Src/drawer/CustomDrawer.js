@@ -1,13 +1,29 @@
-import { View, Text, SafeAreaView, DeviceEventEmitter } from 'react-native';
+import {
+ View,
+ Text,
+ SafeAreaView,
+ DeviceEventEmitter,
+ TouchableOpacity,
+ Image
+} from 'react-native';
 import React, { useEffect, useState } from 'react';
 import CommonCard from './CommonCard';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../Constants/Colors';
-import { USERICON } from '../Constants/Icons';
+import {
+ ATTENDANCE,
+ HOME_ICON,
+ HOMETAB,
+ LEAVE_ICON,
+ PIPELINE,
+ USERICON
+} from '../Constants/Icons';
 import FontFamily from '../Constants/FontFamily';
 import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useAppSelector } from '../store';
 const CustomDrawer = ({ navigation }) => {
+ const userData = useAppSelector((state) => state.dataStore?.user);
  //  const userData = useAppSelector((state) => state.dataStore.user);
  const logOut = async () => {
   await AsyncStorage.clear();
@@ -49,45 +65,52 @@ const CustomDrawer = ({ navigation }) => {
       borderRadius: 100,
       borderColor: Colors.darkPurple
      }}>
-     {/* {userData?.user?.avatar == '' ? (
+     {userData?.userInfo?.photo == '' || userData?.userInfo?.photo == null ? (
       <TouchableOpacity onPress={() => navigation.navigate('ViewProfile')}>
-       <Icon name="user" size={40} color={Colors.black} />
+       <Image
+        style={{
+         width: moderateScale(70),
+         height: moderateScale(70),
+         borderRadius: 70
+        }}
+        source={USERICON}
+       />
       </TouchableOpacity>
      ) : (
       <TouchableOpacity onPress={() => navigation.navigate('ViewProfile')}>
        <Image
         style={{
-         width: moderateScale(55),
-         height: moderateScale(55),
-         borderRadius: 30
+         width: moderateScale(70),
+         height: moderateScale(70),
+         borderRadius: 70
         }}
-        source={USERICON}
+        source={{ uri: userData?.userInfo?.photo }}
        />
       </TouchableOpacity>
-     )} */}
+     )}
     </View>
     <View style={{ alignSelf: 'flex-start', marginLeft: '11%' }}>
      <Text
       allowFontScaling={false}
       style={{
        color: Colors.black,
-       fontSize: 19,
+       fontSize: 22,
        fontFamily: FontFamily.medium,
        textAlign: 'center',
        marginTop: '5%'
       }}>
-      name
+      {userData?.data?.name ? userData?.data?.name : '--------'}
      </Text>
      <Text
       allowFontScaling={false}
       style={{
        color: Colors.pencilColor,
-       fontSize: 11.5,
-       fontFamily: FontFamily.poppinRegular,
+       fontSize: 13,
+       fontFamily: FontFamily.latoRegular,
        textAlign: 'center',
        marginTop: '2%'
       }}>
-      email
+      {userData?.data?.email ? userData?.data?.email : '--------'}
      </Text>
     </View>
     <View
@@ -107,11 +130,11 @@ const CustomDrawer = ({ navigation }) => {
       bgColor: 'red'
      }}>
      <CommonCard
-      icon={USERICON}
+      icon={HOME_ICON}
       count={''}
       title={'Home'}
-      height={moderateScale(18)}
-      width={moderateScale(18)}
+      height={moderateScale(22)}
+      width={moderateScale(22)}
       bgColor={selectedTab === 'Home' ? Colors.lightOrange : Colors.white}
       textColor={
        selectedTab === 'Home' ? Colors.darkOrange : Colors.pencilColor
@@ -130,19 +153,19 @@ const CustomDrawer = ({ navigation }) => {
       height: moderateScale(60)
      }}>
      <CommonCard
-      icon={USERICON}
+      icon={PIPELINE}
       count={'10+'}
       isNew={true}
-      height={moderateScale(18)}
-      width={moderateScale(18)}
-      title={'Schedule'}
-      bgColor={selectedTab === 'Schedule' ? Colors.lightOrange : Colors.white}
+      height={moderateScale(25)}
+      width={moderateScale(25)}
+      title={'Pipeline'}
+      bgColor={selectedTab === 'Pipeline' ? Colors.lightOrange : Colors.white}
       textColor={
-       selectedTab === 'Schedule' ? Colors.darkOrange : Colors.pencilColor
+       selectedTab === 'Pipeline' ? Colors.darkOrange : Colors.pencilColor
       }
-      tintColor={selectedTab === 'Schedule' ? Colors.darkOrange : Colors.black}
+      tintColor={selectedTab === 'Pipeline' ? Colors.darkOrange : Colors.black}
       onClick={() => {
-       navigation.navigate('Schedule'), handleTabPress('Schedule');
+       navigation.navigate('Pipeline'), handleTabPress('Pipeline');
       }}
      />
     </View>
@@ -153,11 +176,11 @@ const CustomDrawer = ({ navigation }) => {
       height: moderateScale(60)
      }}>
      <CommonCard
-      icon={USERICON}
+      icon={LEAVE_ICON}
       count={'10+'}
-      height={moderateScale(18)}
-      width={moderateScale(18)}
-      title={'LeaveReasonDetail'}
+      height={moderateScale(25)}
+      width={moderateScale(25)}
+      title={'Leaves'}
       bgColor={
        selectedTab === 'LeaveReasonDetail' ? Colors.lightOrange : Colors.white
       }

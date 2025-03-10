@@ -88,6 +88,7 @@ export default function Home() {
    setAttendance(response?.payload?.data);
   });
  };
+
  useEffect(() => {
   getAllEvents();
   getUserPunchList();
@@ -233,9 +234,11 @@ export default function Home() {
       </View>
      </View>
     </View>
+
     <Text allowFontScaling={false} style={Styles.headingText}>
      Attendance
     </Text>
+
     <View style={Styles.attendanceView}>
      <View style={{ justifyContent: 'center', alignItems: 'center' }}>
       <View style={Styles.coloredView}>
@@ -341,6 +344,7 @@ export default function Home() {
       </View>
      )}
     </View>
+
     <View style={{ height: 30 }} />
    </ScrollView>
   </SafeAreaView>

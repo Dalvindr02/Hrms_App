@@ -2,7 +2,10 @@ import { StyleSheet } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
 import Colors from '../../../Constants/Colors';
 import FontFamily from '../../../Constants/FontFamily';
-import { responsiveScreenHeight } from 'react-native-responsive-dimensions';
+import {
+ responsiveScreenHeight,
+ responsiveScreenWidth
+} from 'react-native-responsive-dimensions';
 
 export default StyleSheet.create({
  container: {
@@ -144,19 +147,19 @@ export default StyleSheet.create({
   width: moderateScale(310),
   alignSelf: 'center',
   borderRadius: 7,
-  borderWidth: 1,
+  borderWidth: 1.2,
   borderColor: Colors.gray,
   marginTop: '7%'
  },
  reasonInput: {
   width: moderateScale(300),
-  height: moderateScale(50),
+  height: moderateScale(55),
   fontFamily: FontFamily.poppinRegular,
   textAlignVertical: 'top',
-  padding: 1,
+  padding: 4,
   color: Colors.black,
   paddingLeft: 15,
-  marginTop: '3%',
+  //   marginTop: '3%',
   backgroundColor: Colors.white,
   alignSelf: 'center'
  },
@@ -233,40 +236,104 @@ export default StyleSheet.create({
  },
  bottomView: {
   flexDirection: 'row',
-  justifyContent: 'space-around',
+  justifyContent: 'space-evenly',
   alignItems: 'center',
-  width: moderateScale(300),
-  alignSelf: 'center',
+  width: moderateScale(250),
+  alignSelf: 'flex-end',
   padding: 5,
   marginTop: '10%'
  },
  unVerifyBtn: {
   justifyContent: 'center',
   alignItems: 'center',
-  width: moderateScale(100),
-  padding: 9,
-  backgroundColor: Colors.white,
-  borderWidth: 1,
-  borderColor: Colors.pureRed,
-  borderRadius: 5
- },
-
- unVerifyText: {
-  color: Colors.black,
-  fontFamily: FontFamily.firaRegular,
-  fontSize: 15
+  width: moderateScale(95),
+  padding: 8,
+  backgroundColor: Colors.lightOrange,
+  //
+  borderRadius: 15
  },
  verifyBtn: {
   justifyContent: 'center',
   alignItems: 'center',
-  width: moderateScale(100),
-  padding: 10,
-  backgroundColor: Colors.green,
-  borderRadius: 5
+  width: moderateScale(95),
+  padding: 8,
+  backgroundColor: Colors.lightGreen,
+  borderRadius: 15
  },
- verifyText: {
-  color: Colors.white,
+ unVerifyText: {
+  color: Colors.darkOrange,
   fontFamily: FontFamily.firaRegular,
   fontSize: 15
+ },
+
+ verifyText: {
+  color: Colors.green,
+  fontFamily: FontFamily.firaRegular,
+  fontSize: 15
+ },
+ verifyView: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  width: responsiveScreenWidth(90)
+ },
+ verifyHeadingText: {
+  bottom: 10,
+  color: Colors.black,
+  fontFamily: FontFamily.firaRegular,
+  fontSize: 15,
+  marginLeft: responsiveScreenWidth(6),
+  marginTop: responsiveScreenHeight(3)
+ },
+ userContainer: {
+  alignItems: 'center',
+  flexDirection: 'row',
+  justifyContent: 'space-around',
+  width: moderateScale(150),
+  backgroundColor: Colors.white,
+  padding: 10,
+  borderRadius: 10,
+  bottom: 1
+ },
+ userImage: {
+  width: moderateScale(40),
+  height: moderateScale(40),
+  borderRadius: 40,
+  marginBottom: 5
+ },
+ userName: {
+  fontSize: 14,
+  fontFamily: FontFamily.firaRegular,
+  color: Colors.pencilColor
+ },
+
+ leaveTypeView: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  padding: 4,
+  width: moderateScale(125)
+ },
+ paidView: {
+  padding: 7,
+  borderRadius: 5,
+  justifyContent: 'center',
+  alignItems: 'center'
+ },
+ reasonHeading: {
+  bottom: 10,
+  color: Colors.black,
+  fontFamily: FontFamily.firaRegular,
+  fontSize: 15,
+  marginLeft: '6%',
+  marginTop: '-3%'
+ },
+ informHeading: {
+  bottom: 10,
+  color: Colors.black,
+  fontFamily: FontFamily.firaRegular,
+  fontSize: 15,
+  marginLeft: '6%',
+  marginTop: responsiveScreenHeight(4)
  }
 });

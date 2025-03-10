@@ -88,7 +88,7 @@ const Login = () => {
   try {
    const response = await dispatch<any>(userLogin(data));
    const { status, message } = response.payload?.data || {};
-
+   console.log('login api data 123', response?.payload);
    // Call handleResponse and pass necessary arguments
    handleResponse(
     status, // API response status (true/false)

@@ -64,5 +64,8 @@ export default {
  bag8Bg: '#dca47f',
  bag9Bg: '#eb849c',
  bag10Bg: '#979dc1',
- bag11Bg: '#c7d3c0'
+ bag11Bg: '#c7d3c0',
+ graientColor: ['rgb(61, 56, 204)', 'rgb(255, 94, 0)', ' rgb(97, 166, 242)'],
+ btnGradient: ['(0deg, rgba(255, 214, 0, 1)', 'rgba(255, 94, 0, 1) 0%)'],
+ whiteGradient: ['white', 'white', 'white']
 };

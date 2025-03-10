@@ -110,7 +110,7 @@ export default function Opertaions() {
       {item.description}
      </Text>
      <TouchableOpacity
-      //   disabled={item?.screen == '' ? true : false}
+      // disabled={item?.screen == '' ? true : false}
       onPress={() => goToScreen()}
       activeOpacity={0.5}
       style={Styles.exploreBtn}>

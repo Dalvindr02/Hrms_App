@@ -22,7 +22,7 @@ import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
 import Loader from '../../Component/Loader';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { useAppSelector } from '../../store';
-import { MANAGER } from '../../Constants/ApiUrl';
+import { ADMIN, MANAGER } from '../../Constants/ApiUrl';
 export default function LeaveReasonDetail() {
  const navigation = useNavigation<any>();
  const dispatch = useDispatch();
@@ -231,7 +231,7 @@ export default function LeaveReasonDetail() {
       name="chevron-thin-right"
       size={22}
       color={Colors.pencilColor}
-      // onPress={() => navigation.navigate('ViewLeave', { item: item })}
+      //onPress={() => navigation.navigate('ViewLeave', { item: item })}
      />
     </TouchableOpacity>
     <View style={Styles.itemFooter} />
@@ -244,10 +244,21 @@ export default function LeaveReasonDetail() {
    <View style={Styles.container}>
     <TopHeader
      heading={'Leave'}
-     isButton={userData?.user_role == MANAGER && true}
-     btnText={userData?.user_role == MANAGER && 'Leave Requests'}
+     isButton={userData?.user_role === MANAGER || userData?.user_role === ADMIN}
+     btnText={
+      userData?.user_role === MANAGER || userData?.user_role === ADMIN
+       ? 'Leave List'
+       : null
+     }
      onPress={() => {
-      userData?.user_role == MANAGER && navigation.navigate('VerifyLeaveList');
+      if (
+       userData?.user_role === MANAGER
+        ? navigation.navigate('VerifyLeaveList')
+        : userData?.user_role === ADMIN
+        ? navigation.navigate('TotalLeaveList')
+        : null
+      ) {
+      }
      }}
     />
     <View style={Styles.mainView}>

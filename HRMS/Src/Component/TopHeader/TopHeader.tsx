@@ -12,7 +12,9 @@ export default function TopHeader(props: any) {
  return (
   <View style={Styles.mainView}>
    <View style={Styles.textWidth}>
-    <TouchableOpacity disabled={true} onPress={() => navigation.toggleDrawer()}>
+    <TouchableOpacity
+     disabled={false}
+     onPress={() => navigation.toggleDrawer()}>
      <Image style={Styles.menuIcon} source={MENU} />
     </TouchableOpacity>
     {props.isBack == false ? null : (

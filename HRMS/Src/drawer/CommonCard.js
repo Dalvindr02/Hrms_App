@@ -47,9 +47,9 @@ const CommonCard = ({
       allowFontScaling={false}
       style={{
        marginLeft: responsiveScreenWidth(11),
-       fontFamily: FontFamily.medium,
+       fontFamily: FontFamily.firaSemiBold,
        color: textColor,
-       fontSize: 16
+       fontSize: 17
       }}>
       {title}
      </Text>
