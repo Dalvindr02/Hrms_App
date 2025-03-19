@@ -8,8 +8,6 @@ import {
 } from 'react-native-responsive-dimensions';
 import Colors from '../../../../Constants/Colors';
 import FontFamily from '../../../../Constants/FontFamily';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import Entypo from 'react-native-vector-icons/Entypo';
 import { WORKINFO } from '../../../../Constants/Icons';
 
 export default function WorkInfo(props: any) {

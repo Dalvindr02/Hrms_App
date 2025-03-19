@@ -56,7 +56,7 @@ export default function ShareComponent(props: any) {
         renderButton={(selectedItem: { title: any }, isOpened: any) => {
          return (
           <View style={[styles.dropdown, { marginTop: '2%' }]}>
-           <Text style={styles.dropdownButtonTxtStyle}>
+           <Text allowFontScaling={false} style={styles.dropdownButtonTxtStyle}>
             {(selectedItem && selectedItem.title) || 'Select '}
            </Text>
            <MaterialCommunityIcons
@@ -120,7 +120,9 @@ export default function ShareComponent(props: any) {
             ...styles.dropdownItemStyle,
             ...(isSelected && { backgroundColor: Colors.gray })
            }}>
-           <Text style={styles.dropdownItemTxtStyle}>{item.title}</Text>
+           <Text allowFontScaling={false} style={styles.dropdownItemTxtStyle}>
+            {item.title}
+           </Text>
           </View>
          );
         }}

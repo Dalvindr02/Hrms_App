@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
  innerTimeText: {
   color: Colors.black,
   fontFamily: FontFamily.latoRegular,
-  fontSize: 14,
+  fontSize: 12,
   marginLeft: '7%'
  },
  label: {

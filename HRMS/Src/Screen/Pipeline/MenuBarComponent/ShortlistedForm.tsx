@@ -1,4 +1,3 @@
-import moment from 'moment';
 import React from 'react';
 import {
  Text,
@@ -16,7 +15,6 @@ import {
  responsiveScreenHeight,
  responsiveScreenWidth
 } from 'react-native-responsive-dimensions';
-
 import SelectDropdown from 'react-native-select-dropdown';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 export default function ShortlistedForm(props: any) {

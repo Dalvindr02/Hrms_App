@@ -23,7 +23,10 @@ import {
  PARTY,
  WORK
 } from '../../Constants/Icons';
-import { responsiveScreenWidth } from 'react-native-responsive-dimensions';
+import {
+ responsiveScreenHeight,
+ responsiveScreenWidth
+} from 'react-native-responsive-dimensions';
 import Feather from 'react-native-vector-icons/Feather';
 import { useAppSelector } from '../../store';
 import moment from 'moment';
@@ -116,7 +119,20 @@ export default function Home() {
      <Text allowFontScaling={false} style={Styles.eventMainHeading}>
       {item?.event_name}
      </Text>
-     <Text allowFontScaling={false} style={Styles.eventDateText}>
+     <Text
+      allowFontScaling={false}
+      style={[
+       Styles.eventDateText,
+       { marginTop: responsiveScreenHeight(0.3), fontSize: 12 }
+      ]}>
+      {item?.type}
+     </Text>
+     <Text
+      allowFontScaling={false}
+      style={[
+       Styles.eventDateText,
+       { marginTop: responsiveScreenHeight(0.3) }
+      ]}>
       {moment(item?.date).format('DD-MM-YYYY')}
      </Text>
     </View>

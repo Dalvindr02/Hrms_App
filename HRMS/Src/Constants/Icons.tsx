@@ -44,6 +44,11 @@ export const SEPERATION = require('../Images/separation.png');
 export const INTERVIEW = require('../Images/interview.png');
 export const WORKSTATION = require('../Images/workstation.png');
 export const WORKINFO = require('../Images/workInfo.png');
+export const JOBPOSITION = require('../Images/jobPosition.png');
+export const JOBTITLE = require('../Images/jobTitle.png');
+export const ABOUTICON = require('../Images/aboutIcon.png');
+export const SKILL_ICON = require('../Images/skillIcon.png');
+export const DOCUMENT = require('../Images/docsIcon.png');
 
 export const COMP_OFF =
  'https://maxxhrms.maxxmannsupport.com/new_dashboard/img/operation/Comp-off.png';

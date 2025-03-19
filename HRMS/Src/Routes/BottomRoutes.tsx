@@ -52,6 +52,7 @@ import ShowCompOff from '../Screen/CompOff/ShowCompOff';
 import TotalLeaveList from '../Screen/TotalLeaveList/TotalLeaveList';
 import Pipeline from '../Screen/Pipeline/Pipeline';
 import ViewUserDetail from '../Screen/Pipeline/ViewUserDetail/ViewUserDetail';
+import JobPosition from '../Screen/JobPosition/JobPosition';
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
 
@@ -273,6 +274,7 @@ const homeTab = () => {
    <Stack.Screen name="ViewLeaveList" component={ViewLeaveList} />
    <Stack.Screen name="ViewAll" component={ViewAll} />
    <Stack.Screen name="Pipeline" component={Pipeline} />
+   <Stack.Screen name="JobPosition" component={JobPosition} />
    <Stack.Screen name="ViewUserDetail" component={ViewUserDetail} />
   </Stack.Navigator>
  );

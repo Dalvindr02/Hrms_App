@@ -53,10 +53,13 @@ export default function ActionMenu(props: any) {
     </TouchableOpacity>
     <Divider />
     <TouchableOpacity
-     onPress={() => handleAction()}
+     onPress={() => {
+      handleAction();
+      props?.onPressIntroCall?.();
+     }}
      style={styles.menuInnerBtnStyle}>
      <IconButton icon="check-circle" size={21} />
-     <Menu.Item title="Intro.. Call" titleStyle={styles.menuTextStyle} />
+     <Menu.Item title="Intro... Call" titleStyle={styles.menuTextStyle} />
     </TouchableOpacity>
     <Divider />
     <TouchableOpacity

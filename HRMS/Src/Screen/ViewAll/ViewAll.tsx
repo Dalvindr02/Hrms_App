@@ -14,11 +14,16 @@ import { APP_LOGO, CAKE, HOLIDAY, PARTY, WORK } from '../../Constants/Icons';
 import moment from 'moment';
 import FontFamily from '../../Constants/FontFamily';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { responsiveScreenHeight } from 'react-native-responsive-dimensions';
 
 export default function ViewAll(props: any) {
  console.warn('params 123', props?.route?.params?.data);
  const Events = props?.route?.params?.data;
  const navigation = useNavigation();
+ const data = Array.from({ length: 30 }, (_, index) => ({
+  id: `${index + 1}`,
+  label: `Item ${index + 1}`
+ }));
  useFocusEffect(
   React.useCallback(() => {
    const onBackPress = () => {
@@ -52,7 +57,20 @@ export default function ViewAll(props: any) {
      <Text allowFontScaling={false} style={Styles.eventMainHeading}>
       {item?.event_name}
      </Text>
-     <Text allowFontScaling={false} style={Styles.eventDateText}>
+     <Text
+      allowFontScaling={false}
+      style={[
+       Styles.eventDateText,
+       { marginTop: responsiveScreenHeight(0.3), fontSize: 11 }
+      ]}>
+      {item?.type}
+     </Text>
+     <Text
+      allowFontScaling={false}
+      style={[
+       Styles.eventDateText,
+       { marginTop: responsiveScreenHeight(0.3) }
+      ]}>
       {moment(item?.date).format('DD-MM-YYYY')}
      </Text>
     </View>
@@ -87,6 +105,7 @@ export default function ViewAll(props: any) {
       <FlatList
        data={Events}
        renderItem={eventList}
+       initialNumToRender={21}
        key={'_'}
        keyExtractor={(item: any) => '_' + item.id}
        showsVerticalScrollIndicator={false}

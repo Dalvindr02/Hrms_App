@@ -8,7 +8,6 @@ import {
 } from 'react-native-responsive-dimensions';
 import Colors from '../../../../Constants/Colors';
 import FontFamily from '../../../../Constants/FontFamily';
-import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 
 export default function PersonalInfo(props: any) {
@@ -79,7 +78,6 @@ export default function PersonalInfo(props: any) {
        Personal Info
       </Text>
      </View>
-
      {renderList()}
     </View>
    )}

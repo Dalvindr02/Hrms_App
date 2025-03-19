@@ -33,10 +33,6 @@ export default function ViewUserDetail() {
   { id: 6, btn: 'Reach Out info' },
   { id: 7, btn: 'Financial info' },
   { id: 8, btn: 'WorkStation info' }
-  // { id: 9, btn: 'Education info' },
-  // { id: 10, btn: 'Seperation info' },
-  //{ id: 11, btn: 'Experience info' },
-  //{ id: 12, btn: 'Interview detail' }
  ];
  const renderBtnList = ({ item, index }: any) => {
   return (

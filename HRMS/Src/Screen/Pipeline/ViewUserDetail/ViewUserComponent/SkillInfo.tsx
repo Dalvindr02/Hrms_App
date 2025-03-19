@@ -8,8 +8,7 @@ import {
 } from 'react-native-responsive-dimensions';
 import Colors from '../../../../Constants/Colors';
 import FontFamily from '../../../../Constants/FontFamily';
-
-import { SKILL, WORKINFO } from '../../../../Constants/Icons';
+import { SKILL } from '../../../../Constants/Icons';
 
 export default function SkillInfo(props: any) {
  const userData = [
@@ -24,7 +23,9 @@ export default function SkillInfo(props: any) {
   return (
    <View style={{ padding: 6 }}>
     <TouchableOpacity style={[styles.btnStyle, { width: item?.title }]}>
-     <Text style={[styles.btnTextStyle]}>{item?.title}</Text>
+     <Text allowFontScaling={false} style={[styles.btnTextStyle]}>
+      {item?.title}
+     </Text>
     </TouchableOpacity>
    </View>
   );

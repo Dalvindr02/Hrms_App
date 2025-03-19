@@ -14,6 +14,7 @@ import {
  ATTENDANCE,
  HOME_ICON,
  HOMETAB,
+ JOBPOSITION,
  LEAVE_ICON,
  PIPELINE,
  USERICON
@@ -166,6 +167,33 @@ const CustomDrawer = ({ navigation }) => {
       tintColor={selectedTab === 'Pipeline' ? Colors.darkOrange : Colors.black}
       onClick={() => {
        navigation.navigate('Pipeline'), handleTabPress('Pipeline');
+      }}
+     />
+    </View>
+    <View
+     style={{
+      width: '100%',
+      marginTop: 12,
+      height: moderateScale(60)
+     }}>
+     <CommonCard
+      icon={JOBPOSITION}
+      count={'10+'}
+      isNew={true}
+      height={moderateScale(25)}
+      width={moderateScale(25)}
+      title={'JobPosition'}
+      bgColor={
+       selectedTab === 'JobPosition' ? Colors.lightOrange : Colors.white
+      }
+      textColor={
+       selectedTab === 'JobPosition' ? Colors.darkOrange : Colors.pencilColor
+      }
+      tintColor={
+       selectedTab === 'JobPosition' ? Colors.darkOrange : Colors.black
+      }
+      onClick={() => {
+       navigation.navigate('JobPosition'), handleTabPress('JobPosition');
       }}
      />
     </View>
