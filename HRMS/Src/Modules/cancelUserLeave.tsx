@@ -23,24 +23,11 @@ export const cancelUserLeave = createAsyncThunk(
    }
   });
 
-  //   let data = new FormData();
-  //   data.append('email', email);
-  //   data.append('password', password);
-  //   console.warn('all data', data);
-
   try {
    const response: ApiResponse<any> = await api.post(
     BASE_URL + `to-cancel-leave?leave_id=${id}&cancel_remark=${remark}`
    );
    console.warn('response from API', response);
-
-   // Check if response.data is defined before accessing its properties
-   //  const token = response?.data?.data?.token;
-   //  if (token) {
-   //   AsyncStorage.setItem('token', token.toString());
-   //  } else {
-   //   console.error('Token not found in response');
-   //  }
 
    return response;
   } catch (error) {

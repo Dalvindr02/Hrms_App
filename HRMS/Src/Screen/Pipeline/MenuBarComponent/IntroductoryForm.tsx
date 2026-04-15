@@ -1,4 +1,3 @@
-import moment from 'moment';
 import React from 'react';
 import {
  Text,
@@ -88,7 +87,7 @@ export default function IntroductoryForm(props: any) {
               onConfirm={props?.selectDatePicker}
               onCancel={props?.hideDatePicker}
              />
-             <Text style={styles.dateTextStyle}>
+             <Text allowFontScaling={false} style={styles.dateTextStyle}>
               {props?.startDate == '' ? 'Start Date' : props?.startDate}
              </Text>
              <AntDesign name="calendar" color={Colors.pencilColor} size={18} />
@@ -119,7 +118,7 @@ export default function IntroductoryForm(props: any) {
                onConfirm={props?.selectStartTimePicker}
                onCancel={props?.hideStartTimePicker}
               />
-              <Text style={styles.dateTextStyle}>
+              <Text allowFontScaling={false} style={styles.dateTextStyle}>
                {props?.startTime == '' ? 'Start Time' : props?.startTime}
               </Text>
               <AntDesign name="calendar" color={Colors.pencilColor} size={18} />
@@ -143,7 +142,7 @@ export default function IntroductoryForm(props: any) {
                onConfirm={props?.selectEndTimePicker}
                onCancel={props?.hideEndTimePicker}
               />
-              <Text style={styles.dateTextStyle}>
+              <Text allowFontScaling={false} style={styles.dateTextStyle}>
                {props?.endTime == '' ? 'End Time' : props?.endTime}
               </Text>
               <AntDesign name="calendar" color={Colors.pencilColor} size={18} />
@@ -163,9 +162,9 @@ export default function IntroductoryForm(props: any) {
           </View>
           <View style={styles.inputViewStyle}>
            <TextInput
+            allowFontScaling={false}
             style={styles.inputStyle}
             multiline={true}
-            //  placeholder="Write..."
             placeholderTextColor={Colors.pencilColor}
            />
           </View>
@@ -181,9 +180,9 @@ export default function IntroductoryForm(props: any) {
           </View>
           <View style={styles.inputViewStyle}>
            <TextInput
+            allowFontScaling={false}
             style={styles.inputStyle}
             multiline={true}
-            //  placeholder="Write..."
             placeholderTextColor={Colors.pencilColor}
            />
           </View>
@@ -240,7 +239,9 @@ export default function IntroductoryForm(props: any) {
              renderButton={(selectedItem: { title: any }, isOpened: any) => {
               return (
                <View style={[styles.dropdown]}>
-                <Text style={styles.dropdownButtonTxtStyle}>
+                <Text
+                 allowFontScaling={false}
+                 style={styles.dropdownButtonTxtStyle}>
                  {(selectedItem && selectedItem.title) || 'Select '}
                 </Text>
                 <MaterialCommunityIcons
@@ -257,7 +258,11 @@ export default function IntroductoryForm(props: any) {
                  ...styles.dropdownItemStyle,
                  ...(isSelected && { backgroundColor: Colors.gray })
                 }}>
-                <Text style={styles.dropdownItemTxtStyle}>{item.title}</Text>
+                <Text
+                 allowFontScaling={false}
+                 style={styles.dropdownItemTxtStyle}>
+                 {item.title}
+                </Text>
                </View>
               );
              }}
@@ -281,7 +286,9 @@ export default function IntroductoryForm(props: any) {
              renderButton={(selectedItem: { title: any }, isOpened: any) => {
               return (
                <View style={[styles.dropdown]}>
-                <Text style={styles.dropdownButtonTxtStyle}>
+                <Text
+                 allowFontScaling={false}
+                 style={styles.dropdownButtonTxtStyle}>
                  {(selectedItem && selectedItem.title) || 'Select '}
                 </Text>
                 <MaterialCommunityIcons
@@ -298,7 +305,11 @@ export default function IntroductoryForm(props: any) {
                  ...styles.dropdownItemStyle,
                  ...(isSelected && { backgroundColor: Colors.gray })
                 }}>
-                <Text style={styles.dropdownItemTxtStyle}>{item.title}</Text>
+                <Text
+                 allowFontScaling={false}
+                 style={styles.dropdownItemTxtStyle}>
+                 {item.title}
+                </Text>
                </View>
               );
              }}

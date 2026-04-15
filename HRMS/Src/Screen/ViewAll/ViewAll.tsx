@@ -5,7 +5,9 @@ import {
  Image,
  SafeAreaView,
  Text,
- View
+ TouchableOpacity,
+ View,
+ Linking
 } from 'react-native';
 import TopHeader from '../../Component/TopHeader/TopHeader';
 import Colors from '../../Constants/Colors';
@@ -47,7 +49,11 @@ export default function ViewAll(props: any) {
   return (
    <View style={Styles.eventMainView}>
     {item?.photo?.match(/^https?:\/\/.+\/.+$/) ? (
-     <Image style={Styles.eventImageStyle} source={{ uri: item?.photo }} />
+     <TouchableOpacity
+     //onPress={() => Linking.openURL(item?.photo)}
+     >
+      <Image style={Styles.eventImageStyle} source={{ uri: item?.photo }} />
+     </TouchableOpacity>
     ) : (
      <View style={Styles.holidayView}>
       <Image style={Styles.holidayImage} source={APP_LOGO} />

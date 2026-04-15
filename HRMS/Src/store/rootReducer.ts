@@ -17,6 +17,9 @@ import cancelUserLeaveReducer from '../Modules/cancelUserLeave';
 import reviseUserLeaveReducer from '../Modules/reviseUserLeave';
 import submitUserLeaveReducer from '../Modules/submitUserLeave';
 import editUserLeaveReducer from '../Modules/editUserLeave';
+import addUserJobReducer from '../Modules/addUserJob';
+import getStateListReducer from '../Modules/getStateList';
+import getCityListReducer from '../Modules/getCityList';
 const rootReducer = combineReducers({
  dataStore: dataStoreReducer,
  userLogin: userLoginReducer,
@@ -35,6 +38,9 @@ const rootReducer = combineReducers({
  reviseUserLeave: reviseUserLeaveReducer,
  submitUserLeave: submitUserLeaveReducer,
  unVerifyUserLeave: unVerifyUserLeaveReducer,
- editUserLeave: editUserLeaveReducer
+ editUserLeave: editUserLeaveReducer,
+ addUserJob: addUserJobReducer,
+ getStateList: getStateListReducer,
+ getCityList: getCityListReducer
 });
 export default rootReducer;

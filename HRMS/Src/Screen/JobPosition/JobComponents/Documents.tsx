@@ -5,7 +5,6 @@ import {
  Image,
  StyleSheet,
  TouchableOpacity,
- TextInput,
  ScrollView
 } from 'react-native';
 import { moderateScale } from 'react-native-size-matters';
@@ -16,6 +15,7 @@ import {
  responsiveScreenWidth
 } from 'react-native-responsive-dimensions';
 import FontFamily from '../../../Constants/FontFamily';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 
 export default function Document(props: any) {
  return (
@@ -25,10 +25,26 @@ export default function Document(props: any) {
      <View style={styles.borderViewStyle}>
       <Image style={styles.iconStyle} source={DOCUMENT} />
      </View>
-     <Text style={styles.headingText}>Documents</Text>
+     <Text allowFontScaling={false} style={styles.headingText}>
+      Documents
+     </Text>
      <View style={styles.lineStyle} />
     </View>
-
+    <View style={styles.skillBtnStyle}>
+     <TouchableOpacity style={styles.mainBtnStyle}>
+      <AntDesign name="plus" size={16} color={Colors.black} />
+      <Text allowFontScaling={false} style={styles.btnTextStyle}>
+       Essential For Loi
+      </Text>
+     </TouchableOpacity>
+     <TouchableOpacity style={styles.mainBtnStyle}>
+      <AntDesign name="plus" size={16} color={Colors.black} />
+      <Text allowFontScaling={false} style={styles.btnTextStyle}>
+       Essential For Onboarding
+      </Text>
+     </TouchableOpacity>
+    </View>
+    <View style={{ height: responsiveScreenHeight(36) }} />
     <View style={styles.bottomBtnView}>
      <TouchableOpacity onPress={props?.onPressBack} style={styles.cancelBtn}>
       <Text allowFontScaling={false} style={styles.cancelText}>
@@ -72,67 +88,42 @@ const styles = StyleSheet.create({
   fontSize: 18,
   marginLeft: responsiveScreenWidth(1)
  },
- inputHeading: {
-  color: Colors.pencilColor,
+ skillBtnStyle: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  marginTop: responsiveScreenHeight(2),
+  width: moderateScale(320),
+  padding: 7,
+  alignSelf: 'center'
+ },
+ mainBtnStyle: {
+  width: moderateScale(140),
+  flexDirection: 'row',
+  justifyContent: 'space-around',
+  alignItems: 'center',
+  backgroundColor: Colors.grayCard,
+  borderRadius: 9,
+  padding: 8
+ },
+ btnTextStyle: {
+  color: Colors.black,
   fontFamily: FontFamily.firaRegular,
-  top: responsiveScreenHeight(3),
-  marginLeft: responsiveScreenWidth(7)
+  fontSize: 14
  },
  iconStyle: {
-  width: moderateScale(18),
-  height: moderateScale(20)
+  width: moderateScale(17),
+  height: moderateScale(17)
  },
  lineStyle: {
   height: 1,
   width: moderateScale(170),
   marginTop: responsiveScreenHeight(0.3),
-  backgroundColor: Colors.gray
+  //   backgroundColor: Colors.gray
+  borderColor: Colors.gray,
+  borderWidth: 1.1,
+  borderStyle: 'dashed'
  },
 
- circleBtnView: {
-  width: moderateScale(148),
-  height: moderateScale(45),
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  backgroundColor: Colors.grayCard,
-  borderRadius: 9,
-  padding: 8,
-  alignItems: 'center',
-  marginTop: responsiveScreenHeight(1)
- },
- innerCircleBtnView: {
-  width: moderateScale(22),
-  height: moderateScale(22),
-  borderRadius: 50,
-  backgroundColor: Colors.gray,
-  justifyContent: 'center',
-  alignItems: 'center'
- },
- circleTextStyle: {
-  color: Colors.black,
-  fontFamily: FontFamily.firaRegular,
-  fontSize: 16
- },
- inputViewStyle: {
-  width: moderateScale(320),
-  padding: 5,
-  justifyContent: 'center',
-  alignItems: 'center',
-  borderWidth: 1,
-  borderColor: Colors.gray,
-  borderRadius: 5,
-  marginTop: responsiveScreenHeight(4),
-  alignSelf: 'center'
- },
- inputStyle: {
-  height: moderateScale(120),
-  width: moderateScale(300),
-  textAlignVertical: 'top',
-  fontFamily: FontFamily.firaRegular,
-  fontSize: 16,
-  color: Colors.pencilColor,
-  padding: 5
- },
  bottomBtnView: {
   flexDirection: 'row',
   justifyContent: 'space-around',

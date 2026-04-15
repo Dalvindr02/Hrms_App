@@ -252,6 +252,7 @@ const scheduleTab = () => {
  );
 };
 const homeTab = () => {
+ ``;
  return (
   <Stack.Navigator
    screenOptions={{

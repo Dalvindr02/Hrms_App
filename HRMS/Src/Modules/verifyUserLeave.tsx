@@ -1,5 +1,4 @@
-import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import axios, { AxiosResponse } from 'axios';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { BASE_URL } from '../Constants/ApiUrl';
 import { ApiResponse, create } from 'apisauce';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -23,24 +22,11 @@ export const verifyUserLeave = createAsyncThunk(
    }
   });
 
-  //   let data = new FormData();
-  //   data.append('email', email);
-  //   data.append('password', password);
-  //   console.warn('all data', data);
-
   try {
    const response: ApiResponse<any> = await api.post(
     BASE_URL + `to-verify-leave?leaveId=${id}&remarks=${remark}`
    );
    console.warn('response from API', response?.data);
-
-   // Check if response.data is defined before accessing its properties
-   //  const token = response?.data?.data?.token;
-   //  if (token) {
-   //   AsyncStorage.setItem('token', token.toString());
-   //  } else {
-   //   console.error('Token not found in response');
-   //  }
 
    return response;
   } catch (error) {

@@ -21,7 +21,7 @@ import SelectDropdown from 'react-native-select-dropdown';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 
-export default function JobPosition(props: any) {
+export default function JobTitle(props: any) {
  return (
   <ScrollView showsVerticalScrollIndicator={false}>
    <View>
@@ -41,15 +41,16 @@ export default function JobPosition(props: any) {
       </View>
       <View>
        <SelectDropdown
-        data={props?.data}
+        data={props?.jobType}
         dropdownOverlayColor={'rgba(0,0,0,0.1)'}
         onSelect={(selectedItem: any, index: any) => {
          console.log(selectedItem, index);
+         props?.sendJobType(selectedItem);
         }}
         renderButton={(selectedItem: { title: any }, isOpened: any) => {
          return (
           <View style={[styles.dropdown]}>
-           <Text style={styles.dropdownButtonTxtStyle}>
+           <Text allowFontScaling={false} style={styles.dropdownButtonTxtStyle}>
             {(selectedItem && selectedItem.title) || 'Select '}
            </Text>
            <MaterialCommunityIcons
@@ -66,7 +67,9 @@ export default function JobPosition(props: any) {
             ...styles.dropdownItemStyle,
             ...(isSelected && { backgroundColor: Colors.grayBackground })
            }}>
-           <Text style={styles.dropdownItemTxtStyle}>{item.title}</Text>
+           <Text allowFontScaling={false} style={styles.dropdownItemTxtStyle}>
+            {item.title}
+           </Text>
           </View>
          );
         }}
@@ -83,15 +86,16 @@ export default function JobPosition(props: any) {
       </View>
       <View>
        <SelectDropdown
-        data={props?.data}
+        data={props?.workType}
         dropdownOverlayColor={'rgba(0,0,0,0.1)'}
         onSelect={(selectedItem: any, index: any) => {
          console.log(selectedItem, index);
+         props?.sendWorkLType(selectedItem);
         }}
         renderButton={(selectedItem: { title: any }, isOpened: any) => {
          return (
           <View style={[styles.dropdown]}>
-           <Text style={styles.dropdownButtonTxtStyle}>
+           <Text allowFontScaling={false} style={styles.dropdownButtonTxtStyle}>
             {(selectedItem && selectedItem.title) || 'Select '}
            </Text>
            <MaterialCommunityIcons
@@ -100,6 +104,7 @@ export default function JobPosition(props: any) {
            />
           </View>
          );
+         ``;
         }}
         renderItem={(item, index, isSelected) => {
          return (
@@ -108,7 +113,9 @@ export default function JobPosition(props: any) {
             ...styles.dropdownItemStyle,
             ...(isSelected && { backgroundColor: Colors.grayBackground })
            }}>
-           <Text style={styles.dropdownItemTxtStyle}>{item.title}</Text>
+           <Text allowFontScaling={false} style={styles.dropdownItemTxtStyle}>
+            {item.title}
+           </Text>
           </View>
          );
         }}
@@ -127,7 +134,7 @@ export default function JobPosition(props: any) {
       </View>
       <View>
        <SelectDropdown
-        data={props?.data}
+        data={props?.shiftType}
         dropdownOverlayColor={'rgba(0,0,0,0.1)'}
         onSelect={(selectedItem: any, index: any) => {
          console.log(selectedItem, index);
@@ -135,7 +142,7 @@ export default function JobPosition(props: any) {
         renderButton={(selectedItem: { title: any }, isOpened: any) => {
          return (
           <View style={[styles.dropdown]}>
-           <Text style={styles.dropdownButtonTxtStyle}>
+           <Text allowFontScaling={false} style={styles.dropdownButtonTxtStyle}>
             {(selectedItem && selectedItem.title) || 'Select '}
            </Text>
            <MaterialCommunityIcons
@@ -152,7 +159,153 @@ export default function JobPosition(props: any) {
             ...styles.dropdownItemStyle,
             ...(isSelected && { backgroundColor: Colors.grayBackground })
            }}>
-           <Text style={styles.dropdownItemTxtStyle}>{item.title}</Text>
+           <Text allowFontScaling={false} style={styles.dropdownItemTxtStyle}>
+            {item.title}
+           </Text>
+          </View>
+         );
+        }}
+        showsVerticalScrollIndicator={false}
+        dropdownStyle={styles.dropdownMenuStyle}
+       />
+      </View>
+     </View>
+     <View>
+      <View style={{ alignSelf: 'flex-start', marginLeft: '2%' }}>
+       <Text allowFontScaling={false} style={styles.dropdownHeading}>
+        Locations
+       </Text>
+      </View>
+      <SelectDropdown
+       data={props?.workLocationData}
+       dropdownOverlayColor={'rgba(0,0,0,0.1)'}
+       //    search
+       //    searchPlaceHolder="search locations"
+       disableAutoScroll={true}
+       onSelect={(selectedItem: any, index: any) => {
+        console.log(selectedItem, index);
+        props?.sendWorkLocation(selectedItem);
+       }}
+       renderButton={(selectedItem: { title: any }, isOpened: any) => {
+        return (
+         <View style={[styles.dropdown]}>
+          <Text allowFontScaling={false} style={styles.dropdownButtonTxtStyle}>
+           {(selectedItem && selectedItem.title) || 'Select '}
+          </Text>
+          <MaterialCommunityIcons
+           name={isOpened ? 'chevron-up' : 'chevron-down'}
+           style={styles.dropdownButtonArrowStyle}
+          />
+         </View>
+        );
+       }}
+       renderItem={(item, index, isSelected) => {
+        return (
+         <View
+          style={{
+           ...styles.dropdownItemStyle,
+           ...(isSelected && { backgroundColor: Colors.grayBackground })
+          }}>
+          <Text allowFontScaling={false} style={styles.dropdownItemTxtStyle}>
+           {item.title}
+          </Text>
+         </View>
+        );
+       }}
+       showsVerticalScrollIndicator={false}
+       dropdownStyle={styles.dropdownMenuStyle}
+      />
+     </View>
+    </View>
+    <View style={[styles.dropdownView]}>
+     <View>
+      <View style={{ alignSelf: 'flex-start', marginLeft: '2%' }}>
+       <Text allowFontScaling={false} style={styles.dropdownHeading}>
+        Country
+       </Text>
+      </View>
+      <View>
+       <SelectDropdown
+        data={props?.countryData}
+        dropdownOverlayColor={'rgba(0,0,0,0.1)'}
+        onSelect={(selectedItem: any, index: any) => {
+         console.log(selectedItem, index);
+         props?.sendCountryData(selectedItem);
+        }}
+        search
+        searchPlaceHolder="search country"
+        disableAutoScroll={true}
+        renderButton={(selectedItem: { title: any }, isOpened: any) => {
+         return (
+          <View style={[styles.dropdown]}>
+           <Text allowFontScaling={false} style={styles.dropdownButtonTxtStyle}>
+            {(selectedItem && selectedItem.title) || 'Select '}
+           </Text>
+           <MaterialCommunityIcons
+            name={isOpened ? 'chevron-up' : 'chevron-down'}
+            style={styles.dropdownButtonArrowStyle}
+           />
+          </View>
+         );
+        }}
+        renderItem={(item, index, isSelected) => {
+         return (
+          <View
+           style={{
+            ...styles.dropdownItemStyle,
+            ...(isSelected && { backgroundColor: Colors.grayBackground })
+           }}>
+           <Text allowFontScaling={false} style={styles.dropdownItemTxtStyle}>
+            {item.title}
+           </Text>
+          </View>
+         );
+        }}
+        showsVerticalScrollIndicator={false}
+        dropdownStyle={styles.dropdownMenuStyle}
+       />
+      </View>
+     </View>
+     <View>
+      <View style={{ alignSelf: 'flex-start', marginLeft: '2%' }}>
+       <Text allowFontScaling={false} style={styles.dropdownHeading}>
+        State
+       </Text>
+      </View>
+      <View>
+       <SelectDropdown
+        data={props?.stateData}
+        dropdownOverlayColor={'rgba(0,0,0,0.1)'}
+        search
+        searchPlaceHolder="search state"
+        disableAutoScroll={true}
+        onSelect={(selectedItem: any, index: any) => {
+         console.log(selectedItem, index);
+         props?.sendStateData(selectedItem);
+        }}
+        renderButton={(selectedItem: { title: any }, isOpened: any) => {
+         return (
+          <View style={[styles.dropdown]}>
+           <Text allowFontScaling={false} style={styles.dropdownButtonTxtStyle}>
+            {(selectedItem && selectedItem.title) || 'Select '}
+           </Text>
+           <MaterialCommunityIcons
+            name={isOpened ? 'chevron-up' : 'chevron-down'}
+            style={styles.dropdownButtonArrowStyle}
+           />
+          </View>
+         );
+        }}
+        renderItem={(item, index, isSelected) => {
+         return (
+          <View
+           style={{
+            ...styles.dropdownItemStyle,
+            ...(isSelected && { backgroundColor: Colors.grayBackground })
+           }}>
+           <Text allowFontScaling={false} style={styles.dropdownItemTxtStyle}>
+            {item.title}
+           </Text>
           </View>
          );
         }}
@@ -166,20 +319,24 @@ export default function JobPosition(props: any) {
      <View>
       <View style={{ alignSelf: 'flex-start', marginLeft: '2%' }}>
        <Text allowFontScaling={false} style={styles.dropdownHeading}>
-        Location
+        City
        </Text>
       </View>
       <View>
        <SelectDropdown
-        data={props?.data}
+        data={props?.cityData}
         dropdownOverlayColor={'rgba(0,0,0,0.1)'}
+        search
+        searchPlaceHolder="search city"
+        disableAutoScroll={true}
         onSelect={(selectedItem: any, index: any) => {
          console.log(selectedItem, index);
+         props?.sendCityData(selectedItem);
         }}
         renderButton={(selectedItem: { title: any }, isOpened: any) => {
          return (
           <View style={[styles.dropdown]}>
-           <Text style={styles.dropdownButtonTxtStyle}>
+           <Text allowFontScaling={false} style={styles.dropdownButtonTxtStyle}>
             {(selectedItem && selectedItem.title) || 'Select '}
            </Text>
            <MaterialCommunityIcons
@@ -205,47 +362,12 @@ export default function JobPosition(props: any) {
        />
       </View>
      </View>
-     <View>
-      <View style={{ alignSelf: 'flex-start', marginLeft: '2%' }}>
-       <Text allowFontScaling={false} style={styles.dropdownHeading}>
-        {''}
+     <View style={{ marginTop: responsiveScreenHeight(2.5) }}>
+      <TouchableOpacity onPress={props?.onSelectHr} style={styles.cancelBtn}>
+       <Text allowFontScaling={false} style={styles.cancelText}>
+        Select Hr
        </Text>
-      </View>
-      <View>
-       <SelectDropdown
-        data={props?.data}
-        dropdownOverlayColor={'rgba(0,0,0,0.1)'}
-        onSelect={(selectedItem: any, index: any) => {
-         console.log(selectedItem, index);
-        }}
-        renderButton={(selectedItem: { title: any }, isOpened: any) => {
-         return (
-          <View style={[styles.dropdown]}>
-           <Text style={styles.dropdownButtonTxtStyle}>
-            {(selectedItem && selectedItem.title) || 'Select '}
-           </Text>
-           <MaterialCommunityIcons
-            name={isOpened ? 'chevron-up' : 'chevron-down'}
-            style={styles.dropdownButtonArrowStyle}
-           />
-          </View>
-         );
-        }}
-        renderItem={(item, index, isSelected) => {
-         return (
-          <View
-           style={{
-            ...styles.dropdownItemStyle,
-            ...(isSelected && { backgroundColor: Colors.grayBackground })
-           }}>
-           <Text style={styles.dropdownItemTxtStyle}>{item.title}</Text>
-          </View>
-         );
-        }}
-        showsVerticalScrollIndicator={false}
-        dropdownStyle={styles.dropdownMenuStyle}
-       />
-      </View>
+      </TouchableOpacity>
      </View>
     </View>
     <View style={[styles.dropdownView]}>
@@ -256,13 +378,17 @@ export default function JobPosition(props: any) {
        </Text>
       </View>
       <View style={styles.circleBtnView}>
-       <TouchableOpacity style={styles.innerCircleBtnView}>
+       <TouchableOpacity
+        onPress={props?.increaseExperience}
+        style={styles.innerCircleBtnView}>
         <AntDesign name="plus" size={15} color={Colors.black} />
        </TouchableOpacity>
        <Text allowFontScaling={false} style={styles.circleTextStyle}>
-        0
+        {props?.experienceText}
        </Text>
-       <TouchableOpacity style={styles.innerCircleBtnView}>
+       <TouchableOpacity
+        onPress={props?.decreaseExperience}
+        style={styles.innerCircleBtnView}>
         <AntDesign name="minus" size={15} color={Colors.black} />
        </TouchableOpacity>
       </View>
@@ -274,13 +400,17 @@ export default function JobPosition(props: any) {
        </Text>
       </View>
       <View style={styles.circleBtnView}>
-       <TouchableOpacity style={styles.innerCircleBtnView}>
+       <TouchableOpacity
+        onPress={props?.increasePost}
+        style={styles.innerCircleBtnView}>
         <AntDesign name="plus" size={15} color={Colors.black} />
        </TouchableOpacity>
        <Text allowFontScaling={false} style={styles.circleTextStyle}>
-        0
+        {props?.postText}
        </Text>
-       <TouchableOpacity style={styles.innerCircleBtnView}>
+       <TouchableOpacity
+        onPress={props?.decreasePost}
+        style={styles.innerCircleBtnView}>
         <AntDesign name="minus" size={15} color={Colors.black} />
        </TouchableOpacity>
       </View>
@@ -291,17 +421,19 @@ export default function JobPosition(props: any) {
       placeholder="Offered Package"
       placeholderTextColor={Colors.pencilColor}
       multiline={true}
+      keyboardType="number-pad"
       allowFontScaling={false}
       style={styles.inputStyle}
+      onChangeText={props?.onChangeOfferText}
      />
     </View>
     <View style={styles.bottomBtnView}>
-     <TouchableOpacity onPress={props?.onPressBack} style={styles.cancelBtn}>
+     {/* <TouchableOpacity onPress={props?.onPressBack} style={styles.cancelBtn}>
       <Text allowFontScaling={false} style={styles.cancelText}>
        Back
       </Text>
-     </TouchableOpacity>
-     <TouchableOpacity onPress={props?.onPressNext} style={styles.saveBtn}>
+     </TouchableOpacity> */}
+     <TouchableOpacity onPress={props?.onPressNext} style={[styles.saveBtn]}>
       <Text allowFontScaling={false} style={styles.saveText}>
        Next
       </Text>
@@ -346,7 +478,10 @@ const styles = StyleSheet.create({
   height: 1,
   width: moderateScale(170),
   marginTop: responsiveScreenHeight(0.3),
-  backgroundColor: Colors.gray
+  //   backgroundColor: Colors.gray,
+  borderColor: Colors.gray,
+  borderWidth: 1.1,
+  borderStyle: 'dashed'
  },
  dropdown: {
   width: responsiveScreenWidth(40),
@@ -377,7 +512,7 @@ const styles = StyleSheet.create({
  dropdownButtonStyle: {
   width: 200,
   height: 50,
-  backgroundColor: '#E9ECEF',
+  backgroundColor: Colors.white,
   borderRadius: 12,
   flexDirection: 'row',
   justifyContent: 'center',
@@ -468,21 +603,21 @@ const styles = StyleSheet.create({
  bottomBtnView: {
   flexDirection: 'row',
   justifyContent: 'space-around',
-  width: responsiveScreenWidth(70),
+  width: responsiveScreenWidth(40),
   alignSelf: 'flex-end',
   padding: 4,
   marginTop: responsiveScreenHeight(4)
  },
  cancelBtn: {
-  padding: 11,
-  width: moderateScale(100),
+  padding: 10,
+  width: moderateScale(150),
   justifyContent: 'center',
   alignItems: 'center',
   borderRadius: 9,
-  backgroundColor: Colors.lightOrange
+  backgroundColor: Colors.grayCard
  },
  cancelText: {
-  color: Colors.darkOrange,
+  color: Colors.black,
   fontFamily: FontFamily.firaRegular,
   fontSize: 14
  },

@@ -16,8 +16,19 @@ import {
  responsiveScreenWidth
 } from 'react-native-responsive-dimensions';
 import FontFamily from '../../../Constants/FontFamily';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { FlatList } from 'react-native-gesture-handler';
 
 export default function Skills(props: any) {
+ const renderDepartment = ({ item }: any) => {
+  return (
+   <TouchableOpacity style={[styles.listItemView, { width: item?.title }]}>
+    <Text allowFontScaling={false} style={styles.listItemTextStyle}>
+     {item?.title}
+    </Text>
+   </TouchableOpacity>
+  );
+ };
  return (
   <ScrollView showsVerticalScrollIndicator={false}>
    <View>
@@ -28,7 +39,52 @@ export default function Skills(props: any) {
      <Text style={styles.headingText}>Skills</Text>
      <View style={styles.lineStyle} />
     </View>
-
+    <View style={styles.skillBtnStyle}>
+     <TouchableOpacity style={styles.mainBtnStyle}>
+      <AntDesign name="plus" size={16} color={Colors.black} />
+      <Text allowFontScaling={false} style={styles.btnTextStyle}>
+       Department
+      </Text>
+     </TouchableOpacity>
+     <TouchableOpacity style={styles.mainBtnStyle}>
+      <AntDesign name="plus" size={16} color={Colors.black} />
+      <Text allowFontScaling={false} style={styles.btnTextStyle}>
+       Service
+      </Text>
+     </TouchableOpacity>
+    </View>
+    <View style={styles.skillBtnStyle}>
+     <TouchableOpacity style={styles.mainBtnStyle}>
+      <AntDesign name="plus" size={16} color={Colors.black} />
+      <Text allowFontScaling={false} style={styles.btnTextStyle}>
+       Specific Service
+      </Text>
+     </TouchableOpacity>
+     <TouchableOpacity style={styles.mainBtnStyle}>
+      <AntDesign name="plus" size={16} color={Colors.black} />
+      <Text allowFontScaling={false} style={styles.btnTextStyle}>
+       Technology
+      </Text>
+     </TouchableOpacity>
+    </View>
+    <View style={styles.inputViewStyle}>
+     <TextInput
+      placeholder="Quick search"
+      placeholderTextColor={Colors.pencilColor}
+      multiline={true}
+      allowFontScaling={false}
+      style={styles.inputStyle}
+     />
+    </View>
+    <View style={styles.listView}>
+     <FlatList
+      data={props?.departmentData}
+      renderItem={renderDepartment}
+      numColumns={4}
+      style={{ marginLeft: responsiveScreenWidth(5) }}
+      scrollToOverflowEnabled={false}
+     />
+    </View>
     <View style={styles.bottomBtnView}>
      <TouchableOpacity onPress={props?.onPressBack} style={styles.cancelBtn}>
       <Text allowFontScaling={false} style={styles.cancelText}>
@@ -67,6 +123,26 @@ const styles = StyleSheet.create({
   marginTop: responsiveScreenHeight(2),
   marginLeft: responsiveScreenWidth(2)
  },
+ inputViewStyle: {
+  width: moderateScale(320),
+  padding: 5,
+  justifyContent: 'center',
+  alignItems: 'center',
+  borderBottomWidth: 1,
+  borderBottomColor: Colors.gray,
+  borderRadius: 5,
+  marginTop: responsiveScreenHeight(5),
+  alignSelf: 'center'
+ },
+ inputStyle: {
+  height: moderateScale(35),
+  width: moderateScale(300),
+  textAlignVertical: 'top',
+  fontFamily: FontFamily.firaRegular,
+  fontSize: 16,
+  color: Colors.pencilColor,
+  padding: 5
+ },
  headingText: {
   color: Colors.black,
   fontFamily: FontFamily.firaRegular,
@@ -79,15 +155,35 @@ const styles = StyleSheet.create({
   top: responsiveScreenHeight(3),
   marginLeft: responsiveScreenWidth(7)
  },
+ listView: {
+  height: responsiveScreenHeight(30),
+  width: responsiveScreenWidth(90),
+  alignSelf: 'center',
+  marginTop: responsiveScreenHeight(3)
+ },
  iconStyle: {
   width: moderateScale(18),
-  height: moderateScale(20)
+  height: moderateScale(18)
+ },
+ listItemTextStyle: {
+  fontFamily: FontFamily.firaRegular,
+  color: Colors.black,
+  fontSize: 14
+ },
+ listItemView: {
+  padding: 6,
+  margin: 10,
+  backgroundColor: Colors.grayBackground,
+  borderRadius: 5
  },
  lineStyle: {
   height: 1,
   width: moderateScale(170),
   marginTop: responsiveScreenHeight(0.3),
-  backgroundColor: Colors.gray
+  //   backgroundColor: Colors.gray
+  borderColor: Colors.gray,
+  borderWidth: 1.1,
+  borderStyle: 'dashed'
  },
  circleBtnView: {
   width: moderateScale(148),
@@ -113,25 +209,27 @@ const styles = StyleSheet.create({
   fontFamily: FontFamily.firaRegular,
   fontSize: 16
  },
- inputViewStyle: {
+ skillBtnStyle: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  marginTop: responsiveScreenHeight(2),
   width: moderateScale(320),
-  padding: 5,
-  justifyContent: 'center',
-  alignItems: 'center',
-  borderWidth: 1,
-  borderColor: Colors.gray,
-  borderRadius: 5,
-  marginTop: responsiveScreenHeight(4),
+  padding: 7,
   alignSelf: 'center'
  },
- inputStyle: {
-  height: moderateScale(120),
-  width: moderateScale(300),
-  textAlignVertical: 'top',
+ mainBtnStyle: {
+  width: moderateScale(140),
+  flexDirection: 'row',
+  justifyContent: 'space-around',
+  alignItems: 'center',
+  backgroundColor: Colors.grayCard,
+  borderRadius: 9,
+  padding: 8
+ },
+ btnTextStyle: {
+  color: Colors.black,
   fontFamily: FontFamily.firaRegular,
-  fontSize: 16,
-  color: Colors.pencilColor,
-  padding: 5
+  fontSize: 14
  },
  bottomBtnView: {
   flexDirection: 'row',
@@ -139,7 +237,7 @@ const styles = StyleSheet.create({
   width: responsiveScreenWidth(70),
   alignSelf: 'flex-end',
   padding: 4,
-  marginTop: responsiveScreenHeight(6)
+  marginTop: responsiveScreenHeight(2)
  },
  cancelBtn: {
   padding: 11,

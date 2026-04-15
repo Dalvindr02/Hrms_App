@@ -25,7 +25,9 @@ export default function AboutJob(props: any) {
      <View style={styles.borderViewStyle}>
       <Image style={styles.iconStyle} source={ABOUTICON} />
      </View>
-     <Text style={styles.headingText}>About</Text>
+     <Text allowFontScaling={false} style={styles.headingText}>
+      About
+     </Text>
      <View style={styles.lineStyle} />
     </View>
     <Text
@@ -40,6 +42,7 @@ export default function AboutJob(props: any) {
       multiline={true}
       allowFontScaling={false}
       style={styles.inputStyle}
+      onChangeText={props?.onChangeDescription}
      />
     </View>
     <Text allowFontScaling={false} style={styles.inputHeading}>
@@ -52,6 +55,7 @@ export default function AboutJob(props: any) {
       multiline={true}
       allowFontScaling={false}
       style={styles.inputStyle}
+      onChangeText={props?.onChangeResponsibility}
      />
     </View>
     <View style={styles.bottomBtnView}>
@@ -111,7 +115,10 @@ const styles = StyleSheet.create({
   height: 1,
   width: moderateScale(170),
   marginTop: responsiveScreenHeight(0.3),
-  backgroundColor: Colors.gray
+  //   backgroundColor: Colors.gray
+  borderColor: Colors.gray,
+  borderWidth: 1.1,
+  borderStyle: 'dashed'
  },
 
  circleBtnView: {
